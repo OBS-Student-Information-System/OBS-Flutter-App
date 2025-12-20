@@ -1,0 +1,7 @@
+{
+  "loginTitle": "Login",
+  "username": "Student ID",
+  "password": "Password",
+  "gradesTitle": "My Grades",
+  "offlineWarning": "You are offline. Data may be outdated."
+}

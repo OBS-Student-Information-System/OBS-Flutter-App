@@ -1,0 +1,7 @@
+{
+  "loginTitle": "Giriş Yap",
+  "username": "Öğrenci Numarası",
+  "password": "Şifre",
+  "gradesTitle": "Notlarım",
+  "offlineWarning": "Çevrimdışı moddasınız. Veriler güncel olmayabilir."
+}

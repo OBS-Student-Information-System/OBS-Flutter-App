@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import '../models/course_model.dart'; // Modelin yerini ayarla
+import '../../features/academic/OLD/grades/models/course_model.dart'; // Modelin yerini ayarla
 
 class ApiService {
   // Senin Vercel Linkin

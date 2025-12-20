@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../models/course_model.dart';
-import '../services/api_service.dart';
+import '../../academic/OLD/grades/models/course_model.dart';
+import '../../../core/network/api_service.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
