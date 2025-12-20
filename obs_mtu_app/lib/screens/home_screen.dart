@@ -18,7 +18,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     // Ekran açılırken veriyi çekmeye başla
-    _coursesFuture = _apiService.fetchCourses();
+    _coursesFuture = _apiService.fetchGrades();
   }
 
   @override
