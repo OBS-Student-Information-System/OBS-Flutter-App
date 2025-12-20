@@ -1,65 +1,73 @@
 import 'package:flutter/material.dart';
-import '../../academic/OLD/grades/models/course_model.dart';
-import '../../../core/network/api_service.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class HomeScreen extends StatefulWidget {
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<HomeScreen> {
-  // Servisi başlat
-  final ApiService _apiService = ApiService();
-  late Future<List<Course>> _coursesFuture;
-
-  @override
-  void initState() {
-    super.initState();
-    // Ekran açılırken veriyi çekmeye başla
-    _coursesFuture = _apiService.fetchGrades();
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Öğrenci Bilgi Sistemi"),
+        actions: [
+          // Çıkış Yap Butonu (Geçici)
+          IconButton(
+            icon: const Icon(Icons.logout),
+            onPressed: () {
+              // TODO: AuthController'a logout metodu ekleyip buradan çağıracağız.
+            },
+          )
+        ],
+      ),
+      body: GridView.count(
+        crossAxisCount: 2,
+        padding: const EdgeInsets.all(16),
+        crossAxisSpacing: 16,
+        mainAxisSpacing: 16,
+        children: [
+          _buildModuleCard(
+            context,
+            icon: Icons.assignment,
+            title: "Notlar",
+            color: Colors.blue,
+            onTap: () {
+              // Navigator.push(context, MaterialPageRoute(builder: (_) => const GradesScreen()));
+              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Notlar modülü henüz hazır değil")));
+            },
+          ),
+          _buildModuleCard(
+            context,
+            icon: Icons.description,
+            title: "Transkript",
+            color: Colors.orange,
+            onTap: () {},
+          ),
+        ],
+      ),
+    );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text("OBS Notlarım")),
-      body: FutureBuilder<List<Course>>(
-        future: _coursesFuture,
-        builder: (context, snapshot) {
-          // DURUM 1: Yükleniyor
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          // DURUM 2: Hata
-          else if (snapshot.hasError) {
-            return Center(child: Text("Hata: ${snapshot.error}"));
-          }
-          // DURUM 3: Veri Yok
-          else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-            return const Center(child: Text("Henüz ders notu yok."));
-          }
-          // DURUM 4: Başarılı
-          else {
-            final courses = snapshot.data!;
-            return ListView.builder(
-              itemCount: courses.length,
-              itemBuilder: (context, index) {
-                final course = courses[index];
-                return Card(
-                  margin: const EdgeInsets.all(8.0),
-                  child: ListTile(
-                    leading: CircleAvatar(child: Text(course.average.toStringAsFixed(0))),
-                    title: Text(course.name),
-                    subtitle: Text(course.id),
-                    trailing: const Icon(Icons.arrow_forward_ios),
-                  ),
-                );
-              },
-            );
-          }
-        },
+  Widget _buildModuleCard(BuildContext context, {required IconData icon, required String title, required Color color, required VoidCallback onTap}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 4))],
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            CircleAvatar(
+              radius: 30,
+              backgroundColor: color.withOpacity(0.1),
+              child: Icon(icon, size: 30, color: color),
+            ),
+            const SizedBox(height: 12),
+            Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+          ],
+        ),
       ),
     );
   }
