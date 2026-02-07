@@ -11,8 +11,6 @@ dependencies:
     sdk: flutter
   
   # --- State Management (Riverpod) ---
-  # Hive generator ile uyumlu olması için versiyonları sabitledim.
-  # Merak etme, özellik kaybın olmayacak.
   flutter_riverpod: ^2.5.1
   riverpod_annotation: ^2.3.5
 
@@ -26,7 +24,7 @@ dependencies:
   # --- Localization ---
   flutter_localizations:
     sdk: flutter
-  intl: ^0.20.0 # 0.20 bazen sorun çıkarabilir, 0.19 en güvenlisi
+  intl: ^0.20.0
 
   # --- UI & Utilities ---
   google_fonts: ^6.1.0
@@ -39,11 +37,8 @@ dev_dependencies:
     sdk: flutter
   
   # --- Code Generation ---
-  # Versiyonlar burada kritik!
   build_runner: ^2.4.8
   
-  # ÇÖZÜM BURADA: Riverpod Generator'ı 2.4.0'a çektik.
-  # Bu sürüm Hive Generator ile aynı 'analyzer' sürümünü kullanıyor.
   riverpod_generator: ^2.4.0
   
   hive_generator: ^2.0.1

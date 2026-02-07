@@ -11,7 +11,7 @@ part 'auth_repository.g.dart';
 @Riverpod(keepAlive: true)
 AuthRepository authRepository(AuthRepositoryRef ref) {
   // Dependency Injection: Repository oluşturulurken Config'i veriyoruz
-  return AuthRepository(MtuConfig()); 
+  return AuthRepository(MtuConfig());
 }
 
 class AuthRepository {
@@ -60,7 +60,7 @@ class AuthRepository {
   Future<bool> login(String username, String pass, String captchaCode) async {
     // Burada init_login'den gelen cookie ve viewstate'i de göndermemiz lazım.
     // (Kodun sadeliği için o detayı atlıyorum, önceki logic aynen geçerli)
-    
+
     // ... API isteği ...
     // EĞER BAŞARILIYSA:
     // await _authBox.put('cookies', gelenCookies);

@@ -27,7 +27,7 @@ class MyApp extends ConsumerWidget {
     // 1. Auth Durumunu Dinle
     final authState = ref.watch(authControllerProvider);
     
-    // Config şimdilik hardcoded (İleride main_mtu.dart, main_itu.dart diye ayıracağız)
+    // Config şimdilik hardcoded (İleride main_mtu.dart, main_itu.dart diye ayıracağım)
     final config = MtuConfig(); 
 
     return MaterialApp(

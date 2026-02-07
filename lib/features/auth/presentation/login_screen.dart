@@ -33,11 +33,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _loadCaptcha() async {
     setState(() => _isLoadingCaptcha = true);
-    
+
     // Repository'i direkt çağırabiliriz (Sadece veri çekmek için)
     final repo = ref.read(authRepositoryProvider);
     final image = await repo.initLogin();
-    
+
     if (mounted) {
       setState(() {
         _captchaBase64 = image;
@@ -49,12 +49,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Future<void> _handleLogin() async {
     // AuthController üzerinden login işlemini başlat
     await ref.read(authControllerProvider.notifier).login(
-      _userController.text,
-      _passController.text,
-      _captchaController.text,
-    );
-    
-    // Not: Yönlendirme yapmıyoruz, çünkü main.dart'taki Router 
+          _userController.text,
+          _passController.text,
+          _captchaController.text,
+        );
+
+    // Not: Yönlendirme yapmıyoruz, çünkü main.dart'taki Router
     // authState değiştiği an otomatik olarak bizi Home'a atacak.
   }
 
@@ -84,50 +84,58 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             children: [
               const Icon(Icons.school, size: 80, color: Colors.blue),
               const SizedBox(height: 20),
-              
+
               TextField(
                 controller: _userController,
-                decoration: const InputDecoration(labelText: "Öğrenci No", border: OutlineInputBorder()),
+                decoration: const InputDecoration(
+                    labelText: "Öğrenci No", border: OutlineInputBorder()),
               ),
               const SizedBox(height: 16),
-              
+
               TextField(
                 controller: _passController,
                 obscureText: true,
-                decoration: const InputDecoration(labelText: "Şifre", border: OutlineInputBorder()),
+                decoration: const InputDecoration(
+                    labelText: "Şifre", border: OutlineInputBorder()),
               ),
               const SizedBox(height: 16),
-              
+
               // Captcha Alanı
               Row(
                 children: [
-                  Container(
-                    width: 120, height: 50,
-                    decoration: BoxDecoration(border: Border.all(color: Colors.grey)),
-                    child: _isLoadingCaptcha
-                        ? const Center(child: CircularProgressIndicator())
-                        : _captchaBase64 != null
-                            ? Image.memory(base64Decode(_captchaBase64!), fit: BoxFit.cover)
-                            : const Icon(Icons.error),
+                  IntrinsicWidth(
+                    child: Container(
+                      height: 50,
+                      decoration:
+                          BoxDecoration(border: Border.all(color: Colors.grey)),
+                      child: _isLoadingCaptcha
+                          ? const Center(child: CircularProgressIndicator())
+                          : _captchaBase64 != null
+                              ? Image.memory(base64Decode(_captchaBase64!),
+                                  fit: BoxFit.contain)
+                              : const Icon(Icons.error),
+                    ),
                   ),
-                  IconButton(onPressed: _loadCaptcha, icon: const Icon(Icons.refresh)),
+                  IconButton(
+                      onPressed: _loadCaptcha, icon: const Icon(Icons.refresh)),
                   Expanded(
                     child: TextField(
                       controller: _captchaController,
-                      decoration: const InputDecoration(labelText: "Kod", border: OutlineInputBorder()),
+                      decoration: const InputDecoration(
+                          labelText: "Kod", border: OutlineInputBorder()),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 24),
-              
+
               SizedBox(
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
                   onPressed: isSubmitting ? null : _handleLogin,
-                  child: isSubmitting 
-                      ? const CircularProgressIndicator(color: Colors.white) 
+                  child: isSubmitting
+                      ? const CircularProgressIndicator(color: Colors.white)
                       : const Text("GİRİŞ YAP"),
                 ),
               ),
