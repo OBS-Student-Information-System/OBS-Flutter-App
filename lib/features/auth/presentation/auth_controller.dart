@@ -8,45 +8,9 @@ part 'auth_controller.g.dart';
 class AuthController extends _$AuthController {
   @override
   AuthState build() {
-    // Başlangıçta oturumu kontrol et
-    _checkSession();
-    return AuthState(status: AuthStatus.initial);
-  }
-
-  Future<void> _checkSession() async {
-    state = AuthState(status: AuthStatus.loading);
-
-    // Repository future olduğu için await ile alıyoruz (provider yapısına göre değişebilir,
-    // ama authRepositoryProvider FutureProvider ise await gerekir)
-    // Şimdilik ref.read(..future) kullanımı yaygın async init için.
-    try {
-      final repo = await ref.read(authRepositoryProvider.future);
-      final sessionData = await repo.restoreSession();
-
-      if (sessionData != null) {
-        // 1. KASADA VERİ VAR! Kullanıcıyı hemen içeri al.
-        state = AuthState(
-            status: AuthStatus.authenticated,
-            isOfflineMode: true // Henüz tazeleyemedik, eski veri olabilir.
-            );
-
-        // 2. ARKAPLANDA SESSİZCE GÜNCELLEMEYE ÇALIŞ
-        // Not: AuthRepository'de backgroundRelogin yoksa initLogin kullanılabilir veya bu adım atlanabilir.
-        // Şimdilik basit tutuyoruz:
-        // final success = await repo.backgroundRelogin();
-        // if (success) state = state.copyWith(isOfflineMode: false);
-
-        state =
-            state.copyWith(isOfflineMode: false); // Varsayalım session geçerli
-      } else {
-        // Kasada veri yok, Login ekranına gitmeli.
-        state = AuthState(status: AuthStatus.unauthenticated);
-      }
-    } catch (e) {
-      state = AuthState(
-          status: AuthStatus.unauthenticated,
-          errorMessage: "Oturum kontrolü başarısız: $e");
-    }
+    // START AS UNAUTHENTICATED DIRECTLY (Shows Login Screen)
+    // We removed the auto-login logic to enforce Quick Login (Captcha) flow.
+    return AuthState(status: AuthStatus.unauthenticated);
   }
 
   // Kullanıcı Login butonuna bastığında
