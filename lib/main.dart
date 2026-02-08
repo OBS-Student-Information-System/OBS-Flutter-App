@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
-// Import yollarını kendi projene göre kontrol et
-import 'core/config/tenants/mtu_config.dart';
+import 'core/theme/theme_provider.dart';
+import 'core/config/tenant_config_provider.dart';
 import 'features/auth/domain/auth_state.dart';
 import 'features/auth/presentation/auth_controller.dart';
 import 'features/auth/presentation/login_screen.dart';
@@ -11,7 +11,7 @@ import 'features/home/screens/home_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
   await Hive.initFlutter();
   await Hive.openBox('authBox');
   await Hive.openBox('cacheBox');
@@ -24,27 +24,58 @@ class MyApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // 1. Auth Durumunu Dinle
-    final authState = ref.watch(authControllerProvider);
-    
-    // Config şimdilik hardcoded (İleride main_mtu.dart, main_itu.dart diye ayıracağım)
-    final config = MtuConfig(); 
+    // Watch tenant config and theme
+    final tenantConfigAsync = ref.watch(tenantConfigProvider);
+    final themeAsync = ref.watch(appThemeProvider);
 
-    return MaterialApp(
-      title: config.name,
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        primaryColor: config.primaryColor,
-        colorScheme: ColorScheme.fromSeed(seedColor: config.primaryColor),
-        useMaterial3: true,
+    // Watch auth state
+    final authState = ref.watch(authControllerProvider);
+
+    // Handle async loading states
+    return tenantConfigAsync.when(
+      loading: () => const MaterialApp(
+        home: Scaffold(
+          body: Center(child: CircularProgressIndicator()),
+        ),
       ),
-      // 2. Duruma Göre Ekran Göster (ROUTER MANTIĞI)
-      home: switch (authState.status) {
-        AuthStatus.initial || AuthStatus.loading => const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
+      error: (error, stack) => MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: Text('Config Error: $error'),
           ),
-        AuthStatus.authenticated => const HomeScreen(), // Giriş yapılmışsa Anasayfa
-        AuthStatus.unauthenticated => const LoginScreen(), // Değilse Login
+        ),
+      ),
+      data: (config) {
+        return themeAsync.when(
+          loading: () => MaterialApp(
+            title: config.institution.nameShort,
+            home: const Scaffold(
+              body: Center(child: CircularProgressIndicator()),
+            ),
+          ),
+          error: (error, stack) => MaterialApp(
+            title: config.institution.nameShort,
+            home: Scaffold(
+              body: Center(child: Text('Theme Error: $error')),
+            ),
+          ),
+          data: (theme) {
+            return MaterialApp(
+              title: config.institution.nameShort,
+              debugShowCheckedModeBanner: false,
+              theme: theme, // Theme from Theme Engine v2.0
+
+              // Route based on auth state
+              home: switch (authState.status) {
+                AuthStatus.initial || AuthStatus.loading => const Scaffold(
+                    body: Center(child: CircularProgressIndicator()),
+                  ),
+                AuthStatus.authenticated => const HomeScreen(),
+                AuthStatus.unauthenticated => const LoginScreen(),
+              },
+            );
+          },
+        );
       },
     );
   }

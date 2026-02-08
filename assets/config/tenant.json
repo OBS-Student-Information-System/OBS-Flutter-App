@@ -1,0 +1,74 @@
+{
+    "tenant_id": "mtu",
+    "version": "1.0",
+    "institution": {
+        "name_full": "Malatya Turgut Özal Üniversitesi",
+        "name_short": "MTÜ",
+        "obs_base_url": "https://obs.ozal.edu.tr/oibs/std/"
+    },
+    "branding": {
+        "assets": {
+            "logo_square": "assets/mtu/logo_square.png",
+            "logo_horizontal": "assets/mtu/logo_horizontal.png",
+            "logo_vertical": "assets/mtu/logo_vertical.png",
+            "logo_circle": "assets/mtu/logo_circle.png"
+        }
+    },
+    "theme_config": {
+        "mode": "light",
+        "palette": {
+            "primary": "#262F59",
+            "secondary": "#12A7CD",
+            "accent": "#EF7F1A",
+            "neutral": "#727271",
+            "special": "#B99C71"
+        },
+        "shapes": {
+            "radius_base": 12
+        }
+    },
+    "modules": {
+        "grades": {
+            "enabled": true,
+            "show_gpa": true,
+            "show_letter_grade": true
+        },
+        "attendance": {
+            "enabled": true
+        },
+        "schedule": {
+            "enabled": true,
+            "show_room_info": true
+        },
+        "announcements": {
+            "enabled": true
+        },
+        "dining": {
+            "enabled": false
+        },
+        "library": {
+            "enabled": false
+        }
+    },
+    "scraper": {
+        "selectors": {
+            "captcha_img": "#imgCaptchaImg",
+            "login_form": "#frmOgrLogin",
+            "grades_table": "table[id*='grdNot']",
+            "schedule_table": "table[id*='grdDersProg']"
+        },
+        "endpoints": {
+            "login": "login.aspx",
+            "grades": "not_listesi_op.aspx",
+            "schedule": "ders_programi.aspx",
+            "attendance": "yoklama_durumu.aspx",
+            "announcements": "duyurular.aspx"
+        },
+        "timeout_seconds": 10
+    },
+    "features": {
+        "offline_mode": true,
+        "dark_mode": false,
+        "multi_language": false
+    }
+}
