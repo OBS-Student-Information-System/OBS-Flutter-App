@@ -18,13 +18,14 @@ class ThemeGenerator {
       colorScheme: colorScheme,
 
       // Card theme
-      cardTheme: CardTheme(
+      // Card theme
+      cardTheme: CardThemeData(
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(config.shapes.medium),
           side: const BorderSide(color: Color(0xFFE5E7EB), width: 1),
         ),
-      ) as CardThemeData,
+      ),
 
       // Input decoration theme
       inputDecorationTheme: InputDecorationTheme(
