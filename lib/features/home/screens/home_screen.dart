@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../grades/presentation/grades_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Öğrenci Bilgi Sistemi"),
+        title: const Text('Ana Sayfa'),
+        backgroundColor: colorScheme.primary,
+        foregroundColor: colorScheme.onPrimary,
         actions: [
-          // Çıkış Yap Butonu (Geçici)
           IconButton(
             icon: const Icon(Icons.logout),
             onPressed: () {
@@ -31,8 +36,10 @@ class HomeScreen extends ConsumerWidget {
             title: "Notlar",
             color: Colors.blue,
             onTap: () {
-              // Navigator.push(context, MaterialPageRoute(builder: (_) => const GradesScreen()));
-              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text("Notlar modülü henüz hazır değil")));
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const GradesScreen()),
+              );
             },
           ),
           _buildModuleCard(
@@ -47,14 +54,26 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildModuleCard(BuildContext context, {required IconData icon, required String title, required Color color, required VoidCallback onTap}) {
+  Widget _buildModuleCard(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
-          boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 4))],
+          boxShadow: const [
+            BoxShadow(
+              color: Colors.black12,
+              blurRadius: 4,
+              offset: Offset(0, 4),
+            )
+          ],
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -65,7 +84,13 @@ class HomeScreen extends ConsumerWidget {
               child: Icon(icon, size: 30, color: color),
             ),
             const SizedBox(height: 12),
-            Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+            Text(
+              title,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ],
         ),
       ),

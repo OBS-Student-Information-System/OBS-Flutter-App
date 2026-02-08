@@ -4,7 +4,7 @@
     "institution": {
         "name_full": "Malatya Turgut Özal Üniversitesi",
         "name_short": "MTÜ",
-        "obs_base_url": "https://obs.ozal.edu.tr/oibs/std/"
+        "obs_base_url": "http://localhost:8000"
     },
     "branding": {
         "assets": {

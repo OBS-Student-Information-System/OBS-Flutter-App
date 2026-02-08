@@ -8,11 +8,16 @@ import 'features/auth/domain/auth_state.dart';
 import 'features/auth/presentation/auth_controller.dart';
 import 'features/auth/presentation/login_screen.dart';
 import 'features/home/screens/home_screen.dart';
+import 'features/grades/domain/grade.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Hive.initFlutter();
+
+  // Register Hive adapters
+  Hive.registerAdapter(GradeAdapter());
+
   await Hive.openBox('authBox');
   await Hive.openBox('cacheBox');
 
