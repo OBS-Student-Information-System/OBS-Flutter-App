@@ -7,6 +7,7 @@ import 'widgets/login_header.dart';
 import 'widgets/login_form.dart';
 import 'widgets/quick_login_view.dart';
 import 'widgets/language_selector.dart';
+import 'widgets/theme_selector.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -141,7 +142,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               // Logo/Header Area
               const Align(
                 alignment: Alignment.topRight,
-                child: LanguageSelector(),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ThemeSelector(),
+                    SizedBox(width: 8),
+                    LanguageSelector(),
+                  ],
+                ),
               ),
               const SizedBox(height: 24),
               const LoginHeader(),

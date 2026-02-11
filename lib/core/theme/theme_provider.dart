@@ -8,11 +8,11 @@ part 'theme_provider.g.dart';
 /// App theme provider
 /// Generates ThemeData from tenant configuration
 @Riverpod(keepAlive: true)
-Future<ThemeData> appTheme(AppThemeRef ref) async {
+Future<ThemeData> appTheme(AppThemeRef ref, Brightness brightness) async {
   // Load tenant config
   final config = await ref.watch(tenantConfigProvider.future);
 
   // Generate theme from config
   final generator = ThemeGenerator(config.themeConfig);
-  return generator.generate();
+  return generator.generate(brightness: brightness);
 }
