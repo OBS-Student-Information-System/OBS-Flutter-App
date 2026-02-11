@@ -7,19 +7,17 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'core/theme/theme_provider.dart';
 import 'core/config/tenant_config_provider.dart';
 import 'core/providers/locale_provider.dart';
+import 'core/providers/theme_mode_provider.dart';
 import 'features/auth/domain/auth_state.dart';
 import 'features/auth/presentation/auth_controller.dart';
 import 'features/auth/presentation/login_screen.dart';
 import 'features/home/screens/home_screen.dart';
-import 'features/grades/domain/grade.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // Initialize Hive
   await Hive.initFlutter();
-
-  // Register Hive adapters
-  Hive.registerAdapter(GradeAdapter());
 
   await Hive.openBox('authBox');
   await Hive.openBox('cacheBox');
@@ -33,15 +31,17 @@ class MyApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Watch tenant config and theme
+    // Watch tenant config
     final tenantConfigAsync = ref.watch(tenantConfigProvider);
-    final themeAsync = ref.watch(appThemeProvider);
+
+    // Watch settings
+    final themeMode = ref.watch(appThemeModeProvider);
     final locale = ref.watch(appLocaleProvider);
 
-    // Watch auth state
-    final authState = ref.watch(authControllerProvider);
+    // Watch auth state (for side effects/redirection if needed)
+    ref.watch(authControllerProvider);
 
-    // Handle async loading states
+    // Handle config loading/error
     return tenantConfigAsync.when(
       loading: () => const MaterialApp(
         home: Scaffold(
@@ -56,46 +56,56 @@ class MyApp extends ConsumerWidget {
         ),
       ),
       data: (config) {
-        return themeAsync.when(
-          loading: () => MaterialApp(
-            title: config.institution.nameShort,
-            home: const Scaffold(
-              body: Center(child: CircularProgressIndicator()),
-            ),
-          ),
-          error: (error, stack) => MaterialApp(
-            title: config.institution.nameShort,
-            home: Scaffold(
-              body: Center(child: Text('Theme Error: $error')),
-            ),
-          ),
-          data: (theme) {
-            return MaterialApp(
-              title: config.institution.nameShort,
-              debugShowCheckedModeBanner: false,
-              theme: theme, // Theme from Theme Engine v2.0
-              locale: locale,
+        // Load themes based on brightness
+        // We use .valueOrNull to avoid blocking if theme generation is async/slow,
+        // though it should be fast. Defaulting to standard themes if not ready.
+        final lightTheme =
+            ref.watch(appThemeProvider(Brightness.light)).valueOrNull ??
+                ThemeData.light();
+        final darkTheme =
+            ref.watch(appThemeProvider(Brightness.dark)).valueOrNull ??
+                ThemeData.dark();
 
-              localizationsDelegates: const [
-                AppLocalizations.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
-              ],
-              supportedLocales: AppLocalizations.supportedLocales,
+        return MaterialApp(
+          title: config.institution.nameShort,
+          debugShowCheckedModeBanner: false,
 
-              // Route based on auth state
-              home: switch (authState.status) {
-                AuthStatus.initial || AuthStatus.loading => const Scaffold(
-                    body: Center(child: CircularProgressIndicator()),
-                  ),
-                AuthStatus.authenticated => const HomeScreen(),
-                AuthStatus.unauthenticated => const LoginScreen(),
-              },
-            );
-          },
+          // Theme Configuration
+          theme: lightTheme,
+          darkTheme: darkTheme,
+          themeMode: themeMode,
+
+          // Localization
+          locale: locale,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+
+          // Routing
+          home: const _AuthWrapper(),
         );
       },
     );
+  }
+}
+
+class _AuthWrapper extends ConsumerWidget {
+  const _AuthWrapper();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final authState = ref.watch(authControllerProvider);
+
+    return switch (authState.status) {
+      AuthStatus.initial || AuthStatus.loading => const Scaffold(
+          body: Center(child: CircularProgressIndicator()),
+        ),
+      AuthStatus.authenticated => const HomeScreen(),
+      AuthStatus.unauthenticated => const LoginScreen(),
+    };
   }
 }

@@ -10,34 +10,53 @@ class ThemeGenerator {
   const ThemeGenerator(this.config);
 
   /// Generate complete Flutter theme from config
-  ThemeData generate() {
-    final colorScheme = _generateColorScheme();
+  ThemeData generate({Brightness brightness = Brightness.light}) {
+    final colorScheme = _generateColorScheme(brightness);
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
+      brightness: brightness,
+      scaffoldBackgroundColor: colorScheme.surface,
 
-      // Card theme
       // Card theme
       cardTheme: CardThemeData(
         elevation: 0,
+        color: brightness == Brightness.dark
+            ? const Color(0xFF1F2937)
+            : Colors.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(config.shapes.medium),
-          side: const BorderSide(color: Color(0xFFE5E7EB), width: 1),
+          side: BorderSide(
+            color: brightness == Brightness.dark
+                ? const Color(0xFF374151)
+                : const Color(0xFFE5E7EB),
+            width: 1,
+          ),
         ),
       ),
 
       // Input decoration theme
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: const Color(0xFFF9FAFB),
+        fillColor: brightness == Brightness.dark
+            ? const Color(0xFF111827)
+            : const Color(0xFFF9FAFB),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(config.shapes.medium),
-          borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+          borderSide: BorderSide(
+            color: brightness == Brightness.dark
+                ? const Color(0xFF374151)
+                : const Color(0xFFE5E7EB),
+          ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(config.shapes.medium),
-          borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+          borderSide: BorderSide(
+            color: brightness == Brightness.dark
+                ? const Color(0xFF374151)
+                : const Color(0xFFE5E7EB),
+          ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(config.shapes.medium),
@@ -45,6 +64,16 @@ class ThemeGenerator {
             color: colorScheme.secondary,
             width: 2,
           ),
+        ),
+        labelStyle: TextStyle(
+          color: brightness == Brightness.dark
+              ? const Color(0xFF9CA3AF)
+              : const Color(0xFF6B7280),
+        ),
+        hintStyle: TextStyle(
+          color: brightness == Brightness.dark
+              ? const Color(0xFF6B7280)
+              : const Color(0xFF9CA3AF),
         ),
       ),
 
@@ -63,8 +92,12 @@ class ThemeGenerator {
 
       // App bar theme
       appBarTheme: AppBarTheme(
-        backgroundColor: colorScheme.primary,
-        foregroundColor: colorScheme.onPrimary,
+        backgroundColor: brightness == Brightness.dark
+            ? const Color(0xFF111827)
+            : colorScheme.primary,
+        foregroundColor: brightness == Brightness.dark
+            ? const Color(0xFFF3F4F6)
+            : colorScheme.onPrimary,
         elevation: 0,
       ),
 
@@ -72,7 +105,9 @@ class ThemeGenerator {
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: colorScheme.surface,
         selectedItemColor: colorScheme.primary,
-        unselectedItemColor: const Color(0xFF6B7280), // clr_text_sub
+        unselectedItemColor: brightness == Brightness.dark
+            ? const Color(0xFF9CA3AF)
+            : const Color(0xFF6B7280),
         type: BottomNavigationBarType.fixed,
         elevation: 8,
       ),
@@ -80,7 +115,7 @@ class ThemeGenerator {
   }
 
   /// Generate color scheme with slot-based fallback system
-  ColorScheme _generateColorScheme() {
+  ColorScheme _generateColorScheme(Brightness brightness) {
     // 1. Parse primary color (REQUIRED)
     final primary = ColorUtils.hexToColor(config.palette.primary);
     final onPrimary = ColorUtils.getContrastColor(primary);
@@ -98,16 +133,33 @@ class ThemeGenerator {
     // Tertiary is used for accent in Material 3
     final onTertiary = ColorUtils.getContrastColor(accent);
 
-    // 4. Neutral/Surface colors (fixed for clean UX)
-    const surface = Color(0xFFFFFFFF); // clr_surface
-    const onSurface = Color(0xFF111827); // clr_text_main
+    // 4. Neutral/Surface colors
+    final surface = brightness == Brightness.dark
+        ? const Color(0xFF1F2937)
+        : const Color(0xFFFFFFFF);
+    final onSurface = brightness == Brightness.dark
+        ? const Color(0xFFF3F4F6)
+        : const Color(0xFF111827);
+
+    // 5. Container colors
+    final surfaceContainerHighest = brightness == Brightness.dark
+        ? const Color(0xFF374151)
+        : const Color(0xFFF0F2F5);
 
     // 6. Semantic states (fixed)
     const error = Color(0xFFEF4444); // clr_error
     const onError = Color(0xFFFFFFFF);
 
+    // 7. Outline
+    final outline = brightness == Brightness.dark
+        ? const Color(0xFF4B5563)
+        : const Color(0xFFE5E7EB);
+    final outlineVariant = brightness == Brightness.dark
+        ? const Color(0xFF374151)
+        : const Color(0xFFF3F4F6);
+
     return ColorScheme(
-      brightness: Brightness.light,
+      brightness: brightness,
 
       // Brand colors
       primary: primary,
@@ -120,15 +172,15 @@ class ThemeGenerator {
       // Surface colors
       surface: surface,
       onSurface: onSurface,
-      surfaceContainerHighest: const Color(0xFFF0F2F5), // clr_surface_variant
+      surfaceContainerHighest: surfaceContainerHighest,
 
       // Error states
       error: error,
       onError: onError,
 
       // Outline/borders
-      outline: const Color(0xFFE5E7EB),
-      outlineVariant: const Color(0xFFF3F4F6),
+      outline: outline,
+      outlineVariant: outlineVariant,
     );
   }
 }
