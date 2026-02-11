@@ -12,11 +12,10 @@ class MtuConfig extends UniversityConfig {
   Color get primaryColor => const Color(0xFF800000);
 
   @override
-  // TODO: implement logoPath
-  String get logoPath => throw UnimplementedError();
+  String get logoPath => 'assets/mtu/logo_horizontal.png';
 
   @override
-  // TODO: implement secondaryColor
-  Color get secondaryColor => throw UnimplementedError(); // Bordo
+  Color get secondaryColor =>
+      const Color(0xFFFDB913); // Gold/Yellow (Bordo-Mavi or Bordo-Gold usually)
   // ...
 }
