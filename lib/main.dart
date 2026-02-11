@@ -8,6 +8,7 @@ import 'core/theme/theme_provider.dart';
 import 'core/config/tenant_config_provider.dart';
 import 'core/providers/locale_provider.dart';
 import 'core/providers/theme_mode_provider.dart';
+import 'features/calendar/domain/calendar_entry.dart';
 import 'features/auth/domain/auth_state.dart';
 import 'features/auth/presentation/auth_controller.dart';
 import 'features/auth/presentation/login_screen.dart';
@@ -19,9 +20,12 @@ void main() async {
   // Initialize Hive
   await Hive.initFlutter();
 
+  Hive.registerAdapter(CalendarEntryAdapter());
+
   await Hive.openBox('authBox');
   await Hive.openBox('cacheBox');
   await Hive.openBox('settingsBox');
+  await Hive.openBox<CalendarEntry>('calendarBox');
 
   runApp(const ProviderScope(child: MyApp()));
 }

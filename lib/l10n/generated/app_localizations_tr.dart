@@ -100,4 +100,18 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get connectionError => 'Bağlantı hatası';
+
+  @override
+  String get academicCalendarTitle => 'Akademik Takvim';
+
+  @override
+  String get calendarNowTag => 'ŞİMDİ';
+
+  @override
+  String get calendarEmpty => 'Takvim bilgisi bulunamadı.';
+
+  @override
+  String calendarError(String error) {
+    return 'Takvim yüklenemedi: $error';
+  }
 }

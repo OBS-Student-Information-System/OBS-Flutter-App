@@ -48,5 +48,16 @@
   "errorOccurred": "Bir hata oluştu",
   "sessionExpired": "Oturum süresi doldu. Lütfen yenileyin.",
   "invalidCredentials": "Giriş başarısız, bilgileri kontrol edin.",
-  "connectionError": "Bağlantı hatası"
+  "connectionError": "Bağlantı hatası",
+  "academicCalendarTitle": "Akademik Takvim",
+  "calendarNowTag": "ŞİMDİ",
+  "calendarEmpty": "Takvim bilgisi bulunamadı.",
+  "calendarError": "Takvim yüklenemedi: {error}",
+  "@calendarError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  }
 }

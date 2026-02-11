@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../grades/presentation/grades_screen.dart';
+import '../../calendar/presentation/calendar_screen.dart';
 import '../../auth/presentation/auth_controller.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -42,6 +43,19 @@ class HomeScreen extends ConsumerWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const GradesScreen()),
+              );
+            },
+          ),
+          _buildModuleCard(
+            context,
+            icon: Icons.calendar_month,
+            title: 'Akademik Takvim', // Localize later
+            color:
+                Colors.green, // Changed color to avoid conflict with transcript
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const CalendarScreen()),
               );
             },
           ),

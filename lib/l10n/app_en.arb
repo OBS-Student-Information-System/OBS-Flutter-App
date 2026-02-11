@@ -27,5 +27,9 @@
   "errorOccurred": "An error occurred",
   "sessionExpired": "Session expired. Please refresh.",
   "invalidCredentials": "Login failed, check credentials.",
-  "connectionError": "Connection error"
+  "connectionError": "Connection error",
+  "academicCalendarTitle": "Academic Calendar",
+  "calendarNowTag": "NOW",
+  "calendarEmpty": "No calendar data found.",
+  "calendarError": "Failed to load calendar: {error}"
 }
