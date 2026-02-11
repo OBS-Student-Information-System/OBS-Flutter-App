@@ -18,7 +18,7 @@ import 'app_localizations_tr.dart';
 /// `supportedLocales` list. For example:
 ///
 /// ```dart
-/// import 'l10n/app_localizations.dart';
+/// import 'generated/app_localizations.dart';
 ///
 /// return MaterialApp(
 ///   localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -104,17 +104,65 @@ abstract class AppLocalizations {
   /// **'Giriş Yap'**
   String get loginTitle;
 
-  /// No description provided for @username.
+  /// No description provided for @usernameLabel.
   ///
   /// In tr, this message translates to:
-  /// **'Öğrenci Numarası'**
-  String get username;
+  /// **'Öğrenci No'**
+  String get usernameLabel;
 
-  /// No description provided for @password.
+  /// No description provided for @usernameHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'123456789'**
+  String get usernameHint;
+
+  /// No description provided for @passwordLabel.
   ///
   /// In tr, this message translates to:
   /// **'Şifre'**
-  String get password;
+  String get passwordLabel;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'••••••'**
+  String get passwordHint;
+
+  /// No description provided for @captchaLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güvenlik Kodu'**
+  String get captchaLabel;
+
+  /// No description provided for @captchaHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'123'**
+  String get captchaHint;
+
+  /// No description provided for @loginButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Giriş Yap'**
+  String get loginButton;
+
+  /// No description provided for @quickLoginTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenci No'**
+  String get quickLoginTitle;
+
+  /// No description provided for @switchUserButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başka Kullanıcı'**
+  String get switchUserButton;
+
+  /// No description provided for @footerCopyright.
+  ///
+  /// In tr, this message translates to:
+  /// **'© 2026 OBS Mobile'**
+  String get footerCopyright;
 
   /// No description provided for @gradesTitle.
   ///
@@ -122,11 +170,107 @@ abstract class AppLocalizations {
   /// **'Notlarım'**
   String get gradesTitle;
 
-  /// No description provided for @offlineWarning.
+  /// No description provided for @noGradesFound.
   ///
   /// In tr, this message translates to:
-  /// **'Çevrimdışı moddasınız. Veriler güncel olmayabilir.'**
-  String get offlineWarning;
+  /// **'Bu dönem kayıtlı ders bulunamadı'**
+  String get noGradesFound;
+
+  /// No description provided for @termLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dönem:'**
+  String get termLabel;
+
+  /// No description provided for @courseCodeLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders Kodu'**
+  String get courseCodeLabel;
+
+  /// No description provided for @midtermLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vize'**
+  String get midtermLabel;
+
+  /// No description provided for @finalLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Final'**
+  String get finalLabel;
+
+  /// No description provided for @makeupLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütünleme'**
+  String get makeupLabel;
+
+  /// No description provided for @letterGradeLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harf Notu'**
+  String get letterGradeLabel;
+
+  /// No description provided for @homeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ana Sayfa'**
+  String get homeTitle;
+
+  /// No description provided for @gradesModuleTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Notlar'**
+  String get gradesModuleTitle;
+
+  /// No description provided for @transcriptModuleTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Transkript'**
+  String get transcriptModuleTitle;
+
+  /// No description provided for @updatedMinutesAgo.
+  ///
+  /// In tr, this message translates to:
+  /// **'{minutes} dakika önce güncellendi'**
+  String updatedMinutesAgo(int minutes);
+
+  /// No description provided for @updatedHoursAgo.
+  ///
+  /// In tr, this message translates to:
+  /// **'{hours} saat önce güncellendi'**
+  String updatedHoursAgo(int hours);
+
+  /// No description provided for @updatedAtDate.
+  ///
+  /// In tr, this message translates to:
+  /// **'{date} tarihinde güncellendi'**
+  String updatedAtDate(String date);
+
+  /// No description provided for @errorOccurred.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir hata oluştu'**
+  String get errorOccurred;
+
+  /// No description provided for @sessionExpired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturum süresi doldu. Lütfen yenileyin.'**
+  String get sessionExpired;
+
+  /// No description provided for @invalidCredentials.
+  ///
+  /// In tr, this message translates to:
+  /// **'Giriş başarısız, bilgileri kontrol edin.'**
+  String get invalidCredentials;
+
+  /// No description provided for @connectionError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı hatası'**
+  String get connectionError;
 }
 
 class _AppLocalizationsDelegate

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import '../../grades/presentation/grades_screen.dart';
 import '../../auth/presentation/auth_controller.dart';
 
@@ -10,10 +11,11 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Ana Sayfa'),
+        title: Text(l10n.homeTitle),
         backgroundColor: colorScheme.primary,
         foregroundColor: colorScheme.onPrimary,
         actions: [
@@ -34,7 +36,7 @@ class HomeScreen extends ConsumerWidget {
           _buildModuleCard(
             context,
             icon: Icons.assignment,
-            title: "Notlar",
+            title: l10n.gradesModuleTitle,
             color: Colors.blue,
             onTap: () {
               Navigator.push(
@@ -46,7 +48,7 @@ class HomeScreen extends ConsumerWidget {
           _buildModuleCard(
             context,
             icon: Icons.description,
-            title: "Transkript",
+            title: l10n.transcriptModuleTitle,
             color: Colors.orange,
             onTap: () {},
           ),

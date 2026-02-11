@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import '../../l10n/generated/app_localizations.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 import 'core/theme/theme_provider.dart';
 import 'core/config/tenant_config_provider.dart';
+import 'core/providers/locale_provider.dart';
 import 'features/auth/domain/auth_state.dart';
 import 'features/auth/presentation/auth_controller.dart';
 import 'features/auth/presentation/login_screen.dart';
@@ -20,6 +23,7 @@ void main() async {
 
   await Hive.openBox('authBox');
   await Hive.openBox('cacheBox');
+  await Hive.openBox('settingsBox');
 
   runApp(const ProviderScope(child: MyApp()));
 }
@@ -32,6 +36,7 @@ class MyApp extends ConsumerWidget {
     // Watch tenant config and theme
     final tenantConfigAsync = ref.watch(tenantConfigProvider);
     final themeAsync = ref.watch(appThemeProvider);
+    final locale = ref.watch(appLocaleProvider);
 
     // Watch auth state
     final authState = ref.watch(authControllerProvider);
@@ -69,6 +74,15 @@ class MyApp extends ConsumerWidget {
               title: config.institution.nameShort,
               debugShowCheckedModeBanner: false,
               theme: theme, // Theme from Theme Engine v2.0
+              locale: locale,
+
+              localizationsDelegates: const [
+                AppLocalizations.delegate,
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              supportedLocales: AppLocalizations.supportedLocales,
 
               // Route based on auth state
               home: switch (authState.status) {

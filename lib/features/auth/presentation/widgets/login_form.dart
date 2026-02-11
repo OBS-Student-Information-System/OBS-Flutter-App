@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import 'smart_captcha_row.dart';
 
 class LoginForm extends StatefulWidget {
@@ -41,6 +42,7 @@ class _LoginFormState extends State<LoginForm> {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -52,10 +54,14 @@ class _LoginFormState extends State<LoginForm> {
           textInputAction: TextInputAction.next,
           onSubmitted: (_) => widget.passFocusNode.requestFocus(),
           decoration: InputDecoration(
-            labelText: 'Öğrenci No',
-            hintText: '123456789',
+            labelText: l10n.usernameLabel,
+            hintText: l10n.usernameHint,
             prefixIcon: Icon(Icons.person_outline, color: colorScheme.primary),
-            errorText: widget.credentialError,
+            errorText: widget.credentialError != null &&
+                    (widget.credentialError!.contains('Giriş başarısız') ||
+                        widget.credentialError!.contains('Login failed'))
+                ? l10n.invalidCredentials
+                : widget.credentialError,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
             ),
@@ -87,8 +93,8 @@ class _LoginFormState extends State<LoginForm> {
           textInputAction: TextInputAction.next,
           onSubmitted: (_) => widget.captchaFocusNode.requestFocus(),
           decoration: InputDecoration(
-            labelText: 'Şifre',
-            hintText: '••••••',
+            labelText: l10n.passwordLabel,
+            hintText: l10n.passwordHint,
             prefixIcon: Icon(Icons.lock_outline, color: colorScheme.primary),
             suffixIcon: IconButton(
               icon: Icon(
@@ -146,7 +152,7 @@ class _LoginFormState extends State<LoginForm> {
                     child: CircularProgressIndicator(
                         strokeWidth: 2, color: Colors.white),
                   )
-                : const Text('Giriş Yap', style: TextStyle(fontSize: 16)),
+                : Text(l10n.loginButton, style: const TextStyle(fontSize: 16)),
           ),
         ),
       ],

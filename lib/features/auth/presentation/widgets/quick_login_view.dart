@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import 'smart_captcha_row.dart';
 
 class QuickLoginView extends StatelessWidget {
@@ -35,6 +36,7 @@ class QuickLoginView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -57,7 +59,7 @@ class QuickLoginView extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Öğrenci No',
+                      l10n.quickLoginTitle,
                       style: TextStyle(
                         fontSize: 12,
                         color: colorScheme.onSurface.withValues(alpha: 0.6),
@@ -109,7 +111,7 @@ class QuickLoginView extends StatelessWidget {
                     child: CircularProgressIndicator(
                         strokeWidth: 2, color: Colors.white),
                   )
-                : const Text('Giriş Yap', style: TextStyle(fontSize: 16)),
+                : Text(l10n.loginButton, style: const TextStyle(fontSize: 16)),
           ),
         ),
         const SizedBox(height: 16),
@@ -118,7 +120,7 @@ class QuickLoginView extends StatelessWidget {
         OutlinedButton.icon(
           onPressed: onSwitchUser,
           icon: const Icon(Icons.swap_horiz),
-          label: const Text('Başka Kullanıcı'),
+          label: Text(l10n.switchUserButton),
           style: OutlinedButton.styleFrom(
             padding: const EdgeInsets.symmetric(vertical: 16),
             shape: RoundedRectangleBorder(

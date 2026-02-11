@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import '../data/grades_repository.dart';
 import 'widgets/grade_card.dart';
 
@@ -58,11 +59,12 @@ class _GradesScreenState extends ConsumerState<GradesScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF3F4F6), // clr_background
       appBar: AppBar(
-        title: const Text('Notlarım'),
+        title: Text(l10n.gradesTitle),
         backgroundColor: colorScheme.primary,
         foregroundColor: colorScheme.onPrimary,
         elevation: 0,
@@ -106,7 +108,7 @@ class _GradesScreenState extends ConsumerState<GradesScreen> {
                               ),
                               const SizedBox(height: 16),
                               Text(
-                                'Bu dönem kayıtlı ders bulunamadı',
+                                l10n.noGradesFound,
                                 style: TextStyle(
                                   fontSize: 16,
                                   color: colorScheme.onSurface
@@ -151,13 +153,14 @@ class _GradesScreenState extends ConsumerState<GradesScreen> {
   }
 
   Widget _buildSemesterFilter(ColorScheme colorScheme) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.all(16),
       color: Colors.white,
       child: Row(
         children: [
           Text(
-            'Dönem:',
+            l10n.termLabel,
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,

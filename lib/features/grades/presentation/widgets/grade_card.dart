@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import '../../domain/grade.dart';
 
 class GradeCard extends StatefulWidget {
@@ -76,8 +77,7 @@ class _GradeCardState extends State<GradeCard> {
                             height: 8,
                             decoration: const BoxDecoration(
                               shape: BoxShape.circle,
-                              color: Color(
-                                  0xFFFF6B35), // clr_accent (orange)
+                              color: Color(0xFFFF6B35), // clr_accent (orange)
                             ),
                           )
                         : null,
@@ -170,6 +170,7 @@ class _GradeCardState extends State<GradeCard> {
 
   /// Build expanded content with detailed breakdown
   Widget _buildExpandedContent(ColorScheme colorScheme) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -181,7 +182,7 @@ class _GradeCardState extends State<GradeCard> {
         children: [
           // Course Code
           _buildDetailRow(
-            'Ders Kodu',
+            l10n.courseCodeLabel,
             widget.grade.courseCode,
             colorScheme,
           ),
@@ -190,7 +191,7 @@ class _GradeCardState extends State<GradeCard> {
           // Midterm
           if (widget.grade.midterm != null)
             _buildDetailRow(
-              'Vize',
+              l10n.midtermLabel,
               widget.grade.midterm!,
               colorScheme,
             ),
@@ -198,7 +199,7 @@ class _GradeCardState extends State<GradeCard> {
           // Final
           if (widget.grade.finalExam != null)
             _buildDetailRow(
-              'Final',
+              l10n.finalLabel,
               widget.grade.finalExam!,
               colorScheme,
             ),
@@ -206,7 +207,7 @@ class _GradeCardState extends State<GradeCard> {
           // Makeup
           if (widget.grade.makeup != null)
             _buildDetailRow(
-              'Bütünleme',
+              l10n.makeupLabel,
               widget.grade.makeup!,
               colorScheme,
             ),
@@ -215,7 +216,7 @@ class _GradeCardState extends State<GradeCard> {
           if (widget.grade.letterGrade != null) ...[
             const Divider(height: 16),
             _buildDetailRow(
-              'Harf Notu',
+              l10n.letterGradeLabel,
               widget.grade.letterGrade!,
               colorScheme,
               isBold: true,
@@ -281,15 +282,17 @@ class _GradeCardState extends State<GradeCard> {
   }
 
   String _formatTimestamp(DateTime timestamp) {
+    final l10n = AppLocalizations.of(context)!;
     final now = DateTime.now();
     final diff = now.difference(timestamp);
 
     if (diff.inMinutes < 60) {
-      return '${diff.inMinutes} dakika önce güncellendi';
+      return l10n.updatedMinutesAgo(diff.inMinutes);
     } else if (diff.inHours < 24) {
-      return '${diff.inHours} saat önce güncellendi';
+      return l10n.updatedHoursAgo(diff.inHours);
     } else {
-      return '${timestamp.day}/${timestamp.month}/${timestamp.year} tarihinde güncellendi';
+      final dateStr = '${timestamp.day}/${timestamp.month}/${timestamp.year}';
+      return l10n.updatedAtDate(dateStr);
     }
   }
 }
