@@ -74,9 +74,9 @@ class _GradeCardState extends State<GradeCard> {
                         ? Container(
                             width: 8,
                             height: 8,
-                            decoration: BoxDecoration(
+                            decoration: const BoxDecoration(
                               shape: BoxShape.circle,
-                              color: const Color(
+                              color: Color(
                                   0xFFFF6B35), // clr_accent (orange)
                             ),
                           )

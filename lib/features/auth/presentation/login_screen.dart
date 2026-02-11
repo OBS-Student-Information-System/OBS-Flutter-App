@@ -127,7 +127,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     // Watch auth state for errors
     final authState = ref.watch(authControllerProvider);
     final credentialError = authState.errorMessage; // Simplify handling
-    final captchaError = null; // Can be improved
+    const captchaError = null; // Can be improved
 
     return Scaffold(
       body: Center(

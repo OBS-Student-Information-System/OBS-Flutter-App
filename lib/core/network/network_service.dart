@@ -20,8 +20,8 @@ class NetworkService {
           baseUrl: baseUrl,
           validateStatus: (status) =>
               true, // Accept all status codes (including 401, 500)
-          connectTimeout: const Duration(seconds: 10),
-          receiveTimeout: const Duration(seconds: 10),
+          connectTimeout: const Duration(seconds: 60),
+          receiveTimeout: const Duration(seconds: 60),
         )) {
     // Interceptor: Add logging
     _dio.interceptors.add(InterceptorsWrapper(
