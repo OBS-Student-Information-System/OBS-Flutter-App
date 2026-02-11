@@ -1,0 +1,13 @@
+class StorageConstants {
+  // Hive Boxes
+  static const String boxAuth = 'authBox';
+  static const String boxGrade = 'gradeBox';
+
+  // Auth Box Keys
+  static const String keyAuthCookies = 'auth_cookies';
+  static const String keyUsername = 'username';
+  static const String keyViewState = 'viewstate';
+  static const String keyInitCookies = 'init_cookies';
+  static const String keySavedStudentNo = 'saved_student_no';
+  static const String keySavedPassword = 'saved_password';
+}

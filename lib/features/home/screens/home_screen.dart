@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../grades/presentation/grades_screen.dart';
+import '../../auth/presentation/auth_controller.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -19,7 +20,7 @@ class HomeScreen extends ConsumerWidget {
           IconButton(
             icon: const Icon(Icons.logout),
             onPressed: () {
-              // TODO: AuthController'a logout metodu ekleyip buradan çağıracağız.
+              ref.read(authControllerProvider.notifier).logout();
             },
           )
         ],
