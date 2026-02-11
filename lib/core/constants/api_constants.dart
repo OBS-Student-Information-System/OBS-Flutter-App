@@ -1,0 +1,26 @@
+class ApiConstants {
+  // Actions
+  static const String actionInitLogin = 'init_login';
+  static const String actionLogin = 'login';
+  static const String actionGetGrades = 'get_grades';
+  static const String actionGetTerms = 'get_available_terms';
+
+  // Response Keys
+  static const String status = 'status';
+  static const String data = 'data';
+  static const String message = 'message';
+  static const String errorCode = 'error_code';
+
+  // Status Values
+  static const String statusSuccess = 'success';
+  static const String statusError = 'error';
+
+  // Request Keys
+  static const String action = 'action';
+  static const String username = 'username';
+  static const String password = 'password';
+  static const String captcha = 'captcha';
+  static const String viewStateData = 'view_state_data';
+  static const String cookies = 'cookies';
+  static const String termId = 'term_id';
+}

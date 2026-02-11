@@ -1,15 +1,18 @@
 import 'package:dio/dio.dart';
 import 'package:hive/hive.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter/foundation.dart'; // For debugPrint
 import '../../../core/network/network_service.dart';
 import '../domain/grade.dart';
+import '../../../core/constants/api_constants.dart';
+import '../../../core/constants/storage_constants.dart';
 
 part 'grades_repository.g.dart';
 
 @Riverpod(keepAlive: true)
 Future<GradesRepository> gradesRepository(GradesRepositoryRef ref) async {
   final networkService = await ref.watch(networkServiceProvider.future);
-  final gradesBox = await Hive.openBox<Grade>('gradeBox');
+  final gradesBox = await Hive.openBox<Grade>(StorageConstants.boxGrade);
   return GradesRepository(networkService.client, gradesBox);
 }
 
@@ -23,43 +26,42 @@ class GradesRepository {
   /// Implements stale-while-revalidate pattern
   Future<List<Grade>> fetchGrades({String? termId}) async {
     try {
-      print('[REPO] fetchGrades started for term: $termId');
+      debugPrint('[REPO] fetchGrades started for term: $termId');
       // Get cached grades immediately (if exist)
       final List<Grade> cachedGrades = getCachedGrades(termId: termId);
-      print('[REPO] Found ${cachedGrades.length} cached grades');
+      debugPrint('[REPO] Found ${cachedGrades.length} cached grades');
 
       // Get auth cookies from authBox
-      final authBox = await Hive.openBox('authBox');
-      final cookies = authBox.get('auth_cookies');
+      final authBox = await Hive.openBox(StorageConstants.boxAuth);
+      final cookies = authBox.get(StorageConstants.keyAuthCookies);
 
       if (cookies == null) {
         // Not authenticated, return cache or empty
-        print(
+        debugPrint(
             '[REPO] No cookies, returning ${cachedGrades.length} cached grades');
         return cachedGrades;
       }
 
       // Call backend
-      print('[REPO] Calling backend for grades...');
+      debugPrint('[REPO] Calling backend for grades...');
       final response = await _dio.post(
         '', // Vercel function endpoint
         data: {
-          'action': 'get_grades',
-          'cookies': cookies,
-          if (termId != null) 'term_id': termId, // Add term_id if provided
+          ApiConstants.action: ApiConstants.actionGetGrades,
+          ApiConstants.cookies: cookies,
+          if (termId != null) ApiConstants.termId: termId,
         },
       );
 
-      print('[REPO] Grades response status: ${response.statusCode}');
-      print('[REPO] Grades response data: ${response.data}');
+      debugPrint('[REPO] Grades response status: ${response.statusCode}');
 
       // Parse response
       if (response.data is Map<String, dynamic>) {
         final data = response.data as Map<String, dynamic>;
 
-        if (data['status'] == 'success') {
-          final gradesData = data['data'] as List;
-          print('[REPO] Got ${gradesData.length} grades from backend');
+        if (data[ApiConstants.status] == ApiConstants.statusSuccess) {
+          final gradesData = data[ApiConstants.data] as List;
+          debugPrint('[REPO] Got ${gradesData.length} grades from backend');
           final newGrades = gradesData
               .map((json) => Grade.fromJson(json as Map<String, dynamic>))
               .toList();
@@ -69,20 +71,21 @@ class GradesRepository {
 
           // Save to cache
           await _saveGradesToCache(gradesWithNewFlag, termId: termId);
-          print('[REPO] Saved ${gradesWithNewFlag.length} grades to cache');
+          debugPrint(
+              '[REPO] Saved ${gradesWithNewFlag.length} grades to cache');
 
           return gradesWithNewFlag;
         } else {
-          print('[REPO] Backend error: ${data['message']}');
+          debugPrint('[REPO] Backend error: ${data[ApiConstants.message]}');
         }
       }
 
       // Fallback to cache if backend fails
-      print('[REPO] Falling back to ${cachedGrades.length} cached grades');
+      debugPrint('[REPO] Falling back to ${cachedGrades.length} cached grades');
       return cachedGrades;
     } catch (e, stackTrace) {
-      print('[REPO ERROR] fetchGrades failed: $e');
-      print('[REPO ERROR] Stack: $stackTrace');
+      debugPrint('[REPO ERROR] fetchGrades failed: $e');
+      debugPrint('[REPO ERROR] Stack: $stackTrace');
       // Network error, return cached grades
       return getCachedGrades(termId: termId);
     }
@@ -155,39 +158,38 @@ class GradesRepository {
   /// Get available semesters from backend
   Future<List<Map<String, String>>> fetchAvailableTerms() async {
     try {
-      print('[REPO] fetchAvailableTerms started');
+      debugPrint('[REPO] fetchAvailableTerms started');
       // Get auth cookies
-      final authBox = await Hive.openBox('authBox');
-      final cookies = authBox.get('auth_cookies');
+      final authBox = await Hive.openBox(StorageConstants.boxAuth);
+      final cookies = authBox.get(StorageConstants.keyAuthCookies);
 
-      print('[REPO] Cookies: ${cookies != null ? "Found" : "NULL"}');
+      debugPrint('[REPO] Cookies: ${cookies != null ? "Found" : "NULL"}');
 
       if (cookies == null) {
         // Return empty if not authenticated
-        print('[REPO] No cookies, returning empty');
+        debugPrint('[REPO] No cookies, returning empty');
         return [];
       }
 
       // Call backend
-      print('[REPO] Calling backend for available terms...');
+      debugPrint('[REPO] Calling backend for available terms...');
       final response = await _dio.post(
         '',
         data: {
-          'action': 'get_available_terms',
-          'cookies': cookies,
+          ApiConstants.action: ApiConstants.actionGetTerms,
+          ApiConstants.cookies: cookies,
         },
       );
 
-      print('[REPO] Response status: ${response.statusCode}');
-      print('[REPO] Response data: ${response.data}');
+      debugPrint('[REPO] Response status: ${response.statusCode}');
 
       // Parse response
       if (response.data is Map<String, dynamic>) {
         final data = response.data as Map<String, dynamic>;
 
-        if (data['status'] == 'success') {
-          final termsData = data['data'] as List;
-          print('[REPO] Got ${termsData.length} terms');
+        if (data[ApiConstants.status] == ApiConstants.statusSuccess) {
+          final termsData = data[ApiConstants.data] as List;
+          debugPrint('[REPO] Got ${termsData.length} terms');
           return termsData.map((term) {
             return {
               'term_id': term['term_id'] as String,
@@ -195,14 +197,15 @@ class GradesRepository {
             };
           }).toList();
         } else {
-          print('[REPO] Backend returned error: ${data['message']}');
+          debugPrint(
+              '[REPO] Backend returned error: ${data[ApiConstants.message]}');
         }
       }
 
       return [];
     } catch (e, stackTrace) {
-      print('[REPO ERROR] fetchAvailableTerms failed: $e');
-      print('[REPO ERROR] Stack: $stackTrace');
+      debugPrint('[REPO ERROR] fetchAvailableTerms failed: $e');
+      debugPrint('[REPO ERROR] Stack: $stackTrace');
       return [];
     }
   }
