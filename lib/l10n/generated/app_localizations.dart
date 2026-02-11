@@ -271,6 +271,30 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bağlantı hatası'**
   String get connectionError;
+
+  /// No description provided for @academicCalendarTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akademik Takvim'**
+  String get academicCalendarTitle;
+
+  /// No description provided for @calendarNowTag.
+  ///
+  /// In tr, this message translates to:
+  /// **'ŞİMDİ'**
+  String get calendarNowTag;
+
+  /// No description provided for @calendarEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takvim bilgisi bulunamadı.'**
+  String get calendarEmpty;
+
+  /// No description provided for @calendarError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takvim yüklenemedi: {error}'**
+  String calendarError(String error);
 }
 
 class _AppLocalizationsDelegate

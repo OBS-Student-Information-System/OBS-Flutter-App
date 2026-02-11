@@ -100,4 +100,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get connectionError => 'Connection error';
+
+  @override
+  String get academicCalendarTitle => 'Academic Calendar';
+
+  @override
+  String get calendarNowTag => 'NOW';
+
+  @override
+  String get calendarEmpty => 'No calendar data found.';
+
+  @override
+  String calendarError(String error) {
+    return 'Failed to load calendar: $error';
+  }
 }
