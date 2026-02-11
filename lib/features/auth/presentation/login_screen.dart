@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/auth_repository.dart';
 import 'auth_controller.dart';
 import 'widgets/login_header.dart';
 import 'widgets/login_form.dart';
 import 'widgets/quick_login_view.dart';
+import 'widgets/language_selector.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -137,6 +139,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               // Logo/Header Area
+              const Align(
+                alignment: Alignment.topRight,
+                child: LanguageSelector(),
+              ),
+              const SizedBox(height: 24),
               const LoginHeader(),
               const SizedBox(height: 32),
 
@@ -151,7 +158,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
               // Footer
               Text(
-                '© 2026 OBS Mobile',
+                AppLocalizations.of(context)!.footerCopyright,
                 style: TextStyle(color: colorScheme.outline),
               ),
             ],

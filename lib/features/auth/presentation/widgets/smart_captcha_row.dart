@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 
 class SmartCaptchaRow extends StatelessWidget {
   final TextEditingController controller;
@@ -24,6 +25,7 @@ class SmartCaptchaRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -37,8 +39,8 @@ class SmartCaptchaRow extends StatelessWidget {
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => onSubmitted(),
             decoration: InputDecoration(
-              labelText: 'Güvenlik Kodu',
-              hintText: '123',
+              labelText: l10n.captchaLabel,
+              hintText: l10n.captchaHint,
               errorText: errorText,
               prefixIcon: Icon(Icons.security, color: colorScheme.primary),
               border: OutlineInputBorder(

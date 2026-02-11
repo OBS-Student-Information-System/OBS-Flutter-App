@@ -1,7 +1,52 @@
 {
   "loginTitle": "Giriş Yap",
-  "username": "Öğrenci Numarası",
-  "password": "Şifre",
+  "usernameLabel": "Öğrenci No",
+  "usernameHint": "123456789",
+  "passwordLabel": "Şifre",
+  "passwordHint": "••••••",
+  "captchaLabel": "Güvenlik Kodu",
+  "captchaHint": "123",
+  "loginButton": "Giriş Yap",
+  "quickLoginTitle": "Öğrenci No",
+  "switchUserButton": "Başka Kullanıcı",
+  "footerCopyright": "© 2026 OBS Mobile",
   "gradesTitle": "Notlarım",
-  "offlineWarning": "Çevrimdışı moddasınız. Veriler güncel olmayabilir."
+  "noGradesFound": "Bu dönem kayıtlı ders bulunamadı",
+  "termLabel": "Dönem:",
+  "courseCodeLabel": "Ders Kodu",
+  "midtermLabel": "Vize",
+  "finalLabel": "Final",
+  "makeupLabel": "Bütünleme",
+  "letterGradeLabel": "Harf Notu",
+  "homeTitle": "Ana Sayfa",
+  "gradesModuleTitle": "Notlar",
+  "transcriptModuleTitle": "Transkript",
+  "updatedMinutesAgo": "{minutes} dakika önce güncellendi",
+  "@updatedMinutesAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "updatedHoursAgo": "{hours} saat önce güncellendi",
+  "@updatedHoursAgo": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "updatedAtDate": "{date} tarihinde güncellendi",
+  "@updatedAtDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "errorOccurred": "Bir hata oluştu",
+  "sessionExpired": "Oturum süresi doldu. Lütfen yenileyin.",
+  "invalidCredentials": "Giriş başarısız, bilgileri kontrol edin.",
+  "connectionError": "Bağlantı hatası"
 }
