@@ -31,6 +31,8 @@ dependencies:
   fluttertoast: ^8.2.4
   date_format: ^2.0.7
   cupertino_icons: ^1.0.6
+  printing: ^5.14.2
+  pdf: ^3.11.3
 
 dev_dependencies:
   flutter_test:

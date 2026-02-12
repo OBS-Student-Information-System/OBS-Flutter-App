@@ -4,6 +4,7 @@ import '../../../../l10n/generated/app_localizations.dart';
 import '../../grades/presentation/grades_screen.dart';
 import '../../calendar/presentation/calendar_screen.dart';
 import '../../schedule/presentation/schedule_screen.dart';
+import '../../transcript/presentation/transcript_screen.dart';
 import '../../auth/presentation/auth_controller.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -76,7 +77,12 @@ class HomeScreen extends ConsumerWidget {
             icon: Icons.description,
             label: l10n.transcriptModuleTitle,
             color: Colors.indigo,
-            onTap: () {},
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const TranscriptScreen()),
+              );
+            },
           ),
         ],
       ),

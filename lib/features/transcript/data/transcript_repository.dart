@@ -1,0 +1,99 @@
+import 'package:dio/dio.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+import '../../../core/constants/storage_constants.dart';
+import '../../../core/constants/api_constants.dart';
+import '../../../core/network/network_service.dart';
+import '../domain/transcript_model.dart';
+
+part 'transcript_repository.g.dart';
+
+@Riverpod(keepAlive: true)
+Future<TranscriptRepository> transcriptRepository(
+    TranscriptRepositoryRef ref) async {
+  final networkService = ref.watch(networkServiceProvider);
+  return TranscriptRepository(networkService.valueOrNull?.client ?? Dio());
+}
+
+@Riverpod(keepAlive: true)
+Future<Transcript?> transcript(TranscriptRef ref) async {
+  final repo = await ref.watch(transcriptRepositoryProvider.future);
+  return repo.getTranscript();
+}
+
+/// Repository for transcript data with offline caching.
+/// Implements stale-while-revalidate pattern for optimal UX.
+class TranscriptRepository {
+  final Dio _dio;
+  final Box _transcriptBox;
+
+  TranscriptRepository(this._dio)
+      : _transcriptBox = Hive.box(StorageConstants.boxTranscript);
+
+  /// Gets cached transcript from local storage.
+  Transcript? getCachedTranscript() {
+    return _transcriptBox.get(StorageConstants.keyTranscript) as Transcript?;
+  }
+
+  /// Fetches transcript with stale-while-revalidate pattern.
+  /// Returns cached data immediately if available, fetches fresh data in background.
+  Future<Transcript?> getTranscript() async {
+    // 1. Return cached data immediately if available
+    final cached = getCachedTranscript();
+    if (cached != null) {
+      // Trigger background refresh (fire and forget)
+      _fetchAndCache();
+      return cached;
+    }
+
+    // 2. No cache available, fetch from network (with loading state)
+    return _fetchAndCache();
+  }
+
+  /// Forces a fresh fetch from network (bypasses cache).
+  Future<Transcript?> refreshTranscript() async {
+    return _fetchAndCache();
+  }
+
+  /// Internal method to fetch from network and update cache.
+  Future<Transcript?> _fetchAndCache() async {
+    try {
+      final authBox = await Hive.openBox(StorageConstants.boxAuth);
+      final cookies = authBox.get(StorageConstants.keyAuthCookies);
+
+      if (cookies == null) {
+        // Return cached if available, null otherwise
+        return getCachedTranscript();
+      }
+
+      final response = await _dio.post(
+        '',
+        data: {
+          ApiConstants.action: 'get_transcript',
+          ApiConstants.cookies: cookies,
+        },
+      );
+
+      if (response.data is Map<String, dynamic>) {
+        final data = response.data as Map<String, dynamic>;
+
+        if (data[ApiConstants.status] == ApiConstants.statusSuccess) {
+          final transcriptData =
+              data[ApiConstants.data] as Map<String, dynamic>;
+          final transcript = Transcript.fromJson(transcriptData);
+
+          // Save to cache
+          await _transcriptBox.put(StorageConstants.keyTranscript, transcript);
+
+          return transcript;
+        }
+      }
+
+      // Fetch failed, return cached if available
+      return getCachedTranscript();
+    } catch (e) {
+      // On error, return cached if available
+      return getCachedTranscript();
+    }
+  }
+}

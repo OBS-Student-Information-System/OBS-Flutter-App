@@ -2,6 +2,7 @@ class StorageConstants {
   // Hive Boxes
   static const String boxAuth = 'authBox';
   static const String boxGrade = 'gradeBox';
+  static const String boxTranscript = 'transcriptBox';
 
   // Auth Box Keys
   static const String keyAuthCookies = 'auth_cookies';
@@ -10,4 +11,7 @@ class StorageConstants {
   static const String keyInitCookies = 'init_cookies';
   static const String keySavedStudentNo = 'saved_student_no';
   static const String keySavedPassword = 'saved_password';
+
+  // Transcript Box Keys
+  static const String keyTranscript = 'transcript';
 }
