@@ -38,7 +38,6 @@ class AuthRepository {
   // --- 2. INIT LOGIN (Captcha) ---
   Future<String?> initLogin() async {
     try {
-      debugPrint("Init Login: Requesting captcha from backend...");
       final response = await _dio.post(
         '', // Base URL handled by Dio interceptor
         data: {ApiConstants.action: ApiConstants.actionInitLogin},
@@ -59,7 +58,7 @@ class AuthRepository {
         }
       }
     } catch (e) {
-      debugPrint("Init Error: $e");
+      return null;
     }
     return null;
   }
@@ -116,7 +115,6 @@ class AuthRepository {
       }
       return {'success': false, ApiConstants.message: 'Invalid response'};
     } catch (e) {
-      debugPrint('Login Error: $e');
       if (e is DioException && e.response?.data is Map) {
         final data = e.response!.data as Map;
         return {
@@ -133,9 +131,7 @@ class AuthRepository {
 
   Future<void> saveCredentials(String studentNo, String password) async {
     await _authBox.put(StorageConstants.keySavedStudentNo, studentNo);
-    await _authBox.put(StorageConstants.keySavedPassword,
-        password); // Note: Not encrypted in Hive
-    debugPrint('[AUTH] Credentials saved (Hive)');
+    await _authBox.put(StorageConstants.keySavedPassword, password);
   }
 
   Future<Map<String, String>?> getSavedCredentials() async {

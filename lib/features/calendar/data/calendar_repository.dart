@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -17,30 +16,33 @@ Future<List<CalendarEntry>> academicCalendar(AcademicCalendarRef ref) async {
 @Riverpod(keepAlive: true)
 CalendarRepository calendarRepository(CalendarRepositoryRef ref) {
   final networkService = ref.watch(networkServiceProvider);
-  // Ensure network service is ready
   return CalendarRepository(networkService.valueOrNull?.client ?? Dio());
 }
 
+/// Repository for academic calendar data with offline caching support.
 class CalendarRepository {
   final Dio _dio;
   final Box<CalendarEntry> _box;
 
-  CalendarRepository(this._dio)
-      : _box = Hive.box<CalendarEntry>(
-            'calendarBox'); // Ensure opened in main.dart
+  CalendarRepository(this._dio) : _box = Hive.box<CalendarEntry>('calendarBox');
 
+  /// Fetches academic calendar from backend with offline fallback.
+  /// Implements stale-while-revalidate: returns cache immediately, updates in background.
   Future<List<CalendarEntry>> getCalendar() async {
-    try {
-      // 1. Return cached data first (Stale-while-revalidate)
-      if (_box.isNotEmpty) {
-        // Return cache but trigger update in background?
-        // Riverpod's future provider will handle the "loading" state,
-        // but if we want SWR, we might need a StateNotifier.
-        // For simple FutureProvider, we fetch fresh.
-        // But if offline, return cache.
-      }
+    // 1. Return cached data immediately if available
+    if (_box.isNotEmpty) {
+      // Trigger background refresh (fire and forget)
+      _fetchAndCache();
+      return _box.values.toList();
+    }
 
-      // 2. Fetch from API
+    // 2. No cache available, fetch from network (with loading state)
+    return _fetchAndCache();
+  }
+
+  /// Internal method to fetch and update cache
+  Future<List<CalendarEntry>> _fetchAndCache() async {
+    try {
       final response = await _dio.post('/', data: {
         'action': 'get_academic_calendar',
       });
@@ -49,7 +51,6 @@ class CalendarRepository {
         final List<dynamic> data = response.data['data'];
         final entries = data.map((e) => CalendarEntry.fromJson(e)).toList();
 
-        // 3. Update Cache
         await _box.clear();
         await _box.addAll(entries);
 
@@ -58,8 +59,6 @@ class CalendarRepository {
         throw Exception(response.data['message']);
       }
     } catch (e) {
-      debugPrint('Error fetching calendar: $e');
-      // 4. Fallback to cache on error
       if (_box.isNotEmpty) {
         return _box.values.toList();
       }
