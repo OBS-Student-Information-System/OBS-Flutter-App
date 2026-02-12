@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../grades/presentation/grades_screen.dart';
 import '../../calendar/presentation/calendar_screen.dart';
+import '../../schedule/presentation/schedule_screen.dart';
 import '../../auth/presentation/auth_controller.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -34,10 +35,10 @@ class HomeScreen extends ConsumerWidget {
         crossAxisSpacing: 16,
         mainAxisSpacing: 16,
         children: [
-          _buildModuleCard(
+          _buildGridItem(
             context,
             icon: Icons.assignment,
-            title: l10n.gradesModuleTitle,
+            label: l10n.gradesModuleTitle,
             color: Colors.blue,
             onTap: () {
               Navigator.push(
@@ -46,12 +47,11 @@ class HomeScreen extends ConsumerWidget {
               );
             },
           ),
-          _buildModuleCard(
+          _buildGridItem(
             context,
-            icon: Icons.calendar_month,
-            title: 'Akademik Takvim', // Localize later
-            color:
-                Colors.green, // Changed color to avoid conflict with transcript
+            icon: Icons.calendar_today,
+            label: l10n.academicCalendarTitle,
+            color: Colors.purple,
             onTap: () {
               Navigator.push(
                 context,
@@ -59,11 +59,23 @@ class HomeScreen extends ConsumerWidget {
               );
             },
           ),
-          _buildModuleCard(
+          _buildGridItem(
+            context,
+            icon: Icons.schedule,
+            label: 'Ders Programı',
+            color: Colors.orange,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const ScheduleScreen()),
+              );
+            },
+          ),
+          _buildGridItem(
             context,
             icon: Icons.description,
-            title: l10n.transcriptModuleTitle,
-            color: Colors.orange,
+            label: l10n.transcriptModuleTitle,
+            color: Colors.indigo,
             onTap: () {},
           ),
         ],
@@ -71,10 +83,10 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildModuleCard(
+  Widget _buildGridItem(
     BuildContext context, {
     required IconData icon,
-    required String title,
+    required String label,
     required Color color,
     required VoidCallback onTap,
   }) {
@@ -84,11 +96,11 @@ class HomeScreen extends ConsumerWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
-          boxShadow: const [
+          boxShadow: [
             BoxShadow(
-              color: Colors.black12,
+              color: Colors.black.withValues(alpha: 0.12),
               blurRadius: 4,
-              offset: Offset(0, 4),
+              offset: const Offset(0, 4),
             )
           ],
         ),
@@ -102,11 +114,12 @@ class HomeScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              title,
+              label,
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
               ),
+              textAlign: TextAlign.center,
             ),
           ],
         ),

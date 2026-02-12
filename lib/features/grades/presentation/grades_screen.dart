@@ -22,25 +22,17 @@ class _GradesScreenState extends ConsumerState<GradesScreen> {
   }
 
   Future<void> _loadInitialData() async {
-    debugPrint('[GRADES_SCREEN] Loading initial data...');
     final repo = await ref.read(gradesRepositoryProvider.future);
 
-    // Fetch available semesters from backend
-    debugPrint('[GRADES_SCREEN] Fetching available terms...');
     final terms = await repo.fetchAvailableTerms();
-    debugPrint('[GRADES_SCREEN] Fetched ${terms.length} terms: $terms');
 
     setState(() {
       _availableTerms = terms;
-      // Set default to most recent if not selected
       if (terms.isNotEmpty && _selectedTermId == null) {
         _selectedTermId = terms.first['term_id'];
-        debugPrint('[GRADES_SCREEN] Selected default term: $_selectedTermId');
       }
     });
 
-    // Fetch grades for selected term
-    debugPrint('[GRADES_SCREEN] Fetching grades for term: $_selectedTermId');
     await _loadGrades();
   }
 
