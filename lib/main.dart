@@ -9,7 +9,8 @@ import 'core/config/tenant_config_provider.dart';
 import 'core/providers/locale_provider.dart';
 import 'core/providers/theme_mode_provider.dart';
 import 'features/calendar/domain/calendar_entry.dart';
-import 'features/grades/domain/grade.dart'; // Import Grade model
+import 'features/grades/domain/grade.dart';
+import 'features/transcript/domain/transcript_model.dart';
 import 'features/auth/domain/auth_state.dart';
 import 'features/auth/presentation/auth_controller.dart';
 import 'features/auth/presentation/login_screen.dart';
@@ -22,12 +23,14 @@ void main() async {
   await Hive.initFlutter();
 
   Hive.registerAdapter(CalendarEntryAdapter());
-  Hive.registerAdapter(GradeAdapter()); // Register Grade adapter
+  Hive.registerAdapter(GradeAdapter());
+  Hive.registerAdapter(TranscriptAdapter());
 
   await Hive.openBox('authBox');
   await Hive.openBox('cacheBox');
   await Hive.openBox('settingsBox');
   await Hive.openBox<CalendarEntry>('calendarBox');
+  await Hive.openBox('transcriptBox');
 
   runApp(const ProviderScope(child: MyApp()));
 }
