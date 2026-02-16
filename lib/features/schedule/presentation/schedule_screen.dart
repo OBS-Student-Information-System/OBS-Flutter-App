@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/schedule_repository.dart';
+import '../../../../core/theme/theme_generator.dart';
 import '../domain/schedule_model.dart';
 
 class ScheduleScreen extends ConsumerStatefulWidget {
@@ -50,7 +51,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen>
           tabs: _dayNames.map((day) => Tab(text: day)).toList(),
           indicatorColor: theme.colorScheme.primary,
           labelColor: theme.colorScheme.primary,
-          unselectedLabelColor: Colors.grey,
+          unselectedLabelColor: theme.appColors.textDisabled,
         ),
       ),
       body: scheduleAsync.when(
@@ -92,11 +93,14 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen>
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.weekend, size: 64, color: Colors.grey.shade300),
+          Icon(Icons.weekend,
+              size: 64,
+              color: theme.appColors.textDisabled.withValues(alpha: 0.3)),
           const SizedBox(height: 16),
           Text(
             "Bugün ders yok, keyfine bak!",
-            style: TextStyle(color: Colors.grey.shade500, fontSize: 16),
+            style:
+                TextStyle(color: theme.appColors.textSecondary, fontSize: 16),
           ),
         ],
       ),
@@ -120,7 +124,8 @@ class _LessonCard extends StatelessWidget {
     final isCurrent = isToday && lesson.isCurrent;
     final isPast = isToday && lesson.isPast;
 
-    final accentColor = isPractice ? Colors.green : theme.colorScheme.primary;
+    final accentColor =
+        isPractice ? theme.appColors.success : theme.colorScheme.primary;
     final opacity = isPast ? 0.5 : 1.0;
 
     return Opacity(
@@ -129,18 +134,19 @@ class _LessonCard extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: theme.cardColor,
+          color: theme.cardTheme.color ?? theme.colorScheme.surface,
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
+              color: theme.shadowColor.withValues(alpha: 0.05),
               blurRadius: isCurrent ? 12 : 8,
               offset: const Offset(0, 2),
             ),
           ],
           border: isCurrent
               ? Border.all(
-                  color: const Color(0xFFEF7F1A), // clr_accent (orange)
+                  color:
+                      theme.colorScheme.tertiary, // clr_accent (orange/warning)
                   width: 2,
                 )
               : Border(
@@ -184,7 +190,8 @@ class _LessonCard extends StatelessWidget {
                             child: Text(
                               lesson.location,
                               style: TextStyle(
-                                  fontSize: 13, color: Colors.grey.shade600),
+                                  fontSize: 13,
+                                  color: theme.appColors.textSecondary),
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
@@ -194,7 +201,7 @@ class _LessonCard extends StatelessWidget {
                         lesson.lecturer,
                         style: TextStyle(
                             fontSize: 11,
-                            color: Colors.grey.shade400,
+                            color: theme.appColors.textDisabled,
                             fontStyle: FontStyle.italic),
                       ),
                     ],
@@ -211,13 +218,13 @@ class _LessonCard extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEF7F1A), // clr_accent
+                    color: theme.colorScheme.tertiary, // clr_accent
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: const Text(
+                  child: Text(
                     'ŞİMDİ',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: theme.colorScheme.onTertiary,
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
                     ),

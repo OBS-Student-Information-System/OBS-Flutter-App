@@ -6,6 +6,10 @@
         "name_short": "MTÜ",
         "obs_base_url": "https://mtu-obs-backend.vercel.app/api"
     },
+    "app": {
+        "name": "MTÜ OBS",
+        "icon_path": "assets/mtu/logo_square.png"
+    },
     "branding": {
         "assets": {
             "logo_square": "assets/mtu/logo_square.png",

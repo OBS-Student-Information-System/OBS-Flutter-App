@@ -111,6 +111,41 @@ class ThemeGenerator {
         type: BottomNavigationBarType.fixed,
         elevation: 8,
       ),
+
+      // Register custom color extension
+      extensions: [
+        _generateAppColors(brightness),
+      ],
+    );
+  }
+
+  /// Generate AppColors extension based on config
+  AppColors _generateAppColors(Brightness brightness) {
+    // Helper to get color from config or fallback
+    Color getColor(String? hex, Color fallback) {
+      if (hex != null) return ColorUtils.hexToColor(hex);
+      return fallback;
+    }
+
+    final neutral = getColor(
+      config.palette.neutral,
+      brightness == Brightness.dark
+          ? const Color(0xFF9CA3AF)
+          : const Color(0xFF6B7280),
+    );
+
+    final special = getColor(
+      config.palette.special,
+      const Color(0xFFFFD700), // Gold
+    );
+
+    return AppColors(
+      neutral: neutral,
+      special: special,
+      success: const Color(0xFF10B981), // Fixed success color
+      warning: const Color(0xFFF59E0B), // Fixed warning color
+      textDisabled: const Color(0xFFD1D5DB),
+      textSecondary: neutral,
     );
   }
 
@@ -185,23 +220,70 @@ class ThemeGenerator {
   }
 }
 
-/// Extension to access custom theme colors
-extension AppThemeExtension on ColorScheme {
-  /// Neutral/gray color from config (or default)
-  Color get neutral => const Color(0xFF6B7280);
+/// Custom Theme Extension for semantic colors
+@immutable
+class AppColors extends ThemeExtension<AppColors> {
+  final Color neutral;
+  final Color special;
+  final Color success;
+  final Color warning;
+  final Color textDisabled;
+  final Color textSecondary;
 
-  /// Special color (gold) for high grades, achievements
-  Color get special => const Color(0xFFFFD700);
+  const AppColors({
+    required this.neutral,
+    required this.special,
+    required this.success,
+    required this.warning,
+    required this.textDisabled,
+    required this.textSecondary,
+  });
 
-  /// Success color (fixed green)
-  Color get success => const Color(0xFF10B981);
+  @override
+  ThemeExtension<AppColors> copyWith({
+    Color? neutral,
+    Color? special,
+    Color? success,
+    Color? warning,
+    Color? textDisabled,
+    Color? textSecondary,
+  }) {
+    return AppColors(
+      neutral: neutral ?? this.neutral,
+      special: special ?? this.special,
+      success: success ?? this.success,
+      warning: warning ?? this.warning,
+      textDisabled: textDisabled ?? this.textDisabled,
+      textSecondary: textSecondary ?? this.textSecondary,
+    );
+  }
 
-  /// Warning color (fixed yellow)
-  Color get warning => const Color(0xFFF59E0B);
+  @override
+  ThemeExtension<AppColors> lerp(ThemeExtension<AppColors>? other, double t) {
+    if (other is! AppColors) {
+      return this;
+    }
+    return AppColors(
+      neutral: Color.lerp(neutral, other.neutral, t)!,
+      special: Color.lerp(special, other.special, t)!,
+      success: Color.lerp(success, other.success, t)!,
+      warning: Color.lerp(warning, other.warning, t)!,
+      textDisabled: Color.lerp(textDisabled, other.textDisabled, t)!,
+      textSecondary: Color.lerp(textSecondary, other.textSecondary, t)!,
+    );
+  }
+}
 
-  /// Disabled text color
-  Color get textDisabled => const Color(0xFFD1D5DB);
-
-  /// Secondary text color
-  Color get textSecondary => const Color(0xFF6B7280);
+/// Helper extension to access AppColors easily
+extension AppThemeExtension on ThemeData {
+  AppColors get appColors =>
+      extension<AppColors>() ??
+      const AppColors(
+        neutral: Color(0xFF6B7280),
+        special: Color(0xFFFFD700),
+        success: Color(0xFF10B981),
+        warning: Color(0xFFF59E0B),
+        textDisabled: Color(0xFFD1D5DB),
+        textSecondary: Color(0xFF6B7280),
+      );
 }

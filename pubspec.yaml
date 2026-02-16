@@ -40,6 +40,7 @@ dev_dependencies:
   
   # --- Code Generation ---
   build_runner: ^2.4.8
+  flutter_launcher_icons: ^0.13.1
   
   riverpod_generator: ^2.4.0
   

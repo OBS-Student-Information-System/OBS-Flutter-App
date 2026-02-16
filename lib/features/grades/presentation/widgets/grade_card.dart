@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../../core/theme/theme_generator.dart';
 import '../../domain/grade.dart';
 
 class GradeCard extends StatefulWidget {
@@ -25,12 +26,15 @@ class _GradeCardState extends State<GradeCard> {
     final colorScheme = theme.colorScheme;
 
     // Status color for left border strip
-    final statusColor = _getStatusColor(colorScheme);
+    final statusColor = _getStatusColor(colorScheme, theme.appColors);
 
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: colorScheme.surface,
         borderRadius: BorderRadius.circular(12),
+        border: Border(
+          left: BorderSide(color: statusColor, width: 4),
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -40,104 +44,93 @@ class _GradeCardState extends State<GradeCard> {
         ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(12),
-        child: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // Left Status Strip (4px colored bar)
-              Container(
-                width: 4,
-                color: statusColor,
+        borderRadius: const BorderRadius.only(
+          topRight: Radius.circular(12),
+          bottomRight: Radius.circular(12),
+        ),
+        child: Theme(
+          data: theme.copyWith(dividerColor: Colors.transparent),
+          child: ExpansionTile(
+            tilePadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 8,
+            ),
+            childrenPadding: const EdgeInsets.only(
+              left: 16,
+              right: 16,
+              bottom: 16,
+            ),
+            onExpansionChanged: (expanded) {
+              setState(() => _isExpanded = expanded);
+              if (expanded && widget.onTap != null) {
+                widget.onTap!();
+              }
+            },
+            leading: widget.grade.isNew
+                ? Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: theme.appColors.special, // Special/Gold or Accent
+                    ),
+                  )
+                : null,
+            title: Text(
+              widget.grade.courseName,
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+                color: colorScheme.onSurface,
               ),
-
-              // Main Content
-              Expanded(
-                child: Theme(
-                  data: theme.copyWith(dividerColor: Colors.transparent),
-                  child: ExpansionTile(
-                    tilePadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
-                    ),
-                    childrenPadding: const EdgeInsets.only(
-                      left: 16,
-                      right: 16,
-                      bottom: 16,
-                    ),
-                    onExpansionChanged: (expanded) {
-                      setState(() => _isExpanded = expanded);
-                      if (expanded && widget.onTap != null) {
-                        widget.onTap!();
-                      }
-                    },
-                    leading: widget.grade.isNew
-                        ? Container(
-                            width: 8,
-                            height: 8,
-                            decoration: const BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Color(0xFFFF6B35), // clr_accent (orange)
-                            ),
-                          )
-                        : null,
-                    title: Text(
-                      widget.grade.courseName,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xFF1F2937), // clr_text_main
-                      ),
-                    ),
-                    subtitle: Padding(
-                      padding: const EdgeInsets.only(top: 4),
-                      child: Text(
-                        _buildGradeSummary(),
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontFamily: 'monospace',
-                          color: Color(0xFF6B7280), // clr_text_sub
-                        ),
-                      ),
-                    ),
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        // Letter Grade Badge
-                        if (widget.grade.letterGrade != null)
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 6,
-                            ),
-                            decoration: BoxDecoration(
-                              color: colorScheme.primary.withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Text(
-                              widget.grade.letterGrade!,
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
-                                color: colorScheme.primary,
-                              ),
-                            ),
-                          ),
-                        const SizedBox(width: 8),
-                        Icon(
-                          _isExpanded
-                              ? Icons.keyboard_arrow_up
-                              : Icons.keyboard_arrow_down,
-                          color: colorScheme.primary,
-                        ),
-                      ],
-                    ),
-                    children: [
-                      _buildExpandedContent(colorScheme),
-                    ],
-                  ),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+            subtitle: Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                _buildGradeSummary(),
+                style: TextStyle(
+                  fontSize: 13,
+                  fontFamily: 'monospace',
+                  color: colorScheme.onSurface.withValues(alpha: 0.6),
                 ),
               ),
+            ),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Letter Grade Badge
+                if (widget.grade.letterGrade != null)
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colorScheme.primary.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      widget.grade.letterGrade!,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: colorScheme.primary,
+                      ),
+                    ),
+                  ),
+                const SizedBox(width: 8),
+                Icon(
+                  _isExpanded
+                      ? Icons.keyboard_arrow_up
+                      : Icons.keyboard_arrow_down,
+                  color: colorScheme.primary,
+                ),
+              ],
+            ),
+            children: [
+              _buildExpandedContent(colorScheme),
             ],
           ),
         ),
@@ -270,14 +263,14 @@ class _GradeCardState extends State<GradeCard> {
     );
   }
 
-  Color _getStatusColor(ColorScheme colorScheme) {
+  Color _getStatusColor(ColorScheme colorScheme, AppColors appColors) {
     switch (widget.grade.status) {
       case GradeStatus.passed:
-        return const Color(0xFF2ECC71); // clr_success (green)
+        return appColors.success;
       case GradeStatus.failed:
-        return const Color(0xFFEF4444); // clr_error (red)
+        return colorScheme.error;
       case GradeStatus.pending:
-        return colorScheme.primary; // clr_primary (blue)
+        return colorScheme.primary;
     }
   }
 

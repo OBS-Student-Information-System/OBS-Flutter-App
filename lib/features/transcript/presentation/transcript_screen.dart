@@ -90,7 +90,7 @@ class _TranscriptScreenState extends ConsumerState<TranscriptScreen> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF3F4F6),
+      backgroundColor: theme.colorScheme.surface,
       appBar: AppBar(
         title: const Text('Transkript'),
         backgroundColor: theme.colorScheme.primary,
@@ -105,11 +105,11 @@ class _TranscriptScreenState extends ConsumerState<TranscriptScreen> {
             ),
         ],
       ),
-      body: _buildBody(),
+      body: _buildBody(theme),
     );
   }
 
-  Widget _buildBody() {
+  Widget _buildBody(ThemeData theme) {
     if (_isLoading) {
       return const Center(
         child: Column(
@@ -131,7 +131,7 @@ class _TranscriptScreenState extends ConsumerState<TranscriptScreen> {
             Icon(
               Icons.error_outline,
               size: 64,
-              color: Colors.red.shade300,
+              color: theme.colorScheme.error,
             ),
             const SizedBox(height: 16),
             Text(

@@ -37,7 +37,9 @@ class ScheduleRepository {
           return parseSchedule(jsonMap);
         }
       }
-    } catch (e) {}
+    } catch (e) {
+      // Ignore cache errors, fallback to network
+    }
 
     return _fetchAndCache();
   }

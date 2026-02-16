@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../../core/theme/theme_generator.dart';
 import '../data/calendar_repository.dart';
 import '../domain/calendar_entry.dart';
 
@@ -107,21 +108,21 @@ class _TimelineItem extends StatelessWidget {
 
     switch (status) {
       case EventStatus.past:
-        textColor = isDark ? Colors.grey.shade600 : Colors.grey.shade400;
+        textColor = theme.appColors.textDisabled;
         dotColor = Colors.transparent; // Ghost ring
-        lineColor = isDark ? Colors.grey.shade800 : Colors.grey.shade300;
+        lineColor = isDark ? const Color(0xFF374151) : const Color(0xFFE5E7EB);
         fontWeight = FontWeight.normal;
         cardDecoration = null;
         break;
       case EventStatus.active:
         textColor = theme.colorScheme.primary;
-        dotColor = Colors.orange;
+        dotColor = theme.appColors.warning;
         lineColor = theme.colorScheme.primary;
         fontWeight = FontWeight.bold;
         cardDecoration = BoxDecoration(
           color: theme.colorScheme.primary.withValues(alpha: 0.1),
-          border: const Border(
-            left: BorderSide(color: Colors.orange, width: 4),
+          border: Border(
+            left: BorderSide(color: theme.appColors.warning, width: 4),
           ),
           borderRadius: const BorderRadius.only(
             topRight: Radius.circular(8),
@@ -130,9 +131,10 @@ class _TimelineItem extends StatelessWidget {
         );
         break;
       case EventStatus.future:
-        textColor = theme.textTheme.bodyMedium?.color ?? Colors.black87;
+        textColor =
+            theme.textTheme.bodyMedium?.color ?? theme.colorScheme.onSurface;
         dotColor = theme.colorScheme.secondary;
-        lineColor = isDark ? Colors.grey.shade700 : Colors.grey.shade300;
+        lineColor = isDark ? const Color(0xFF374151) : const Color(0xFFE5E7EB);
         fontWeight = FontWeight.normal;
         cardDecoration = null;
         break;
@@ -258,9 +260,7 @@ class _TimelineItem extends StatelessWidget {
 
   String _formatDateShort(DateTime? date) {
     if (date == null) return '';
-    // Manual formatting for '02 Feb' style without intl package for now if desired,
-    // or properly us intl.
-    // Assuming Turkish locale context usually.
+    // TODO: Use L10n for months
     const months = [
       '',
       'Oca',

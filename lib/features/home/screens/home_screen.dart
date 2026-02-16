@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../../core/theme/theme_generator.dart';
 import '../../grades/presentation/grades_screen.dart';
 import '../../calendar/presentation/calendar_screen.dart';
 import '../../schedule/presentation/schedule_screen.dart';
@@ -40,7 +41,7 @@ class HomeScreen extends ConsumerWidget {
             context,
             icon: Icons.assignment,
             label: l10n.gradesModuleTitle,
-            color: Colors.blue,
+            color: colorScheme.primary,
             onTap: () {
               Navigator.push(
                 context,
@@ -52,7 +53,7 @@ class HomeScreen extends ConsumerWidget {
             context,
             icon: Icons.calendar_today,
             label: l10n.academicCalendarTitle,
-            color: Colors.purple,
+            color: colorScheme.tertiary,
             onTap: () {
               Navigator.push(
                 context,
@@ -64,7 +65,7 @@ class HomeScreen extends ConsumerWidget {
             context,
             icon: Icons.schedule,
             label: 'Ders Programı',
-            color: Colors.orange,
+            color: theme.appColors.warning,
             onTap: () {
               Navigator.push(
                 context,
@@ -76,7 +77,7 @@ class HomeScreen extends ConsumerWidget {
             context,
             icon: Icons.description,
             label: l10n.transcriptModuleTitle,
-            color: Colors.indigo,
+            color: colorScheme.secondary,
             onTap: () {
               Navigator.push(
                 context,
@@ -100,11 +101,11 @@ class HomeScreen extends ConsumerWidget {
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.12),
+              color: Theme.of(context).shadowColor.withValues(alpha: 0.12),
               blurRadius: 4,
               offset: const Offset(0, 4),
             )

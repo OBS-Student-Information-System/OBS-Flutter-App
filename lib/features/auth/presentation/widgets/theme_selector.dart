@@ -21,21 +21,25 @@ class ThemeSelector extends ConsumerWidget {
       icon = Icons.brightness_auto;
     }
 
+    final theme = Theme.of(context);
+
+    // ... (icon logic)
+
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.grey.shade300),
+        border: Border.all(color: theme.colorScheme.outlineVariant),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
+            color: theme.shadowColor.withValues(alpha: 0.05),
             blurRadius: 4,
             offset: const Offset(0, 2),
           ),
         ],
       ),
       child: IconButton(
-        icon: Icon(icon, color: Colors.blueGrey),
+        icon: Icon(icon, color: theme.colorScheme.onSurfaceVariant),
         onPressed: () {
           // Cycle: System -> Light -> Dark -> System
           if (themeMode == ThemeMode.system) {
