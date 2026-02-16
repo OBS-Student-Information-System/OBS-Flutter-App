@@ -4,6 +4,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/network/network_service.dart';
 import '../domain/calendar_entry.dart';
+import '../../../../core/constants/api_constants.dart';
+import '../../../../core/constants/storage_constants.dart';
 
 part 'calendar_repository.g.dart';
 
@@ -43,8 +45,18 @@ class CalendarRepository {
   /// Internal method to fetch and update cache
   Future<List<CalendarEntry>> _fetchAndCache() async {
     try {
+      final authBox = await Hive.openBox(StorageConstants.boxAuth);
+      final cookies = authBox.get(StorageConstants.keyAuthCookies);
+
+      if (cookies == null) {
+        // If no session, try to return cache or rethrow
+        if (_box.isNotEmpty) return _box.values.toList();
+        throw Exception("Oturum bulunamadı");
+      }
+
       final response = await _dio.post('/', data: {
-        'action': 'get_academic_calendar',
+        ApiConstants.action: 'get_academic_calendar',
+        ApiConstants.cookies: cookies,
       });
 
       if (response.data['status'] == 'success') {
