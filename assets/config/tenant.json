@@ -4,7 +4,7 @@
     "institution": {
         "name_full": "Malatya Turgut Özal Üniversitesi",
         "name_short": "MTÜ",
-        "obs_base_url": "http://localhost:8000"
+        "obs_base_url": "https://mtu-obs-backend.vercel.app/api"
     },
     "branding": {
         "assets": {
