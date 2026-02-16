@@ -49,9 +49,9 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen>
         bottom: TabBar(
           controller: _tabController,
           tabs: _dayNames.map((day) => Tab(text: day)).toList(),
-          indicatorColor: theme.colorScheme.primary,
-          labelColor: theme.colorScheme.primary,
-          unselectedLabelColor: theme.appColors.textDisabled,
+          indicatorColor: Colors.white,
+          labelColor: Colors.white,
+          unselectedLabelColor: Colors.white70,
         ),
       ),
       body: scheduleAsync.when(

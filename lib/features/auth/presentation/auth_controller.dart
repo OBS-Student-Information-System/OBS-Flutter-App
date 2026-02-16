@@ -29,7 +29,10 @@ class AuthController extends _$AuthController {
         // Save credentials for quick login next time
         await repository.saveCredentials(username, password);
 
-        state = AuthState(status: AuthStatus.authenticated);
+        state = AuthState(
+          status: AuthStatus.authenticated,
+          studentName: result['student_name'],
+        );
       } else {
         state = AuthState(
           status: AuthStatus.unauthenticated,

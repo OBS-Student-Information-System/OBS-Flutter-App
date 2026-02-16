@@ -59,6 +59,10 @@ class GradesRepository {
               .map((json) => Grade.fromJson(json as Map<String, dynamic>))
               .toList();
 
+          if (data.containsKey('gpa')) {
+            await authBox.put(StorageConstants.keyStudentGpa, data['gpa']);
+          }
+
           final gradesWithNewFlag = _markNewGrades(cachedGrades, newGrades);
           await _saveGradesToCache(gradesWithNewFlag, termId: termId);
           return gradesWithNewFlag;
@@ -182,5 +186,15 @@ class GradesRepository {
     final terms = _gradesBox.values.map((g) => g.termId).toSet().toList();
     terms.sort((a, b) => b.compareTo(a)); // Latest first
     return terms;
+  }
+
+  /// Get stored Cumulative GPA
+  String? getCumulativeGpa() {
+    // We access authBox synchronously because it's usually open
+    if (Hive.isBoxOpen(StorageConstants.boxAuth)) {
+      return Hive.box(StorageConstants.boxAuth)
+          .get(StorageConstants.keyStudentGpa) as String?;
+    }
+    return null;
   }
 }

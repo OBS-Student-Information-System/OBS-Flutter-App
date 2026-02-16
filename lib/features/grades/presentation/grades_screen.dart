@@ -26,6 +26,8 @@ class _GradesScreenState extends ConsumerState<GradesScreen> {
 
     final terms = await repo.fetchAvailableTerms();
 
+    if (!mounted) return;
+
     setState(() {
       _availableTerms = terms;
       if (terms.isNotEmpty && _selectedTermId == null) {

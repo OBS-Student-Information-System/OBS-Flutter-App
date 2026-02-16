@@ -26,9 +26,11 @@ class AuthRepository {
     final username = _authBox.get(StorageConstants.keyUsername);
 
     if (cookies != null && username != null) {
+      final studentName = _authBox.get(StorageConstants.keyStudentName);
       return {
         ApiConstants.username: username,
         ApiConstants.cookies: Map<String, dynamic>.from(cookies),
+        'student_name': studentName,
       };
     }
     return null;
@@ -98,6 +100,10 @@ class AuthRepository {
           await _authBox.put(StorageConstants.keyAuthCookies,
               resultData[ApiConstants.cookies]);
           await _authBox.put(StorageConstants.keyUsername, username);
+          if (resultData.containsKey('student_name')) {
+            await _authBox.put(
+                StorageConstants.keyStudentName, resultData['student_name']);
+          }
 
           return {
             'success': true,

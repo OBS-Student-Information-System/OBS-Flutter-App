@@ -11,6 +11,8 @@ class StorageConstants {
   static const String keyInitCookies = 'init_cookies';
   static const String keySavedStudentNo = 'saved_student_no';
   static const String keySavedPassword = 'saved_password';
+  static const String keyStudentName = 'student_name';
+  static const String keyStudentGpa = 'student_gpa';
 
   // Transcript Box Keys
   static const String keyTranscript = 'transcript';
