@@ -36,6 +36,7 @@ class SmartCaptchaRow extends StatelessWidget {
           child: TextField(
             controller: controller,
             focusNode: focusNode,
+            keyboardType: TextInputType.number,
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => onSubmitted(),
             decoration: InputDecoration(
