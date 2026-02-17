@@ -8,7 +8,7 @@ import 'core/theme/theme_provider.dart';
 import 'core/config/tenant_config_provider.dart';
 import 'core/providers/locale_provider.dart';
 import 'core/providers/theme_mode_provider.dart';
-import 'features/calendar/domain/calendar_entry.dart';
+import 'features/calendar/domain/entities/calendar_entity.dart';
 import 'features/grades/domain/grade.dart';
 import 'features/transcript/domain/transcript_model.dart';
 import 'features/auth/domain/auth_state.dart';
@@ -21,27 +21,22 @@ import 'core/constants/storage_constants.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  print("### APP_START: Initializing Hive...");
   // Initialize Hive
   await Hive.initFlutter();
 
-  Hive.registerAdapter(CalendarEntryAdapter());
+  // Register Adapters
+  Hive.registerAdapter(CalendarEntityAdapter());
   Hive.registerAdapter(GradeAdapter());
   Hive.registerAdapter(TranscriptAdapter());
 
-  print("### APP_START: Opening Hive Boxes Sequentially...");
   // Open all boxes at startup to prevent race conditions in providers
   await Hive.openBox(StorageConstants.boxAuth);
   await Hive.openBox<Grade>(StorageConstants.boxGrade);
   await Hive.openBox('schedule_cache'); // Defined in ScheduleRepository
   await Hive.openBox(StorageConstants.boxTranscript);
-  // await Hive.openBox('settingsBox'); // Not in StorageConstants but referenced in main.dart original code?
-  // Original code had: await Hive.openBox('settingsBox');
-  // I should keep it if it exists.
   await Hive.openBox('settingsBox');
-  await Hive.openBox<CalendarEntry>('calendarBox');
+  await Hive.openBox<CalendarEntity>('calendarBox');
 
-  print("### APP_START: All Boxes Opened. Running App.");
   runApp(const ProviderScope(child: MyApp()));
 }
 

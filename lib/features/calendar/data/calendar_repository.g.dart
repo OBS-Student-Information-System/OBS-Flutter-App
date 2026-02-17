@@ -6,11 +6,11 @@ part of 'calendar_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$academicCalendarHash() => r'01ffba58f1d9c9b44dd05bd7b1e17e0b0c260e59';
+String _$academicCalendarHash() => r'50e6a5db9734c97f5a275dbd33a6c71b51d29cfe';
 
 /// See also [academicCalendar].
 @ProviderFor(academicCalendar)
-final academicCalendarProvider = FutureProvider<List<CalendarEntry>>.internal(
+final academicCalendarProvider = FutureProvider<List<CalendarEntity>>.internal(
   academicCalendar,
   name: r'academicCalendarProvider',
   debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
@@ -20,7 +20,7 @@ final academicCalendarProvider = FutureProvider<List<CalendarEntry>>.internal(
   allTransitiveDependencies: null,
 );
 
-typedef AcademicCalendarRef = FutureProviderRef<List<CalendarEntry>>;
+typedef AcademicCalendarRef = FutureProviderRef<List<CalendarEntity>>;
 String _$calendarRepositoryHash() =>
     r'4aa2f2dd925652f20b7137a3ac8d7b9d3431f426';
 

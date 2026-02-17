@@ -10,7 +10,6 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    print("### HOMESCREEN: Building...");
     final metricsAsync = ref.watch(dashboardMetricsProvider);
 
     return Scaffold(

@@ -10,17 +10,12 @@ part 'grades_repository.g.dart';
 
 @Riverpod(keepAlive: true)
 GradesRepository gradesRepository(GradesRepositoryRef ref) {
-  print("### GRADES_REPO: Initializing (Sync)...");
-
   // 1. Get Network Service (Expect it to be ready because Auth used it)
   // If not ready, this will throw, and Dashboard will handle it (loading/error)
   final networkService = ref.watch(networkServiceProvider).requireValue;
-  print("### GRADES_REPO: NetworkService Ready (Sync).");
 
   // 2. Get Hive Box (Sync)
-  print("### GRADES_REPO: Getting Hive Box...");
   final gradesBox = Hive.box<Grade>(StorageConstants.boxGrade);
-  print("### GRADES_REPO: Hive Box Retrieved.");
 
   return GradesRepository(networkService.client, gradesBox);
 }

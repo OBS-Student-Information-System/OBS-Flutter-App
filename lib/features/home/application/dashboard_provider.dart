@@ -60,35 +60,16 @@ class DashboardMetrics {
 class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
   @override
   Future<DashboardMetrics> build() async {
-    print("### DASHBOARD: Initializing (Loading Cache)...");
-
-    print("### DASHBOARD: Watching Schedule Repo...");
     final scheduleRepo = ref.watch(scheduleRepositoryProvider);
-
-    print("### DASHBOARD: Watching Grades Repo (Sync)...");
     final gradesRepo = ref.watch(gradesRepositoryProvider);
-    print("### DASHBOARD: Grades Repo Ready.");
-
     final foodRepo = ref.watch(foodRepositoryProvider);
     final authState = ref.watch(authControllerProvider);
 
-    // Fetch cached data without network
-    print("### DASHBOARD: Fetching Cache...");
-
-    print("### DASHBOARD: Call cachedSchedule (SYNC)...");
+    // Fetch cached data without network (Synchronous)
     final cachedSchedule = scheduleRepo.getCachedScheduleOnly();
-    print("### DASHBOARD: cachedSchedule Done.");
-
-    print("### DASHBOARD: Call cachedGrades...");
     final cachedGrades = gradesRepo.getCachedGrades();
-    print("### DASHBOARD: cachedGrades Done.");
-
-    print("### DASHBOARD: Call cachedMenu (SYNC)...");
     final cachedMenu = foodRepo.getCachedMenuOnly();
-    print("### DASHBOARD: cachedMenu Done.");
-
     final cachedGpa = gradesRepo.getCumulativeGpa();
-    print("### DASHBOARD: Cache Fetched. Building Initial Metrics.");
 
     // Construct Cache-based Metrics
     final initialMetrics = _calculateMetrics(
@@ -99,11 +80,10 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
       authState.studentName,
       isFresh: false,
     );
-    print("### DASHBOARD: Initial Metrics Built. Returning.");
 
     // 2. Trigger Network Refresh in Background (Fire-and-forget)
-    Future.delayed(const Duration(seconds: 1), () {
-      print("### DASHBOARD: Delayed Trigger for Background Refresh");
+    // Delayed to prevent UI thread lock during initial render
+    Future.delayed(const Duration(milliseconds: 500), () {
       _refreshData();
     });
 
@@ -111,7 +91,6 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
   }
 
   Future<void> _refreshData() async {
-    print("### DASHBOARD: Background Refresh Started");
     try {
       final scheduleRepo = ref.read(scheduleRepositoryProvider);
       final gradesRepo = ref.read(gradesRepositoryProvider);
@@ -119,20 +98,17 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
       final authState = ref.read(authControllerProvider);
 
       // Fetch Data in Parallel
-      print("### DASHBOARD: Calling Future.wait for Network Requests...");
       final results = await Future.wait([
         _safeFetchSchedule(scheduleRepo),
         _safeFetchGrades(gradesRepo),
         _safeFetchFood(foodRepo),
       ]);
-      print("### DASHBOARD: Future.wait Completed (All Requests Done)");
 
       final weeklySchedule = results[0] as Map<String, List<ScheduleLesson>>;
       final grades = results[1] as List<Grade>;
       final dailyMenu = results[2] as FoodMenu?;
       final gpa = gradesRepo.getCumulativeGpa();
 
-      print("### DASHBOARD: Calculating Fresh Metrics...");
       final freshMetrics = _calculateMetrics(
         weeklySchedule,
         grades,
@@ -143,48 +119,33 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
       );
 
       // Update State
-      print("### DASHBOARD: Updating State with Fresh Data");
       state = AsyncData(freshMetrics);
-      print("### DASHBOARD: State Updated Successfully");
     } catch (e) {
-      print("### DASHBOARD_ERROR: Background Refresh Failed: $e");
       // Optionally set error state or keep showing cached data
     }
   }
 
   Future<Map<String, List<ScheduleLesson>>> _safeFetchSchedule(
       dynamic repo) async {
-    print("### DASHBOARD: Fetching Schedule (Network)...");
     try {
-      final res = await repo.getSchedule();
-      print("### DASHBOARD: Schedule Fetched SUCCESS");
-      return res;
+      return await repo.getSchedule();
     } catch (e) {
-      print("### DASHBOARD_ERROR: Schedule Fetch Failed: $e");
       return {};
     }
   }
 
   Future<List<Grade>> _safeFetchGrades(dynamic repo) async {
-    print("### DASHBOARD: Fetching Grades (Network)...");
     try {
-      final res = await repo.fetchGrades();
-      print("### DASHBOARD: Grades Fetched SUCCESS (Count: ${res.length})");
-      return res;
+      return await repo.fetchGrades();
     } catch (e) {
-      print("### DASHBOARD_ERROR: Grades Fetch Failed: $e");
       return [];
     }
   }
 
   Future<FoodMenu?> _safeFetchFood(dynamic repo) async {
-    print("### DASHBOARD: Fetching Food (Network)...");
     try {
-      final res = await repo.getDailyMenu();
-      print("### DASHBOARD: Food Fetched SUCCESS");
-      return res;
+      return await repo.getDailyMenu();
     } catch (e) {
-      print("### DASHBOARD_ERROR: Food Fetch Failed: $e");
       return null;
     }
   }

@@ -3,14 +3,16 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/network/network_service.dart';
-import '../domain/calendar_entry.dart';
+import '../domain/entities/calendar_entity.dart';
+import 'dtos/calendar_dto.dart';
+import '../domain/mappers/calendar_mapper.dart';
 import '../../../../core/constants/api_constants.dart';
 import '../../../../core/constants/storage_constants.dart';
 
 part 'calendar_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-Future<List<CalendarEntry>> academicCalendar(AcademicCalendarRef ref) async {
+Future<List<CalendarEntity>> academicCalendar(AcademicCalendarRef ref) async {
   final repository = ref.watch(calendarRepositoryProvider);
   return repository.getCalendar();
 }
@@ -24,13 +26,14 @@ CalendarRepository calendarRepository(CalendarRepositoryRef ref) {
 /// Repository for academic calendar data with offline caching support.
 class CalendarRepository {
   final Dio _dio;
-  final Box<CalendarEntry> _box;
+  final Box<CalendarEntity> _box;
 
-  CalendarRepository(this._dio) : _box = Hive.box<CalendarEntry>('calendarBox');
+  CalendarRepository(this._dio)
+      : _box = Hive.box<CalendarEntity>('calendarBox');
 
   /// Fetches academic calendar from backend with offline fallback.
   /// Implements stale-while-revalidate: returns cache immediately, updates in background.
-  Future<List<CalendarEntry>> getCalendar() async {
+  Future<List<CalendarEntity>> getCalendar() async {
     // 1. Return cached data immediately if available
     if (_box.isNotEmpty) {
       // Trigger background refresh (fire and forget)
@@ -43,7 +46,7 @@ class CalendarRepository {
   }
 
   /// Internal method to fetch and update cache
-  Future<List<CalendarEntry>> _fetchAndCache() async {
+  Future<List<CalendarEntity>> _fetchAndCache() async {
     try {
       final authBox = await Hive.openBox(StorageConstants.boxAuth);
       final cookies = authBox.get(StorageConstants.keyAuthCookies);
@@ -61,7 +64,10 @@ class CalendarRepository {
 
       if (response.data['status'] == 'success') {
         final List<dynamic> data = response.data['data'];
-        final entries = data.map((e) => CalendarEntry.fromJson(e)).toList();
+
+        // Parse DTOs and map to Domain Entities
+        final entries =
+            data.map((e) => CalendarDto.fromJson(e).toDomain()).toList();
 
         await _box.clear();
         await _box.addAll(entries);

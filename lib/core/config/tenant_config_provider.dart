@@ -125,20 +125,17 @@ class ModuleConfig {
 /// Loads config from bundled asset (build-time configuration)
 @Riverpod(keepAlive: true)
 Future<TenantConfig> tenantConfig(TenantConfigRef ref) async {
-  print("### TENANT_CONFIG: Loading 'assets/config/tenant.json'...");
   try {
     // Read tenant.json from assets (copied during build) with timeout
     final jsonString = await rootBundle
         .loadString('assets/config/tenant.json')
         .timeout(const Duration(seconds: 2));
 
-    print("### TENANT_CONFIG: File loaded. Decoding JSON...");
     final json = jsonDecode(jsonString) as Map<String, dynamic>;
-    print("### TENANT_CONFIG: JSON Decoded. Returning Config.");
     return TenantConfig.fromJson(json);
   } catch (e) {
-    print("### TENANT_CONFIG_ERROR: $e. Using Fallback Config.");
     // Fallback Config (Turgut Ozal)
+    // TODO: remove fallback
     return TenantConfig(
       tenantId: 'ozal',
       version: '1.0',

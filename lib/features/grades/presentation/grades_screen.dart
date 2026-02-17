@@ -42,7 +42,7 @@ class _GradesScreenState extends ConsumerState<GradesScreen> {
 
       await _loadGrades();
     } catch (e) {
-      print("Error loading initial data: $e");
+      // Ignore error
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -55,7 +55,7 @@ class _GradesScreenState extends ConsumerState<GradesScreen> {
       // Trigger UI rebuild after cache is updated
       if (mounted) setState(() {});
     } catch (e) {
-      print("Error loading grades: $e");
+      // Ignore error
     }
   }
 

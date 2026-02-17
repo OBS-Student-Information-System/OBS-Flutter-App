@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../core/theme/theme_generator.dart';
 import '../data/calendar_repository.dart';
-import '../domain/calendar_entry.dart';
+import '../domain/entities/calendar_entity.dart';
 
 class CalendarScreen extends ConsumerStatefulWidget {
   const CalendarScreen({super.key});
@@ -23,7 +23,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     super.dispose();
   }
 
-  void _scrollToActiveEvent(List<CalendarEntry> entries) {
+  void _scrollToActiveEvent(List<CalendarEntity> entries) {
     if (_initialScrollDone) return;
 
     // Find first active or future event
@@ -84,7 +84,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
 }
 
 class _TimelineItem extends StatelessWidget {
-  final CalendarEntry entry;
+  final CalendarEntity entry;
   final bool isLast;
 
   const _TimelineItem({

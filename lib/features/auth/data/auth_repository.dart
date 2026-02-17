@@ -78,7 +78,6 @@ class AuthRepository {
         };
       }
 
-      print("### AUTH_REPO: Sending Login Request...");
       final response = await _dio.post(
         '',
         data: {
@@ -90,7 +89,6 @@ class AuthRepository {
           ApiConstants.cookies: initCookies,
         },
       );
-      print("### AUTH_REPO: Response Received: ${response.statusCode}");
 
       if (response.data is Map<String, dynamic>) {
         final data = response.data as Map<String, dynamic>;

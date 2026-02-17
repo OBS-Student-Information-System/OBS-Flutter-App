@@ -64,30 +64,18 @@ class ScheduleRepository {
   /// Does NOT trigger network call.
   // Changed to SYNC to avoid Future deadlock
   WeeklySchedule getCachedScheduleOnly() {
-    print("### SCHED_REPO: getCachedScheduleOnly called (SYNC)");
     try {
       if (_box.isNotEmpty) {
-        print("### SCHED_REPO: Box not empty. Getting data...");
         final cachedData = _box.get('weekly_schedule');
-        print(
-            "### SCHED_REPO: Data retrieved. Type: ${cachedData.runtimeType}");
 
         if (cachedData != null) {
-          print("### SCHED_REPO: Converting JSON...");
           final jsonMap =
               Map<String, dynamic>.from(jsonDecode(jsonEncode(cachedData)));
-          print("### SCHED_REPO: Parsing Schedule...");
-
-          // Re-enabling logic since we know parse is fine
-          final result = parseSchedule(jsonMap);
-          print("### SCHED_REPO: Parsed. Returning.");
-          return result;
+          return parseSchedule(jsonMap);
         }
-      } else {
-        print("### SCHED_REPO: Box empty.");
       }
     } catch (e) {
-      print("### SCHED_REPO: Error: $e");
+      // Ignore cache errors
     }
     return {};
   }

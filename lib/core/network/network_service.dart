@@ -7,12 +7,8 @@ part 'network_service.g.dart';
 
 @Riverpod(keepAlive: true)
 Future<NetworkService> networkService(NetworkServiceRef ref) async {
-  print("### NETWORK_SERVICE: Initializing...");
   // Get tenant config to determine Base URL
-  print("### NETWORK_SERVICE: Waiting for Tenant Config...");
   final config = await ref.watch(tenantConfigProvider.future);
-  print(
-      "### NETWORK_SERVICE: Tenant Config Ready. URL: ${config.institution.obsBaseUrl}");
   return NetworkService(config.institution.obsBaseUrl);
 }
 
