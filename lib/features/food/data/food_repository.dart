@@ -14,4 +14,9 @@ class FoodRepository {
     await Future.delayed(const Duration(milliseconds: 500));
     return FoodMenu.mock();
   }
+
+  FoodMenu? getCachedMenuOnly() {
+    // For now, mock data is instant
+    return FoodMenu.mock();
+  }
 }

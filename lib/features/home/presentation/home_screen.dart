@@ -10,6 +10,7 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    print("### HOMESCREEN: Building...");
     final metricsAsync = ref.watch(dashboardMetricsProvider);
 
     return Scaffold(
@@ -23,41 +24,60 @@ class HomeScreen extends ConsumerWidget {
             ),
 
             // 2. Contextual Hero
-            const SliverToBoxAdapter(
-              child: ContextualHero(),
-            ),
+            const ContextualHero(),
 
             const SliverToBoxAdapter(
               child: SizedBox(height: 20),
             ),
 
-            // 3. Modular Grid
-            // We use metrics data to populate widgets
+            // 3. Modular Grid (Smart Logic)
             metricsAsync.when(
-              data: (metrics) => SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                sliver: SliverGrid.count(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 16,
-                  crossAxisSpacing: 16,
-                  childAspectRatio: 0.85, // Adjust for card height
-                  children: [
-                    // Widget 1: Dining (or others if not lunch time)
-                    DiningMiniWidget(menu: metrics.dailyMenu),
+              data: (metrics) {
+                // Determine what is shown in Hero to avoid duplication
+                bool isFoodInHero = metrics.context == DashboardContext.food &&
+                    metrics.dailyMenu != null;
+                // Hero shows lesson if context is lesson OR if free (fallback to next lesson)
+                bool isLessonInHero =
+                    !isFoodInHero && metrics.nextLesson != null;
 
-                    // Widget 2: Next Lesson (Replaces Grades)
-                    NextLessonWidget(lesson: metrics.nextLesson),
+                Widget slot1Widget;
+                Widget slot2Widget;
 
-                    // Widget 3: Countdown
-                    const CountdownWidget(),
+                if (isFoodInHero) {
+                  // Hero: Food -> Grid: Next Lesson + Grades
+                  slot1Widget = NextLessonWidget(lesson: metrics.nextLesson);
+                  slot2Widget = GradeGlanceWidget(grade: metrics.latestGrade);
+                } else if (isLessonInHero) {
+                  // Hero: Lesson -> Grid: Dining + Grades
+                  slot1Widget = DiningMiniWidget(menu: metrics.dailyMenu);
+                  slot2Widget = GradeGlanceWidget(grade: metrics.latestGrade);
+                } else {
+                  // Hero: Free (No upcoming lesson) -> Grid: Dining + Grades
+                  slot1Widget = DiningMiniWidget(menu: metrics.dailyMenu);
+                  slot2Widget = GradeGlanceWidget(grade: metrics.latestGrade);
+                }
 
-                    // Widget 4: Quick Menu
-                    const QuickMenuWidget(),
-                  ],
-                ),
-              ),
+                return SliverPadding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  sliver: SliverGrid.count(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 16,
+                    crossAxisSpacing: 16,
+                    childAspectRatio: 0.85,
+                    children: [
+                      slot1Widget,
+                      slot2Widget,
+                      const CountdownWidget(),
+                      const QuickMenuWidget(),
+                    ],
+                  ),
+                );
+              },
               loading: () => const SliverToBoxAdapter(
-                child: Center(child: CircularProgressIndicator()),
+                child: SizedBox(
+                  height: 300,
+                  child: Center(child: CircularProgressIndicator()),
+                ),
               ),
               error: (err, stack) => SliverToBoxAdapter(
                 child: Center(child: Text("Hata: $err")),

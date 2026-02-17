@@ -16,9 +16,12 @@ import 'features/auth/presentation/auth_controller.dart';
 import 'features/auth/presentation/login_screen.dart';
 import 'features/home/presentation/home_screen.dart';
 
+import 'core/constants/storage_constants.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  print("### APP_START: Initializing Hive...");
   // Initialize Hive
   await Hive.initFlutter();
 
@@ -26,12 +29,19 @@ void main() async {
   Hive.registerAdapter(GradeAdapter());
   Hive.registerAdapter(TranscriptAdapter());
 
-  await Hive.openBox('authBox');
-  await Hive.openBox('cacheBox');
+  print("### APP_START: Opening Hive Boxes Sequentially...");
+  // Open all boxes at startup to prevent race conditions in providers
+  await Hive.openBox(StorageConstants.boxAuth);
+  await Hive.openBox<Grade>(StorageConstants.boxGrade);
+  await Hive.openBox('schedule_cache'); // Defined in ScheduleRepository
+  await Hive.openBox(StorageConstants.boxTranscript);
+  // await Hive.openBox('settingsBox'); // Not in StorageConstants but referenced in main.dart original code?
+  // Original code had: await Hive.openBox('settingsBox');
+  // I should keep it if it exists.
   await Hive.openBox('settingsBox');
   await Hive.openBox<CalendarEntry>('calendarBox');
-  await Hive.openBox('transcriptBox');
 
+  print("### APP_START: All Boxes Opened. Running App.");
   runApp(const ProviderScope(child: MyApp()));
 }
 

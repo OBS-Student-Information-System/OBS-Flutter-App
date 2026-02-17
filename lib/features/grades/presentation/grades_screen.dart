@@ -14,6 +14,7 @@ class GradesScreen extends ConsumerStatefulWidget {
 class _GradesScreenState extends ConsumerState<GradesScreen> {
   String? _selectedTermId;
   List<Map<String, String>> _availableTerms = [];
+  bool _isLoading = false;
 
   @override
   void initState() {
@@ -22,27 +23,40 @@ class _GradesScreenState extends ConsumerState<GradesScreen> {
   }
 
   Future<void> _loadInitialData() async {
-    final repo = await ref.read(gradesRepositoryProvider.future);
+    setState(() => _isLoading = true);
+    try {
+      // Repository is now available synchronously
+      final repo = ref.read(gradesRepositoryProvider);
 
-    final terms = await repo.fetchAvailableTerms();
+      // fetchAvailableTerms is likely async (network/cache)
+      final terms = await repo.fetchAvailableTerms();
 
-    if (!mounted) return;
+      if (!mounted) return;
 
-    setState(() {
-      _availableTerms = terms;
-      if (terms.isNotEmpty && _selectedTermId == null) {
-        _selectedTermId = terms.first['term_id'];
-      }
-    });
+      setState(() {
+        _availableTerms = terms;
+        if (terms.isNotEmpty && _selectedTermId == null) {
+          _selectedTermId = terms.first['term_id'];
+        }
+      });
 
-    await _loadGrades();
+      await _loadGrades();
+    } catch (e) {
+      print("Error loading initial data: $e");
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
   }
 
   Future<void> _loadGrades() async {
-    final repo = await ref.read(gradesRepositoryProvider.future);
-    await repo.fetchGrades(termId: _selectedTermId);
-    // Trigger UI rebuild after cache is updated
-    if (mounted) setState(() {});
+    try {
+      final repo = ref.read(gradesRepositoryProvider);
+      await repo.fetchGrades(termId: _selectedTermId);
+      // Trigger UI rebuild after cache is updated
+      if (mounted) setState(() {});
+    } catch (e) {
+      print("Error loading grades: $e");
+    }
   }
 
   Future<void> _refreshGrades() async {
@@ -55,6 +69,11 @@ class _GradesScreenState extends ConsumerState<GradesScreen> {
     final colorScheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
 
+    // Watch repo synchronously
+    final repo = ref.watch(gradesRepositoryProvider);
+    // Get grades synchronously from cache
+    final allGrades = repo.getCachedGrades(termId: _selectedTermId);
+
     return Scaffold(
       backgroundColor: const Color(0xFFF3F4F6), // clr_background
       appBar: AppBar(
@@ -63,25 +82,11 @@ class _GradesScreenState extends ConsumerState<GradesScreen> {
         foregroundColor: colorScheme.onPrimary,
         elevation: 0,
       ),
-      body: RefreshIndicator(
-        onRefresh: _refreshGrades,
-        child: FutureBuilder(
-          future: ref.watch(gradesRepositoryProvider.future),
-          builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return const Center(child: CircularProgressIndicator());
-            }
-
-            if (snapshot.hasError) {
-              return Center(
-                child: Text('Hata: ${snapshot.error}'),
-              );
-            }
-
-            final repo = snapshot.data!;
-            final allGrades = repo.getCachedGrades(termId: _selectedTermId);
-
-            return Column(
+      body: Stack(
+        children: [
+          RefreshIndicator(
+            onRefresh: _refreshGrades,
+            child: Column(
               children: [
                 // Semester Filter Dropdown - Always show if terms available
                 if (_availableTerms.isNotEmpty)
@@ -90,28 +95,7 @@ class _GradesScreenState extends ConsumerState<GradesScreen> {
                 // Grades List or Empty State
                 Expanded(
                   child: allGrades.isEmpty
-                      ? Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.school_outlined,
-                                size: 64,
-                                color:
-                                    colorScheme.primary.withValues(alpha: 0.5),
-                              ),
-                              const SizedBox(height: 16),
-                              Text(
-                                l10n.noGradesFound,
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: colorScheme.onSurface
-                                      .withValues(alpha: 0.6),
-                                ),
-                              ),
-                            ],
-                          ),
-                        )
+                      ? _buildEmptyState(colorScheme, l10n)
                       : ListView.builder(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
@@ -139,9 +123,47 @@ class _GradesScreenState extends ConsumerState<GradesScreen> {
                         ),
                 ),
               ],
-            );
-          },
-        ),
+            ),
+          ),
+          if (_isLoading)
+            const Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: LinearProgressIndicator(),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEmptyState(ColorScheme colorScheme, AppLocalizations l10n) {
+    if (_isLoading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    return Center(
+      child: ListView(
+        shrinkWrap: true,
+        children: [
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.school_outlined,
+                size: 64,
+                color: colorScheme.primary.withValues(alpha: 0.5),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                l10n.noGradesFound,
+                style: TextStyle(
+                  fontSize: 16,
+                  color: colorScheme.onSurface.withValues(alpha: 0.6),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

@@ -88,7 +88,7 @@ class DiningMiniWidget extends StatelessWidget {
               ),
             ],
           ),
-          const Spacer(),
+          // Removed Spacer
           Text(
             menu?.mainDish ?? "Menü Yükleniyor...",
             style: theme.textTheme.titleMedium?.copyWith(
@@ -137,7 +137,7 @@ class NextLessonWidget extends StatelessWidget {
               "Başka Ders Yok",
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
-                color: appColors.textSecondary,
+                color: appColors.neutral,
               ),
             ),
             Text(
@@ -157,6 +157,7 @@ class NextLessonWidget extends StatelessWidget {
       },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Row(
             children: [
@@ -173,7 +174,7 @@ class NextLessonWidget extends StatelessWidget {
               ),
             ],
           ),
-          const Spacer(),
+          // Removed Spacer
           Text(
             lesson!.name,
             style: theme.textTheme.titleMedium?.copyWith(
@@ -359,6 +360,69 @@ class _QuickBtn extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+// --- Grade Glance Widget (Restored/Renamed for swapped view) ---
+class GradeGlanceWidget extends StatelessWidget {
+  final Grade? grade;
+  const GradeGlanceWidget({super.key, this.grade});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final appColors = theme.appColors;
+
+    return DashboardCard(
+      onTap: () => Navigator.push(
+          context, MaterialPageRoute(builder: (_) => const GradesScreen())),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.school_outlined, size: 20, color: appColors.success),
+              const SizedBox(width: 8),
+              Text(
+                "Son Not",
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: appColors.textSecondary,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+          // Removed Spacer
+          if (grade != null) ...[
+            Text(
+              grade!.courseName,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.bold,
+                color: theme.colorScheme.onSurface,
+              ),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              grade!.letterGrade ?? '-',
+              style: theme.textTheme.headlineSmall?.copyWith(
+                color: appColors.success,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ] else ...[
+            Text(
+              "Not Bulunamadı",
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: appColors.textSecondary),
+            ),
+            const Text("-"),
+          ]
+        ],
       ),
     );
   }

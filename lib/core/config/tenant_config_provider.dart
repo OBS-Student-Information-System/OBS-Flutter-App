@@ -125,9 +125,41 @@ class ModuleConfig {
 /// Loads config from bundled asset (build-time configuration)
 @Riverpod(keepAlive: true)
 Future<TenantConfig> tenantConfig(TenantConfigRef ref) async {
-  // Read tenant.json from assets (copied during build)
-  final jsonString = await rootBundle.loadString('assets/config/tenant.json');
-  final json = jsonDecode(jsonString) as Map<String, dynamic>;
+  print("### TENANT_CONFIG: Loading 'assets/config/tenant.json'...");
+  try {
+    // Read tenant.json from assets (copied during build) with timeout
+    final jsonString = await rootBundle
+        .loadString('assets/config/tenant.json')
+        .timeout(const Duration(seconds: 2));
 
-  return TenantConfig.fromJson(json);
+    print("### TENANT_CONFIG: File loaded. Decoding JSON...");
+    final json = jsonDecode(jsonString) as Map<String, dynamic>;
+    print("### TENANT_CONFIG: JSON Decoded. Returning Config.");
+    return TenantConfig.fromJson(json);
+  } catch (e) {
+    print("### TENANT_CONFIG_ERROR: $e. Using Fallback Config.");
+    // Fallback Config (Turgut Ozal)
+    return TenantConfig(
+      tenantId: 'ozal',
+      version: '1.0',
+      institution: const InstitutionInfo(
+        nameFull: 'Malatya Turgut Özal Üniversitesi',
+        nameShort: 'MTÜ',
+        obsBaseUrl: 'https://obs.ozal.edu.tr/oibs/std/',
+      ),
+      branding: const BrandingAssets(assets: {}),
+      themeConfig: const ThemeConfig(
+        mode: 'light',
+        palette: ColorPalette(
+          primary: '#D32F2F', // MTU Red
+        ),
+        shapes: ShapeConfig(radiusBase: 8),
+      ),
+      modules: {
+        'grades': const ModuleConfig(enabled: true),
+        'schedule': const ModuleConfig(enabled: true),
+        'food': const ModuleConfig(enabled: true),
+      },
+    );
+  }
 }

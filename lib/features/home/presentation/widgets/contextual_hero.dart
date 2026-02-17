@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/theme_generator.dart';
 import '../../application/dashboard_provider.dart';
-import '../../../../features/schedule/domain/schedule_model.dart';
-import '../../../../features/food/domain/food_menu.dart';
+import '../../../schedule/domain/schedule_model.dart';
+import '../../../food/domain/food_menu.dart';
 
 class ContextualHero extends ConsumerWidget {
   const ContextualHero({super.key});
@@ -12,39 +12,74 @@ class ContextualHero extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final metricsAsync = ref.watch(dashboardMetricsProvider);
 
-    return metricsAsync.when(
-      data: (metrics) {
-        switch (metrics.context) {
-          case DashboardContext.lesson:
-            return _LessonHero(lesson: metrics.nextLesson!);
-          case DashboardContext.food:
+    return SliverToBoxAdapter(
+      child: metricsAsync.when(
+        data: (metrics) {
+          // 1. Food Context (Lunch Time)
+          if (metrics.context == DashboardContext.food &&
+              metrics.dailyMenu != null) {
             return _FoodHero(menu: metrics.dailyMenu!);
-          case DashboardContext.free:
-          default:
-            return const _FreeHero();
-        }
-      },
-      loading: () => const _LoadingHero(),
-      error: (_, __) => const _FreeHero(), // Fallback
+          }
+
+          // 2. Current Lesson Context
+          if (metrics.context == DashboardContext.lesson &&
+              metrics.nextLesson != null) {
+            return _LessonHero(lesson: metrics.nextLesson!, isCurrent: true);
+          }
+
+          // 3. Free Context (Fallback)
+          // If we have a next lesson (even if it's tomorrow), show it here!
+          if (metrics.nextLesson != null) {
+            return _LessonHero(lesson: metrics.nextLesson!, isCurrent: false);
+          }
+
+          // 4. Really Free (No upcoming lessons found in near future)
+          return const _FreeHero();
+        },
+        loading: () => const _LoadingHero(),
+        error: (err, stack) => const SizedBox.shrink(), // Hide on error
+      ),
     );
   }
 }
 
 class _LessonHero extends StatelessWidget {
   final ScheduleLesson lesson;
-  const _LessonHero({required this.lesson});
+  final bool isCurrent;
+
+  const _LessonHero({required this.lesson, this.isCurrent = false});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
+    final bgGradient = isCurrent
+        ? LinearGradient(
+            colors: [
+              colorScheme.primary,
+              colorScheme.primary.withValues(alpha: 0.8)
+            ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          )
+        : LinearGradient(
+            colors: [
+              colorScheme.secondary,
+              colorScheme.secondary.withValues(alpha: 0.8)
+            ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          );
+
+    final statusText = isCurrent ? "ŞU ANKİ DERS" : "SIRADAKİ DERS";
+
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
       padding: const EdgeInsets.all(20),
       height: 180, // Fixed height to prevent unbounded Spacer error
       decoration: BoxDecoration(
-        color: colorScheme.primary,
+        gradient: bgGradient,
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
@@ -67,12 +102,21 @@ class _LessonHero extends StatelessWidget {
                   color: Colors.white.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Text(
-                  "SIRADAKİ DERS",
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
+                child: Row(
+                  children: [
+                    if (isCurrent) ...[
+                      const Icon(Icons.circle,
+                          color: Colors.greenAccent, size: 8),
+                      const SizedBox(width: 6),
+                    ],
+                    Text(
+                      statusText,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               const Icon(Icons.calendar_today, color: Colors.white70, size: 20),
@@ -85,7 +129,7 @@ class _LessonHero extends StatelessWidget {
               color: Colors.white,
               fontWeight: FontWeight.bold,
             ),
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 4),
@@ -101,6 +145,7 @@ class _LessonHero extends StatelessWidget {
               const SizedBox(width: 16),
               const Icon(Icons.access_time, color: Colors.white70, size: 16),
               const SizedBox(width: 4),
+              // Show "Tomorrow" if needed? For now just time.
               Text(
                 lesson.time,
                 style:
@@ -165,11 +210,15 @@ class _FoodHero extends StatelessWidget {
               color: Colors.white,
               fontWeight: FontWeight.bold,
             ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
           ),
           Text(
             "${menu.soup}, ${menu.sideDish}",
             style: theme.textTheme.bodyMedium
                 ?.copyWith(color: Colors.white.withValues(alpha: 0.9)),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 8),
           Container(
@@ -196,34 +245,25 @@ class _FreeHero extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final appColors = theme.appColors;
 
+    // Fallback if really no lessons are found (e.g. Weekend and no data for Monday)
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
       padding: const EdgeInsets.all(20),
       height: 180, // Fixed height
       decoration: BoxDecoration(
-        color: theme.cardColor,
+        color: colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: theme.dividerColor, width: 1),
-        boxShadow: [
-          BoxShadow(
-            color: theme.shadowColor.withValues(alpha: 0.05),
-            blurRadius: 12,
-            offset: const Offset(0, 6),
-          )
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(Icons.nightlight_round,
-                  color: colorScheme.primary, size: 20),
+              Icon(Icons.weekend, color: colorScheme.primary, size: 20),
               const SizedBox(width: 8),
               Text(
-                "DİNLENME ZAMANI",
+                "KEYFİNE BAK",
                 style: theme.textTheme.labelSmall?.copyWith(
                   color: colorScheme.primary,
                   fontWeight: FontWeight.bold,
@@ -233,17 +273,18 @@ class _FreeHero extends StatelessWidget {
           ),
           const Spacer(),
           Text(
-            "Yarına hazır mısın?",
+            "Dersler Bitti! 🎉",
             style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.bold,
               color: colorScheme.onSurface,
+              fontWeight: FontWeight.bold,
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 8),
           Text(
-            "Programını kontrol etmeyi unutma.",
-            style: theme.textTheme.bodyMedium
-                ?.copyWith(color: appColors.textSecondary),
+            "Şimdilik yapacak bir şey yok. İyi dinlenmeler!",
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.appColors.textSecondary,
+            ),
           ),
         ],
       ),
@@ -258,12 +299,14 @@ class _LoadingHero extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
-      height: 140,
+      height: 180,
       decoration: BoxDecoration(
-        color: Colors.grey[200],
+        color: Colors.white,
         borderRadius: BorderRadius.circular(24),
       ),
-      child: const Center(child: CircularProgressIndicator()),
+      child: const Center(
+        child: CircularProgressIndicator(),
+      ),
     );
   }
 }
