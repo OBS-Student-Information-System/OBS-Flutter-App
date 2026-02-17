@@ -1,78 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../l10n/generated/app_localizations.dart';
-import '../data/grades_repository.dart';
+import 'controller/grades_controller.dart';
 import 'widgets/grade_card.dart';
 
-class GradesScreen extends ConsumerStatefulWidget {
+class GradesScreen extends ConsumerWidget {
   const GradesScreen({super.key});
 
   @override
-  ConsumerState<GradesScreen> createState() => _GradesScreenState();
-}
-
-class _GradesScreenState extends ConsumerState<GradesScreen> {
-  String? _selectedTermId;
-  List<Map<String, String>> _availableTerms = [];
-  bool _isLoading = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadInitialData();
-  }
-
-  Future<void> _loadInitialData() async {
-    setState(() => _isLoading = true);
-    try {
-      // Repository is now available synchronously
-      final repo = ref.read(gradesRepositoryProvider);
-
-      // fetchAvailableTerms is likely async (network/cache)
-      final terms = await repo.fetchAvailableTerms();
-
-      if (!mounted) return;
-
-      setState(() {
-        _availableTerms = terms;
-        if (terms.isNotEmpty && _selectedTermId == null) {
-          _selectedTermId = terms.first['term_id'];
-        }
-      });
-
-      await _loadGrades();
-    } catch (e) {
-      // Ignore error
-    } finally {
-      if (mounted) setState(() => _isLoading = false);
-    }
-  }
-
-  Future<void> _loadGrades() async {
-    try {
-      final repo = ref.read(gradesRepositoryProvider);
-      await repo.fetchGrades(termId: _selectedTermId);
-      // Trigger UI rebuild after cache is updated
-      if (mounted) setState(() {});
-    } catch (e) {
-      // Ignore error
-    }
-  }
-
-  Future<void> _refreshGrades() async {
-    await _loadGrades();
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
 
-    // Watch repo synchronously
-    final repo = ref.watch(gradesRepositoryProvider);
-    // Get grades synchronously from cache
-    final allGrades = repo.getCachedGrades(termId: _selectedTermId);
+    // Watch controller state
+    final gradesState = ref.watch(gradesControllerProvider);
+
+    // Watch available terms
+    final termsAsync = ref.watch(availableTermsProvider);
+    final selectedTerm = ref.watch(selectedTermProvider);
 
     return Scaffold(
       backgroundColor: const Color(0xFFF3F4F6), // clr_background
@@ -82,65 +28,151 @@ class _GradesScreenState extends ConsumerState<GradesScreen> {
         foregroundColor: colorScheme.onPrimary,
         elevation: 0,
       ),
-      body: Stack(
+      body: Column(
         children: [
-          RefreshIndicator(
-            onRefresh: _refreshGrades,
-            child: Column(
-              children: [
-                // Semester Filter Dropdown - Always show if terms available
-                if (_availableTerms.isNotEmpty)
-                  _buildSemesterFilter(colorScheme),
+          // Semester Filter
+          termsAsync.when(
+            data: (terms) {
+              if (terms.isEmpty) return const SizedBox.shrink();
 
-                // Grades List or Empty State
-                Expanded(
-                  child: allGrades.isEmpty
-                      ? _buildEmptyState(colorScheme, l10n)
-                      : ListView.builder(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 8,
+              // Auto-select logic should be handled by the provider or valid state
+              // But strictly for UI:
+              final currentTerm = selectedTerm ?? terms.first['term_id'];
+
+              // If selectedTerm is null, set it to the first term
+              // We use microtask to avoid setState during build
+              if (selectedTerm == null) {
+                Future.microtask(() => ref
+                    .read(selectedTermProvider.notifier)
+                    .setTerm(terms.first['term_id']));
+              }
+
+              return Container(
+                padding: const EdgeInsets.all(16),
+                color: Colors.white,
+                child: Row(
+                  children: [
+                    Text(
+                      l10n.termLabel,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: colorScheme.onSurface,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF9FAFB),
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(
+                            color: colorScheme.primary.withValues(alpha: 0.2),
                           ),
-                          itemCount: allGrades.length,
-                          itemBuilder: (context, index) {
-                            final grade = allGrades[index];
-                            return Padding(
-                              padding: const EdgeInsets.only(bottom: 12),
-                              child: GradeCard(
-                                grade: grade,
-                                onTap: () async {
-                                  // Mark as seen when expanded
-                                  await repo.markGradeAsSeen(
-                                    grade.courseCode,
-                                    grade.termId,
-                                  );
-                                  setState(
-                                      () {}); // Refresh to remove "new" indicator
-                                },
-                              ),
-                            );
+                        ),
+                        child: DropdownButtonHideUnderline(
+                          child: DropdownButton<String>(
+                            value: currentTerm,
+                            isExpanded: true,
+                            icon: Icon(Icons.arrow_drop_down,
+                                color: colorScheme.primary),
+                            items: terms.map((term) {
+                              return DropdownMenuItem(
+                                value: term['term_id'],
+                                child: Text(
+                                  term['term_name']!,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: colorScheme.onSurface,
+                                  ),
+                                ),
+                              );
+                            }).toList(),
+                            onChanged: (value) {
+                              if (value != null) {
+                                ref
+                                    .read(selectedTermProvider.notifier)
+                                    .setTerm(value);
+                              }
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+            loading: () => const LinearProgressIndicator(minHeight: 2),
+            error: (_, __) => const SizedBox.shrink(),
+          ),
+
+          // Grades List
+          Expanded(
+            child: gradesState.when(
+              data: (allGrades) {
+                if (allGrades.isEmpty) {
+                  return _buildEmptyState(colorScheme, l10n);
+                }
+
+                return RefreshIndicator(
+                  onRefresh: () => ref
+                      .read(gradesControllerProvider.notifier)
+                      .refreshGrades(),
+                  child: ListView.builder(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
+                    itemCount: allGrades.length,
+                    itemBuilder: (context, index) {
+                      final grade = allGrades[index];
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: GradeCard(
+                          grade: grade,
+                          onTap: () {
+                            ref
+                                .read(gradesControllerProvider.notifier)
+                                .markGradeAsSeen(
+                                  grade.courseCode,
+                                  grade.termId,
+                                );
                           },
                         ),
+                      );
+                    },
+                  ),
+                );
+              },
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (error, stack) => Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.error_outline,
+                        size: 48, color: Colors.red),
+                    const SizedBox(height: 16),
+                    Text('Bir hata oluştu: $error'),
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: () => ref
+                          .read(gradesControllerProvider.notifier)
+                          .refreshGrades(),
+                      child: const Text('Tekrar Dene'),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
-          if (_isLoading)
-            const Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              child: LinearProgressIndicator(),
-            ),
         ],
       ),
     );
   }
 
   Widget _buildEmptyState(ColorScheme colorScheme, AppLocalizations l10n) {
-    if (_isLoading) {
-      return const Center(child: CircularProgressIndicator());
-    }
     return Center(
       child: ListView(
         shrinkWrap: true,
@@ -162,65 +194,6 @@ class _GradesScreenState extends ConsumerState<GradesScreen> {
                 ),
               ),
             ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSemesterFilter(ColorScheme colorScheme) {
-    final l10n = AppLocalizations.of(context)!;
-    return Container(
-      padding: const EdgeInsets.all(16),
-      color: Colors.white,
-      child: Row(
-        children: [
-          Text(
-            l10n.termLabel,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: colorScheme.onSurface,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              decoration: BoxDecoration(
-                color: const Color(0xFFF9FAFB),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                  color: colorScheme.primary.withValues(alpha: 0.2),
-                ),
-              ),
-              child: DropdownButtonHideUnderline(
-                child: DropdownButton<String>(
-                  value: _selectedTermId,
-                  isExpanded: true,
-                  icon: Icon(Icons.arrow_drop_down, color: colorScheme.primary),
-                  items: _availableTerms.map((term) {
-                    return DropdownMenuItem(
-                      value: term['term_id'],
-                      child: Text(
-                        term['term_name']!,
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: colorScheme.onSurface,
-                        ),
-                      ),
-                    );
-                  }).toList(),
-                  onChanged: (value) {
-                    setState(() {
-                      _selectedTermId = value;
-                    });
-                    // Refresh grades when semester changes
-                    _refreshGrades();
-                  },
-                ),
-              ),
-            ),
           ),
         ],
       ),

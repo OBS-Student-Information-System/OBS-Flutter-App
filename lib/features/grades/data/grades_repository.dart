@@ -3,6 +3,8 @@ import 'package:hive/hive.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/network/network_service.dart';
 import '../domain/grade.dart';
+import '../domain/entities/grade_entity.dart';
+import '../data/models/grade_dto.dart';
 import '../../../core/constants/api_constants.dart';
 import '../../../core/constants/storage_constants.dart';
 
@@ -36,9 +38,15 @@ class GradesRepository {
   /// If backend fails, falls back to cached data.
   ///
   /// [termId] - Optional semester identifier. If null, fetches all terms.
-  Future<List<Grade>> fetchGrades({String? termId}) async {
+  /// Fetches grades from backend with offline caching.
+  ///
+  /// Returns cached grades immediately, then updates cache with fresh data.
+  /// If backend fails, falls back to cached data.
+  ///
+  /// [termId] - Optional semester identifier. If null, fetches all terms.
+  Future<List<GradeEntity>> fetchGrades({String? termId}) async {
     try {
-      final List<Grade> cachedGrades = getCachedGrades(termId: termId);
+      final List<GradeEntity> cachedGrades = getCachedGrades(termId: termId);
 
       final authBox = await Hive.openBox(StorageConstants.boxAuth);
       final cookies = authBox.get(StorageConstants.keyAuthCookies);
@@ -60,8 +68,11 @@ class GradesRepository {
 
         if (data[ApiConstants.status] == ApiConstants.statusSuccess) {
           final gradesData = data[ApiConstants.data] as List;
+
+          // Parse using DTO
           final newGrades = gradesData
-              .map((json) => Grade.fromJson(json as Map<String, dynamic>))
+              .map((json) =>
+                  GradeDto.fromJson(json as Map<String, dynamic>).toEntity())
               .toList();
 
           if (data.containsKey('gpa')) {
@@ -83,8 +94,8 @@ class GradesRepository {
   /// Retrieves cached grades from local storage.
   ///
   /// [termId] - Optional semester filter. Returns all grades if null.
-  List<Grade> getCachedGrades({String? termId}) {
-    final allGrades = _gradesBox.values.toList();
+  List<GradeEntity> getCachedGrades({String? termId}) {
+    final allGrades = _gradesBox.values.map(_mapToEntity).toList();
 
     if (termId != null) {
       return allGrades.where((g) => g.termId == termId).toList();
@@ -93,9 +104,40 @@ class GradesRepository {
     return allGrades;
   }
 
+  /// Helper to map legacy Hive Grade to Domain Entity
+  GradeEntity _mapToEntity(Grade g) {
+    return GradeEntity(
+      courseCode: g.courseCode,
+      courseName: g.courseName,
+      termId: g.termId,
+      midterm: g.midterm,
+      finalExam: g.finalExam,
+      makeup: g.makeup,
+      letterGrade: g.letterGrade,
+      isNew: g.isNew,
+      fetchedAt: g.fetchedAt,
+    );
+  }
+
+  /// Helper to map Domain Entity back to legacy Hive Grade
+  Grade _mapFromEntity(GradeEntity e) {
+    return Grade(
+      courseCode: e.courseCode,
+      courseName: e.courseName,
+      termId: e.termId,
+      midterm: e.midterm,
+      finalExam: e.finalExam,
+      makeup: e.makeup,
+      letterGrade: e.letterGrade,
+      isNew: e.isNew,
+      fetchedAt: e.fetchedAt,
+    );
+  }
+
   /// Mark new grades by comparing with cached versions
-  List<Grade> _markNewGrades(List<Grade> oldGrades, List<Grade> newGrades) {
-    final result = <Grade>[];
+  List<GradeEntity> _markNewGrades(
+      List<GradeEntity> oldGrades, List<GradeEntity> newGrades) {
+    final result = <GradeEntity>[];
 
     for (final newGrade in newGrades) {
       // Find matching old grade
@@ -118,7 +160,8 @@ class GradesRepository {
   }
 
   /// Save grades to cache
-  Future<void> _saveGradesToCache(List<Grade> grades, {String? termId}) async {
+  Future<void> _saveGradesToCache(List<GradeEntity> grades,
+      {String? termId}) async {
     // Clear old grades for this term
     if (termId != null) {
       final keysToDelete = _gradesBox.keys.where((key) {
@@ -132,7 +175,7 @@ class GradesRepository {
     // Add new grades
     for (final grade in grades) {
       final key = '${grade.termId}_${grade.courseCode}';
-      await _gradesBox.put(key, grade);
+      await _gradesBox.put(key, _mapFromEntity(grade));
     }
   }
 

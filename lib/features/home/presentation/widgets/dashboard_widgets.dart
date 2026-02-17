@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/theme_generator.dart';
-import '../../../grades/domain/grade.dart';
+import '../../../grades/domain/entities/grade_entity.dart';
 import '../../../food/domain/food_menu.dart';
 import '../../../schedule/domain/schedule_model.dart';
 import '../../../grades/presentation/grades_screen.dart';
@@ -367,7 +367,7 @@ class _QuickBtn extends StatelessWidget {
 
 // --- Grade Glance Widget (Restored/Renamed for swapped view) ---
 class GradeGlanceWidget extends StatelessWidget {
-  final Grade? grade;
+  final GradeEntity? grade;
   const GradeGlanceWidget({super.key, this.grade});
 
   @override
@@ -412,6 +412,7 @@ class GradeGlanceWidget extends StatelessWidget {
               style: theme.textTheme.headlineSmall?.copyWith(
                 color: appColors.success,
                 fontWeight: FontWeight.bold,
+                // backgroundColor: appColors.success.withAlpha(30), // Optional highlight
               ),
             ),
           ] else ...[

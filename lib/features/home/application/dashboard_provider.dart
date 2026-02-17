@@ -2,7 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../schedule/data/schedule_repository.dart';
 import '../../schedule/domain/schedule_model.dart';
 import '../../grades/data/grades_repository.dart';
-import '../../grades/domain/grade.dart';
+import '../../grades/domain/entities/grade_entity.dart';
 import '../../food/data/food_repository.dart';
 import '../../food/domain/food_menu.dart';
 import '../../auth/presentation/auth_controller.dart';
@@ -15,7 +15,7 @@ class DashboardMetrics {
   final DashboardContext context;
   final ScheduleLesson? nextLesson;
   final FoodMenu? dailyMenu;
-  final Grade? latestGrade;
+  final GradeEntity? latestGrade;
   final String greeting;
   final String? studentName;
   final String? gpa;
@@ -37,7 +37,7 @@ class DashboardMetrics {
     DashboardContext? context,
     ScheduleLesson? nextLesson,
     FoodMenu? dailyMenu,
-    Grade? latestGrade,
+    GradeEntity? latestGrade,
     String? greeting,
     String? studentName,
     String? gpa,
@@ -105,7 +105,7 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
       ]);
 
       final weeklySchedule = results[0] as Map<String, List<ScheduleLesson>>;
-      final grades = results[1] as List<Grade>;
+      final grades = results[1] as List<GradeEntity>;
       final dailyMenu = results[2] as FoodMenu?;
       final gpa = gradesRepo.getCumulativeGpa();
 
@@ -134,7 +134,7 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
     }
   }
 
-  Future<List<Grade>> _safeFetchGrades(dynamic repo) async {
+  Future<List<GradeEntity>> _safeFetchGrades(dynamic repo) async {
     try {
       return await repo.fetchGrades();
     } catch (e) {
@@ -152,7 +152,7 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
 
   DashboardMetrics _calculateMetrics(
     Map<String, List<ScheduleLesson>> weeklySchedule,
-    List<Grade> grades,
+    List<GradeEntity> grades,
     FoodMenu? dailyMenu,
     String? gpa,
     String? studentName, {
@@ -223,7 +223,7 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
     }
 
     // Latest Grade
-    Grade? latestGrade;
+    GradeEntity? latestGrade;
     if (grades.isNotEmpty) {
       latestGrade = grades.first;
     }

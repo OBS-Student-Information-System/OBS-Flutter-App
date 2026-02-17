@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../core/theme/theme_generator.dart';
-import '../../domain/grade.dart';
+import '../../domain/entities/grade_entity.dart';
 
 class GradeCard extends StatefulWidget {
-  final Grade grade;
+  final GradeEntity grade;
   final VoidCallback? onTap;
 
   const GradeCard({
