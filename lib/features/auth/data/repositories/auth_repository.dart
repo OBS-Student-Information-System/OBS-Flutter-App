@@ -1,0 +1,134 @@
+import 'dart:async';
+import 'package:dio/dio.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+import '../../../../core/network/network_service.dart';
+import '../../../../core/constants/api_constants.dart';
+import '../../../../core/error/failure.dart';
+import '../../domain/repositories/i_auth_repository.dart';
+import '../../domain/entities/user_entity.dart';
+import '../datasources/auth_local_datasource.dart';
+import '../models/login_response_dto.dart';
+import 'package:hive/hive.dart';
+import '../../../../core/constants/storage_constants.dart';
+
+part 'auth_repository.g.dart';
+
+@Riverpod(keepAlive: true)
+Future<AuthRepository> authRepository(AuthRepositoryRef ref) async {
+  final networkService = await ref.watch(networkServiceProvider.future);
+  final authBox = Hive.box(StorageConstants.boxAuth);
+  final localDataSource = AuthLocalDataSource(authBox);
+  return AuthRepository(networkService.client, localDataSource);
+}
+
+class AuthRepository implements IAuthRepository {
+  final Dio _dio;
+  final AuthLocalDataSource _localDataSource;
+  final _authStateController = StreamController<UserEntity?>.broadcast();
+
+  AuthRepository(this._dio, this._localDataSource) {
+    // Check initial session
+    final user = _localDataSource.getUser();
+    _authStateController.add(user);
+  }
+
+  @override
+  Stream<UserEntity?> get authStateChanges => _authStateController.stream;
+
+  @override
+  UserEntity? get currentUser => _localDataSource.getUser();
+
+  @override
+  Future<Map<String, dynamic>> initLogin() async {
+    try {
+      final response = await _dio.post(
+        '', // Base URL handled by interceptor
+        data: {ApiConstants.action: ApiConstants.actionInitLogin},
+      );
+
+      if (response.statusCode != 200) {
+        throw ServerFailure('Sunucu Hatası', response.statusCode);
+      }
+
+      final data = response.data as Map<String, dynamic>;
+      if (data[ApiConstants.status] == ApiConstants.statusSuccess) {
+        final responseData = data[ApiConstants.data] as Map<String, dynamic>;
+        return {
+          'captcha_image': responseData['captcha_image'],
+          'view_state': responseData[ApiConstants.viewStateData],
+          'cookies': responseData[ApiConstants.cookies],
+        };
+      } else {
+        throw ServerFailure(data[ApiConstants.message] ?? 'Captcha alınamadı');
+      }
+    } catch (e) {
+      if (e is Failure) rethrow;
+      throw _mapToFailure(e);
+    }
+  }
+
+  @override
+  Future<void> login(String username, String password, String captchaCode,
+      String viewState, Map<String, dynamic> initCookies) async {
+    try {
+      final response = await _dio.post(
+        '',
+        data: {
+          ApiConstants.action: ApiConstants.actionLogin,
+          ApiConstants.username: username,
+          ApiConstants.password: password,
+          ApiConstants.captcha: captchaCode,
+          ApiConstants.viewStateData: viewState,
+          ApiConstants.cookies: initCookies,
+        },
+      );
+
+      if (response.statusCode != 200) {
+        throw ServerFailure('Giriş başarısız', response.statusCode);
+      }
+
+      final data = response.data as Map<String, dynamic>;
+      if (data[ApiConstants.status] == ApiConstants.statusSuccess) {
+        final resultData = data[ApiConstants.data] as Map<String, dynamic>;
+
+        // Map DTO
+        final dto = LoginResponseDto.fromJson({
+          'cookies': resultData[ApiConstants.cookies],
+          'student_name': resultData['student_name'],
+          'message': resultData[ApiConstants.message],
+        });
+
+        final user = dto.toEntity(username);
+
+        // Save Local
+        await _localDataSource.saveUser(user);
+        await _localDataSource.saveToken(dto.cookies);
+
+        // Notify App
+        _authStateController.add(user);
+      } else {
+        throw AuthFailure(data[ApiConstants.message] ?? 'Giriş yapılamadı');
+      }
+    } catch (e) {
+      if (e is Failure) rethrow;
+      throw _mapToFailure(e);
+    }
+  }
+
+  @override
+  Future<void> logout() async {
+    await _localDataSource.deleteToken();
+    _authStateController.add(null);
+  }
+
+  Failure _mapToFailure(Object e) {
+    if (e is DioException) {
+      return const NetworkFailure();
+    }
+    return UnknownFailure(e);
+  }
+
+  void dispose() {
+    _authStateController.close();
+  }
+}

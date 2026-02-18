@@ -13,12 +13,36 @@ class GradesScreen extends ConsumerWidget {
     final colorScheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
 
-    // Watch controller state
+    // Watch controller state (handles both initial load and background refresh)
     final gradesState = ref.watch(gradesControllerProvider);
 
     // Watch available terms
     final termsAsync = ref.watch(availableTermsProvider);
     final selectedTerm = ref.watch(selectedTermProvider);
+
+    // Listen for transient errors (e.g. background refresh failure)
+    ref.listen(gradesControllerProvider, (previous, next) {
+      if (next is AsyncError && previous is! AsyncError) {
+        // Show snackbar only if we have data (transient error pattern)
+        // If we don't have data, the UI will show the Error Widget anyway.
+        // But for better UX, we can show it always or selectively.
+        // Here: if we have valid value but got an error (background refresh), show snackbar.
+        if (previous?.hasValue == true) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(next.error.toString()),
+              backgroundColor: Colors.red,
+              action: SnackBarAction(
+                label: 'Tekrar',
+                textColor: Colors.white,
+                onPressed: () =>
+                    ref.read(gradesControllerProvider.notifier).refreshGrades(),
+              ),
+            ),
+          );
+        }
+      }
+    });
 
     return Scaffold(
       backgroundColor: const Color(0xFFF3F4F6), // clr_background
@@ -35,16 +59,16 @@ class GradesScreen extends ConsumerWidget {
             data: (terms) {
               if (terms.isEmpty) return const SizedBox.shrink();
 
-              // Auto-select logic should be handled by the provider or valid state
-              // But strictly for UI:
+              // Auto-select logic: If no term selected, default to first term
+              // We use Future.microtask to avoid modification during build
               final currentTerm = selectedTerm ?? terms.first['term_id'];
 
-              // If selectedTerm is null, set it to the first term
-              // We use microtask to avoid setState during build
               if (selectedTerm == null) {
-                Future.microtask(() => ref
-                    .read(selectedTermProvider.notifier)
-                    .setTerm(terms.first['term_id']));
+                Future.microtask(() {
+                  ref
+                      .read(selectedTermProvider.notifier)
+                      .setTerm(terms.first['term_id']);
+                });
               }
 
               return Container(
@@ -111,6 +135,7 @@ class GradesScreen extends ConsumerWidget {
           // Grades List
           Expanded(
             child: gradesState.when(
+              // Data State (Success or Cached)
               data: (allGrades) {
                 if (allGrades.isEmpty) {
                   return _buildEmptyState(colorScheme, l10n);
@@ -121,10 +146,8 @@ class GradesScreen extends ConsumerWidget {
                       .read(gradesControllerProvider.notifier)
                       .refreshGrades(),
                   child: ListView.builder(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
-                    ),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     itemCount: allGrades.length,
                     itemBuilder: (context, index) {
                       final grade = allGrades[index];
@@ -136,9 +159,7 @@ class GradesScreen extends ConsumerWidget {
                             ref
                                 .read(gradesControllerProvider.notifier)
                                 .markGradeAsSeen(
-                                  grade.courseCode,
-                                  grade.termId,
-                                );
+                                    grade.courseCode, grade.termId);
                           },
                         ),
                       );
@@ -146,7 +167,11 @@ class GradesScreen extends ConsumerWidget {
                   ),
                 );
               },
+
+              // Loading State (Initial Fetch)
               loading: () => const Center(child: CircularProgressIndicator()),
+
+              // Error State
               error: (error, stack) => Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,

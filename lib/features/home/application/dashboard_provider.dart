@@ -136,8 +136,24 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
 
   Future<List<GradeEntity>> _safeFetchGrades(dynamic repo) async {
     try {
-      return await repo.fetchGrades();
+      // Use the stream to get the latest data.
+      // We assume the stream yields [Cached] -> [Fresh].
+      // We want the fresh data.
+      // If we listen, we get multiple events.
+      // We can take the last event? The stream is "infinite" or "finite"?
+      // Our implementation yields cached, then fresh, then (maybe) nothing else.
+      // It is async*. It will verify 1 or 2 items then finish?
+      // GradesRepository.getGradesStream implementation:
+      // yield cached -> fetch -> yield fresh -> finish (implicit).
+      // So 'repo.getGradesStream().last' should give us the fresh data.
+      // BUT if API fails, it logs and doesn't yield fresh.
+      // So 'last' might be 'cached' if no fresh update.
+      // This is acceptable for dashboard safe fetch.
+
+      final stream = repo.getGradesStream();
+      return await stream.last;
     } catch (e) {
+      // If stream throws (e.g. no cache and api error), return empty
       return [];
     }
   }

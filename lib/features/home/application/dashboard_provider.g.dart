@@ -7,7 +7,7 @@ part of 'dashboard_provider.dart';
 // **************************************************************************
 
 String _$dashboardMetricsNotifierHash() =>
-    r'bb13d4994b1b0001434ce7aeb4209759d1467a80';
+    r'f67663ca071a7d95b0af9fadf48ab0523b251e92';
 
 /// See also [DashboardMetricsNotifier].
 @ProviderFor(DashboardMetricsNotifier)

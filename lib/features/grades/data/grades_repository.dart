@@ -1,59 +1,52 @@
+import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:hive/hive.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import '../../../core/network/network_service.dart';
+import '../../../../core/network/network_service.dart';
+import '../../../../core/error/failure.dart';
 import '../domain/grade.dart';
 import '../domain/entities/grade_entity.dart';
+import '../domain/repositories/i_grades_repository.dart';
 import '../data/models/grade_dto.dart';
+import '../data/datasources/grades_local_datasource.dart';
 import '../../../core/constants/api_constants.dart';
 import '../../../core/constants/storage_constants.dart';
 
 part 'grades_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-GradesRepository gradesRepository(GradesRepositoryRef ref) {
-  // 1. Get Network Service (Expect it to be ready because Auth used it)
-  // If not ready, this will throw, and Dashboard will handle it (loading/error)
+IGradesRepository gradesRepository(GradesRepositoryRef ref) {
   final networkService = ref.watch(networkServiceProvider).requireValue;
-
-  // 2. Get Hive Box (Sync)
   final gradesBox = Hive.box<Grade>(StorageConstants.boxGrade);
+  final localDataSource = GradesLocalDataSource(gradesBox);
 
-  return GradesRepository(networkService.client, gradesBox);
+  return GradesRepository(networkService.client, localDataSource);
 }
 
-/// Repository for student grades with offline caching and change detection.
-///
-/// Implements stale-while-revalidate pattern to provide instant cached data
-/// while fetching fresh data in the background.
-class GradesRepository {
+class GradesRepository implements IGradesRepository {
   final Dio _dio;
-  final Box<Grade> _gradesBox;
+  final GradesLocalDataSource _localDataSource;
 
-  GradesRepository(this._dio, this._gradesBox);
+  GradesRepository(this._dio, this._localDataSource);
 
-  /// Fetches grades from backend with offline caching.
-  ///
-  /// Returns cached grades immediately, then updates cache with fresh data.
-  /// If backend fails, falls back to cached data.
-  ///
-  /// [termId] - Optional semester identifier. If null, fetches all terms.
-  /// Fetches grades from backend with offline caching.
-  ///
-  /// Returns cached grades immediately, then updates cache with fresh data.
-  /// If backend fails, falls back to cached data.
-  ///
-  /// [termId] - Optional semester identifier. If null, fetches all terms.
-  Future<List<GradeEntity>> fetchGrades({String? termId}) async {
+  @override
+  Stream<List<GradeEntity>> getGradesStream({String? termId}) async* {
+    // 1. Yield Cached Data Immediately
+    final cachedGrades = _localDataSource.getGrades(termId: termId);
+    if (cachedGrades.isNotEmpty) {
+      yield cachedGrades;
+    }
+
     try {
-      final List<GradeEntity> cachedGrades = getCachedGrades(termId: termId);
-
+      // 2. Fetch Fresh Data
       final authBox = await Hive.openBox(StorageConstants.boxAuth);
       final cookies = authBox.get(StorageConstants.keyAuthCookies);
 
       if (cookies == null) {
-        return cachedGrades;
+        if (cachedGrades.isEmpty) throw Exception("Oturum bulunamadı");
+        return;
       }
+
       final response = await _dio.post(
         '', // Vercel function endpoint
         data: {
@@ -63,13 +56,21 @@ class GradesRepository {
         },
       );
 
+      if (response.statusCode != 200) {
+        throw DioException(
+          requestOptions: response.requestOptions,
+          response: response,
+          type: DioExceptionType.badResponse,
+        );
+      }
+
       if (response.data is Map<String, dynamic>) {
         final data = response.data as Map<String, dynamic>;
 
         if (data[ApiConstants.status] == ApiConstants.statusSuccess) {
           final gradesData = data[ApiConstants.data] as List;
 
-          // Parse using DTO
+          // Parse using DTO -> Entity
           final newGrades = gradesData
               .map((json) =>
                   GradeDto.fromJson(json as Map<String, dynamic>).toEntity())
@@ -79,119 +80,47 @@ class GradesRepository {
             await authBox.put(StorageConstants.keyStudentGpa, data['gpa']);
           }
 
+          // Mark new grades logic
           final gradesWithNewFlag = _markNewGrades(cachedGrades, newGrades);
-          await _saveGradesToCache(gradesWithNewFlag, termId: termId);
-          return gradesWithNewFlag;
+
+          // 3. Save to Cache
+          await _localDataSource.saveGrades(gradesWithNewFlag, termId: termId);
+
+          // 4. Yield New Data
+          yield gradesWithNewFlag;
+        } else {
+          throw Exception(data['message'] ?? 'Bilinmeyen hata');
         }
       }
-
-      return cachedGrades;
     } catch (e) {
-      return getCachedGrades(termId: termId);
+      // If no cache and API fails, rethrow to show error in UI
+      if (cachedGrades.isEmpty) {
+        throw _mapToFailure(e);
+      }
+      // If we have cache, just log the error and keep showing cache
+      print('Background fetch failed (Cache served): $e');
     }
   }
 
-  /// Retrieves cached grades from local storage.
-  ///
-  /// [termId] - Optional semester filter. Returns all grades if null.
-  List<GradeEntity> getCachedGrades({String? termId}) {
-    final allGrades = _gradesBox.values.map(_mapToEntity).toList();
-
-    if (termId != null) {
-      return allGrades.where((g) => g.termId == termId).toList();
+  Failure _mapToFailure(Object e) {
+    if (e is DioException) {
+      switch (e.type) {
+        case DioExceptionType.connectionTimeout:
+        case DioExceptionType.sendTimeout:
+        case DioExceptionType.receiveTimeout:
+        case DioExceptionType.connectionError:
+          return const NetworkFailure();
+        case DioExceptionType.badResponse:
+          return ServerFailure('Sunucu Hatası', e.response?.statusCode);
+        default:
+          return const NetworkFailure('Bağlantı hatası');
+      }
     }
-
-    return allGrades;
+    if (e is HiveError) return const CacheFailure();
+    return UnknownFailure(e);
   }
 
-  /// Helper to map legacy Hive Grade to Domain Entity
-  GradeEntity _mapToEntity(Grade g) {
-    return GradeEntity(
-      courseCode: g.courseCode,
-      courseName: g.courseName,
-      termId: g.termId,
-      midterm: g.midterm,
-      finalExam: g.finalExam,
-      makeup: g.makeup,
-      letterGrade: g.letterGrade,
-      isNew: g.isNew,
-      fetchedAt: g.fetchedAt,
-    );
-  }
-
-  /// Helper to map Domain Entity back to legacy Hive Grade
-  Grade _mapFromEntity(GradeEntity e) {
-    return Grade(
-      courseCode: e.courseCode,
-      courseName: e.courseName,
-      termId: e.termId,
-      midterm: e.midterm,
-      finalExam: e.finalExam,
-      makeup: e.makeup,
-      letterGrade: e.letterGrade,
-      isNew: e.isNew,
-      fetchedAt: e.fetchedAt,
-    );
-  }
-
-  /// Mark new grades by comparing with cached versions
-  List<GradeEntity> _markNewGrades(
-      List<GradeEntity> oldGrades, List<GradeEntity> newGrades) {
-    final result = <GradeEntity>[];
-
-    for (final newGrade in newGrades) {
-      // Find matching old grade
-      final oldGrade = oldGrades.firstWhere(
-        (g) =>
-            g.courseCode == newGrade.courseCode && g.termId == newGrade.termId,
-        orElse: () => newGrade, // If not found, it's a new course
-      );
-
-      // Check if any grade changed
-      final hasChanged = oldGrade.midterm != newGrade.midterm ||
-          oldGrade.finalExam != newGrade.finalExam ||
-          oldGrade.makeup != newGrade.makeup ||
-          oldGrade.letterGrade != newGrade.letterGrade;
-
-      result.add(newGrade.copyWith(isNew: hasChanged));
-    }
-
-    return result;
-  }
-
-  /// Save grades to cache
-  Future<void> _saveGradesToCache(List<GradeEntity> grades,
-      {String? termId}) async {
-    // Clear old grades for this term
-    if (termId != null) {
-      final keysToDelete = _gradesBox.keys.where((key) {
-        final grade = _gradesBox.get(key);
-        return grade?.termId == termId;
-      }).toList();
-
-      await _gradesBox.deleteAll(keysToDelete);
-    }
-
-    // Add new grades
-    for (final grade in grades) {
-      final key = '${grade.termId}_${grade.courseCode}';
-      await _gradesBox.put(key, _mapFromEntity(grade));
-    }
-  }
-
-  /// Mark a grade as "seen" (remove new indicator)
-  Future<void> markGradeAsSeen(String courseCode, String termId) async {
-    final key = '${termId}_$courseCode';
-    final grade = _gradesBox.get(key);
-
-    if (grade != null) {
-      await _gradesBox.put(key, grade.copyWith(isNew: false));
-    }
-  }
-
-  /// Fetches available semesters from backend.
-  ///
-  /// Returns a list of maps containing term_id and term_name for each semester.
+  @override
   Future<List<Map<String, String>>> fetchAvailableTerms() async {
     try {
       final authBox = await Hive.openBox(StorageConstants.boxAuth);
@@ -229,20 +158,56 @@ class GradesRepository {
     }
   }
 
-  /// Get available semesters (term IDs) from cache
+  @override
   List<String> getAvailableTerms() {
-    final terms = _gradesBox.values.map((g) => g.termId).toSet().toList();
-    terms.sort((a, b) => b.compareTo(a)); // Latest first
-    return terms;
+    return _localDataSource.getAvailableTerms();
   }
 
-  /// Get stored Cumulative GPA
+  @override
+  Future<void> markGradeAsSeen(String courseCode, String termId) async {
+    await _localDataSource.markGradeAsSeen(courseCode, termId);
+  }
+
+  @override
   String? getCumulativeGpa() {
-    // We access authBox synchronously because it's usually open
+    // Access authBox synchronously as it is usually open
     if (Hive.isBoxOpen(StorageConstants.boxAuth)) {
       return Hive.box(StorageConstants.boxAuth)
           .get(StorageConstants.keyStudentGpa) as String?;
     }
     return null;
+  }
+
+  @override
+  List<GradeEntity> getCachedGrades({String? termId}) {
+    return _localDataSource.getGrades(termId: termId);
+  }
+
+  // --- Private Helpers ---
+
+  /// Mark new grades by comparing with cached versions
+  List<GradeEntity> _markNewGrades(
+      List<GradeEntity> oldGrades, List<GradeEntity> newGrades) {
+    final result = <GradeEntity>[];
+
+    for (final newGrade in newGrades) {
+      // Find matching old grade
+      final oldGrade = oldGrades.firstWhere(
+        (g) =>
+            g.courseCode == newGrade.courseCode && g.termId == newGrade.termId,
+        orElse: () => newGrade, // If not found, it's a new course
+      );
+
+      // Check if any grade changed
+      final hasChanged = oldGrade.midterm != newGrade.midterm ||
+          oldGrade.finalExam != newGrade.finalExam ||
+          oldGrade.makeup != newGrade.makeup ||
+          oldGrade.letterGrade != newGrade.letterGrade;
+
+      // We aren't using isNew variable logic here anymore, passing hasChanged directly
+      result.add(newGrade.copyWith(isNew: hasChanged));
+    }
+
+    return result;
   }
 }

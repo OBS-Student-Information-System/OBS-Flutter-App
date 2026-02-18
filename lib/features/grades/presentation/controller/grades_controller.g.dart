@@ -38,7 +38,7 @@ final selectedTermProvider =
 );
 
 typedef _$SelectedTerm = AutoDisposeNotifier<String?>;
-String _$gradesControllerHash() => r'5bcdd2f7d3c9da751b76a1a35d37324cc2914549';
+String _$gradesControllerHash() => r'2822bcac7cebd70cf4d9c4eec6c6b92c41d9ea02';
 
 /// See also [GradesController].
 @ProviderFor(GradesController)

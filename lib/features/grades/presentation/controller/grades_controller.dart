@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../data/grades_repository.dart';
 import '../../domain/entities/grade_entity.dart';
@@ -19,67 +20,66 @@ Future<List<Map<String, String>>> availableTerms(AvailableTermsRef ref) {
 
 @riverpod
 class GradesController extends _$GradesController {
+  StreamSubscription<List<GradeEntity>>? _subscription;
+
   @override
   FutureOr<List<GradeEntity>> build() async {
-    // 1. Get repository
     final repository = ref.watch(gradesRepositoryProvider);
-    // 2. Watch selected term
     final termId = ref.watch(selectedTermProvider);
 
-    // 3. Try to get cached data first (Synchronous)
-    final cached = repository.getCachedGrades(termId: termId);
+    // Cancel previous subscription if any
+    _subscription?.cancel();
 
-    // If we have cached data, return it immediately and fetch fresh in background
-    if (cached.isNotEmpty) {
-      // Fire and forget - background refresh
-      // We use Future.microtask to avoid state update during build
-      Future.microtask(() => _fetchAndRefresh(termId));
-      return cached;
-    }
+    // Listen to the stream
+    final stream = repository.getGradesStream(termId: termId);
 
-    // 4. If no cache, we must wait for network
-    return repository.fetchGrades(termId: termId);
+    // We use a Completer to await the first value for the build() method
+    final completer = Completer<List<GradeEntity>>();
+
+    _subscription = stream.listen(
+      (data) {
+        state = AsyncValue.data(data);
+        if (!completer.isCompleted) completer.complete(data);
+      },
+      onError: (error, stack) {
+        if (!completer.isCompleted) completer.completeError(error, stack);
+        // Only set error state if we don't have data
+        if (!state.hasValue) {
+          state = AsyncValue.error(error, stack);
+        }
+      },
+    );
+
+    // Dispose subscription when provider is destroyed
+    ref.onDispose(() => _subscription?.cancel());
+
+    return completer.future;
   }
 
-  /// Background fetch that updates state without resetting to loading
-  Future<void> _fetchAndRefresh(String? termId) async {
-    try {
-      final repository = ref.read(gradesRepositoryProvider);
-      final freshGrades = await repository.fetchGrades(termId: termId);
-
-      // Only update state if we are still mounted and data is fresh
-      // We wrap in AsyncData to keep the UI showing content
-      state = AsyncValue.data(freshGrades);
-    } catch (e, st) {
-      // If background fetch fails, we just keep showing cached data
-      // Optionally we could show a snackbar via a side-effect provider
-      // but for now we swallow the error to preserve UX
-      print('Background fetch failed: $e');
-    }
-  }
-
-  /// Refresh grades (Pull to refresh) - Explicit User Action
+  /// Explicit user refresh (Pull-to-Refresh)
   Future<void> refreshGrades() async {
-    // For explicit refresh, we MIGHT want to show loading,
-    // but usually keeping old data + loading indicator is better.
-    // However, Standard RefreshIndicator expects the Future to complete when done.
+    // In Stream/SWR pattern, re-subscribing or forcing an update might be needed.
+    // Our getGradesStream implementation fetches fresh data every time it's called.
+    // So we can just rebuild the provider or call a refresh method on repository if it existed.
+    // Since getGradesStream is a generator, calling it again creates a new execution.
+    // However, we are listening to a single stream execution in build().
 
-    // We do NOT set state = loading here, because RefreshIndicator manages its own spinner.
-    // If we set state = loading, the whole list disappears.
-
-    state = await AsyncValue.guard(() async {
-      final repository = ref.read(gradesRepositoryProvider);
-      final termId = ref.read(selectedTermProvider);
-      return repository.fetchGrades(termId: termId);
-    });
+    // Simplest way: Invalidate self to restart the build process (and thus the stream)
+    ref.invalidateSelf();
+    await future;
   }
 
   /// Mark grade as seen
   Future<void> markGradeAsSeen(String courseCode, String termId) async {
     final repository = ref.read(gradesRepositoryProvider);
     await repository.markGradeAsSeen(courseCode, termId);
+    // The repository updates Hive, which is our source of truth.
+    // If our stream listened to Hive changes (watchBox), UI would update automatically.
+    // Currently, our stream yields once or twice (Cache -> API).
+    // It does NOT listen to Hive box changes continuously.
+    // So we need to manually update state or refresh.
 
-    // Update local state without re-fetching
+    // Optimistic update
     final currentList = state.valueOrNull;
     if (currentList != null) {
       final updatedList = currentList.map((g) {

@@ -1,0 +1,20 @@
+import 'dart:async';
+import '../entities/user_entity.dart';
+
+abstract interface class IAuthRepository {
+  /// Stream of user authentication state changes
+  Stream<UserEntity?> get authStateChanges;
+
+  /// Get current authenticated user
+  UserEntity? get currentUser;
+
+  /// Login with username and password
+  Future<void> login(String username, String password, String captchaCode,
+      String viewState, Map<String, dynamic> initCookies);
+
+  /// Initialize Login (Get Captcha)
+  Future<Map<String, dynamic>> initLogin();
+
+  /// Logout
+  Future<void> logout();
+}
