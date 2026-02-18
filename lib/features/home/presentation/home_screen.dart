@@ -29,46 +29,38 @@ class HomeScreen extends ConsumerWidget {
               child: SizedBox(height: 20),
             ),
 
-            // 3. Modular Grid (Smart Logic)
+            // 3. Bento Grid (Asymmetric Layout per doc spec)
             metricsAsync.when(
               data: (metrics) {
-                // Determine what is shown in Hero to avoid duplication
-                bool isFoodInHero = metrics.context == DashboardContext.food &&
-                    metrics.dailyMenu != null;
-                // Hero shows lesson if context is lesson OR if free (fallback to next lesson)
-                bool isLessonInHero =
-                    !isFoodInHero && metrics.nextLesson != null;
-
-                Widget slot1Widget;
-                Widget slot2Widget;
-
-                if (isFoodInHero) {
-                  // Hero: Food -> Grid: Next Lesson + Grades
-                  slot1Widget = NextLessonWidget(lesson: metrics.nextLesson);
-                  slot2Widget = GradeGlanceWidget(grade: metrics.latestGrade);
-                } else if (isLessonInHero) {
-                  // Hero: Lesson -> Grid: Dining + Grades
-                  slot1Widget = DiningMiniWidget(menu: metrics.dailyMenu);
-                  slot2Widget = GradeGlanceWidget(grade: metrics.latestGrade);
-                } else {
-                  // Hero: Free (No upcoming lesson) -> Grid: Dining + Grades
-                  slot1Widget = DiningMiniWidget(menu: metrics.dailyMenu);
-                  slot2Widget = GradeGlanceWidget(grade: metrics.latestGrade);
-                }
-
                 return SliverPadding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
-                  sliver: SliverGrid.count(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 16,
-                    crossAxisSpacing: 16,
-                    childAspectRatio: 0.85,
-                    children: [
-                      slot1Widget,
-                      slot2Widget,
-                      const CountdownWidget(),
-                      const QuickMenuWidget(),
-                    ],
+                  sliver: SliverToBoxAdapter(
+                    child: IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          // Left Column: Dining (Tall)
+                          Expanded(
+                            child: DiningMiniWidget(menu: metrics.dailyMenu),
+                          ),
+                          const SizedBox(width: 16),
+                          // Right Column: Notlar + Countdown (Stacked)
+                          Expanded(
+                            child: Column(
+                              children: [
+                                Expanded(
+                                  child: GradeGlanceWidget(gpa: metrics.gpa),
+                                ),
+                                const SizedBox(height: 16),
+                                const Expanded(
+                                  child: CountdownWidget(),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 );
               },
@@ -80,6 +72,18 @@ class HomeScreen extends ConsumerWidget {
               ),
               error: (err, stack) => SliverToBoxAdapter(
                 child: Center(child: Text("Hata: $err")),
+              ),
+            ),
+
+            const SliverToBoxAdapter(
+              child: SizedBox(height: 16),
+            ),
+
+            // 4. Other Modules
+            const SliverPadding(
+              padding: EdgeInsets.symmetric(horizontal: 20),
+              sliver: SliverToBoxAdapter(
+                child: OtherModulesWidget(),
               ),
             ),
 

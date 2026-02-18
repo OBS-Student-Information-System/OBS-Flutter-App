@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/theme_generator.dart';
@@ -10,9 +11,13 @@ class ProfileHeader extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final metricsAsync = ref.watch(dashboardMetricsProvider);
+    final authState = ref.watch(authControllerProvider);
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final appColors = theme.appColors;
+
+    // Extract profile photo from auth state
+    final profilePhoto = authState.valueOrNull?.profilePhoto;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -25,41 +30,14 @@ class ProfileHeader extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 metricsAsync.when(
-                  data: (metrics) => Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "${metrics.greeting}, ${_cleanName(metrics.studentName)} 👋",
-                        style: theme.textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: colorScheme.primary,
-                        ),
-                        maxLines: 1, // Prevent overflow vertically
-                        overflow:
-                            TextOverflow.ellipsis, // Handle overflow gracefully
-                      ),
-                      if (metrics.gpa != null) ...[
-                        const SizedBox(height: 4),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: appColors.special.withValues(alpha: 0.1),
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(
-                                color:
-                                    appColors.special.withValues(alpha: 0.2)),
-                          ),
-                          child: Text(
-                            "Ortalama: ${metrics.gpa}",
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: appColors.special,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ]
-                    ],
+                  data: (metrics) => Text(
+                    "${metrics.greeting}, ${_cleanName(metrics.studentName)} 👋",
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: colorScheme.primary,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                   loading: () => Text(
                     "Yükleniyor...",
@@ -131,11 +109,7 @@ class ProfileHeader extends ConsumerWidget {
                     ),
                   );
                 },
-                child: CircleAvatar(
-                  radius: 20,
-                  backgroundColor: colorScheme.primary.withValues(alpha: 0.1),
-                  child: Icon(Icons.person, color: colorScheme.primary),
-                ),
+                child: _buildAvatar(profilePhoto, colorScheme),
               ),
             ],
           ),
@@ -144,10 +118,39 @@ class ProfileHeader extends ConsumerWidget {
     );
   }
 
+  Widget _buildAvatar(String? profilePhoto, ColorScheme colorScheme) {
+    if (profilePhoto != null && profilePhoto.isNotEmpty) {
+      try {
+        final bytes = base64Decode(profilePhoto);
+        return CircleAvatar(
+          radius: 20,
+          backgroundImage: MemoryImage(bytes),
+          backgroundColor: colorScheme.primary.withValues(alpha: 0.1),
+        );
+      } catch (_) {
+        // Fallback if base64 decode fails
+      }
+    }
+    return CircleAvatar(
+      radius: 20,
+      backgroundColor: colorScheme.primary.withValues(alpha: 0.1),
+      child: Icon(Icons.person, color: colorScheme.primary),
+    );
+  }
+
   String _cleanName(String? name) {
     if (name == null) return 'Öğrenci';
     // Remove leading digits and hyphen: "230401010 - Ad Soyad" -> "Ad Soyad"
-    // Also trims extra spaces
-    return name.replaceAll(RegExp(r'^\d+\s*-\s*'), '').trim();
+    final cleaned = name.replaceAll(RegExp(r'^\d+\s*-\s*'), '').trim();
+    // Convert to Title Case (backend may return ALL CAPS)
+    return _toTitleCase(cleaned);
+  }
+
+  String _toTitleCase(String text) {
+    if (text.isEmpty) return text;
+    return text.split(' ').map((word) {
+      if (word.isEmpty) return word;
+      return word[0].toUpperCase() + word.substring(1).toLowerCase();
+    }).join(' ');
   }
 }

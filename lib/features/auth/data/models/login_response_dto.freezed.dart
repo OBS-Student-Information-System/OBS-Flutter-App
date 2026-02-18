@@ -23,6 +23,8 @@ mixin _$LoginResponseDto {
   Map<String, dynamic> get cookies => throw _privateConstructorUsedError;
   @JsonKey(name: 'student_name')
   String? get studentName => throw _privateConstructorUsedError;
+  @JsonKey(name: 'profile_photo')
+  String? get profilePhoto => throw _privateConstructorUsedError;
   String? get message => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -40,6 +42,7 @@ abstract class $LoginResponseDtoCopyWith<$Res> {
   $Res call(
       {Map<String, dynamic> cookies,
       @JsonKey(name: 'student_name') String? studentName,
+      @JsonKey(name: 'profile_photo') String? profilePhoto,
       String? message});
 }
 
@@ -58,6 +61,7 @@ class _$LoginResponseDtoCopyWithImpl<$Res, $Val extends LoginResponseDto>
   $Res call({
     Object? cookies = null,
     Object? studentName = freezed,
+    Object? profilePhoto = freezed,
     Object? message = freezed,
   }) {
     return _then(_value.copyWith(
@@ -68,6 +72,10 @@ class _$LoginResponseDtoCopyWithImpl<$Res, $Val extends LoginResponseDto>
       studentName: freezed == studentName
           ? _value.studentName
           : studentName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      profilePhoto: freezed == profilePhoto
+          ? _value.profilePhoto
+          : profilePhoto // ignore: cast_nullable_to_non_nullable
               as String?,
       message: freezed == message
           ? _value.message
@@ -88,6 +96,7 @@ abstract class _$$LoginResponseDtoImplCopyWith<$Res>
   $Res call(
       {Map<String, dynamic> cookies,
       @JsonKey(name: 'student_name') String? studentName,
+      @JsonKey(name: 'profile_photo') String? profilePhoto,
       String? message});
 }
 
@@ -104,6 +113,7 @@ class __$$LoginResponseDtoImplCopyWithImpl<$Res>
   $Res call({
     Object? cookies = null,
     Object? studentName = freezed,
+    Object? profilePhoto = freezed,
     Object? message = freezed,
   }) {
     return _then(_$LoginResponseDtoImpl(
@@ -114,6 +124,10 @@ class __$$LoginResponseDtoImplCopyWithImpl<$Res>
       studentName: freezed == studentName
           ? _value.studentName
           : studentName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      profilePhoto: freezed == profilePhoto
+          ? _value.profilePhoto
+          : profilePhoto // ignore: cast_nullable_to_non_nullable
               as String?,
       message: freezed == message
           ? _value.message
@@ -129,6 +143,7 @@ class _$LoginResponseDtoImpl implements _LoginResponseDto {
   const _$LoginResponseDtoImpl(
       {required final Map<String, dynamic> cookies,
       @JsonKey(name: 'student_name') this.studentName,
+      @JsonKey(name: 'profile_photo') this.profilePhoto,
       this.message})
       : _cookies = cookies;
 
@@ -147,11 +162,14 @@ class _$LoginResponseDtoImpl implements _LoginResponseDto {
   @JsonKey(name: 'student_name')
   final String? studentName;
   @override
+  @JsonKey(name: 'profile_photo')
+  final String? profilePhoto;
+  @override
   final String? message;
 
   @override
   String toString() {
-    return 'LoginResponseDto(cookies: $cookies, studentName: $studentName, message: $message)';
+    return 'LoginResponseDto(cookies: $cookies, studentName: $studentName, profilePhoto: $profilePhoto, message: $message)';
   }
 
   @override
@@ -162,13 +180,19 @@ class _$LoginResponseDtoImpl implements _LoginResponseDto {
             const DeepCollectionEquality().equals(other._cookies, _cookies) &&
             (identical(other.studentName, studentName) ||
                 other.studentName == studentName) &&
+            (identical(other.profilePhoto, profilePhoto) ||
+                other.profilePhoto == profilePhoto) &&
             (identical(other.message, message) || other.message == message));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType,
-      const DeepCollectionEquality().hash(_cookies), studentName, message);
+  int get hashCode => Object.hash(
+      runtimeType,
+      const DeepCollectionEquality().hash(_cookies),
+      studentName,
+      profilePhoto,
+      message);
 
   @JsonKey(ignore: true)
   @override
@@ -189,6 +213,7 @@ abstract class _LoginResponseDto implements LoginResponseDto {
   const factory _LoginResponseDto(
       {required final Map<String, dynamic> cookies,
       @JsonKey(name: 'student_name') final String? studentName,
+      @JsonKey(name: 'profile_photo') final String? profilePhoto,
       final String? message}) = _$LoginResponseDtoImpl;
 
   factory _LoginResponseDto.fromJson(Map<String, dynamic> json) =
@@ -199,6 +224,9 @@ abstract class _LoginResponseDto implements LoginResponseDto {
   @override
   @JsonKey(name: 'student_name')
   String? get studentName;
+  @override
+  @JsonKey(name: 'profile_photo')
+  String? get profilePhoto;
   @override
   String? get message;
   @override

@@ -13,6 +13,7 @@ class StorageConstants {
   static const String keySavedPassword = 'saved_password';
   static const String keyStudentName = 'student_name';
   static const String keyStudentGpa = 'student_gpa';
+  static const String keyProfilePhoto = 'profile_photo';
 
   // Transcript Box Keys
   static const String keyTranscript = 'transcript';

@@ -16,8 +16,21 @@ class AuthLocalDataSource {
       if (user.name != null) {
         await _authBox.put(StorageConstants.keyStudentName, user.name);
       }
+      if (user.profilePhoto != null) {
+        await _authBox.put(StorageConstants.keyProfilePhoto, user.profilePhoto);
+      }
     } catch (e) {
       throw const CacheFailure('Kullanıcı kaydedilemedi');
+    }
+  }
+
+  /// Save GPA
+  Future<void> saveGpa(String gpa) async {
+    try {
+      if (!_authBox.isOpen) return;
+      await _authBox.put(StorageConstants.keyStudentGpa, gpa);
+    } catch (e) {
+      // Ignore cache failure for GPA
     }
   }
 
@@ -29,7 +42,10 @@ class AuthLocalDataSource {
       if (username == null) return null;
 
       final name = _authBox.get(StorageConstants.keyStudentName) as String?;
-      return UserEntity(username: username, name: name);
+      final profilePhoto =
+          _authBox.get(StorageConstants.keyProfilePhoto) as String?;
+      return UserEntity(
+          username: username, name: name, profilePhoto: profilePhoto);
     } catch (e) {
       throw const CacheFailure('Kullanıcı okunamadı');
     }

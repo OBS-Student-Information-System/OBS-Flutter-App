@@ -95,6 +95,7 @@ class AuthRepository implements IAuthRepository {
         final dto = LoginResponseDto.fromJson({
           'cookies': resultData[ApiConstants.cookies],
           'student_name': resultData['student_name'],
+          'profile_photo': resultData['profile_photo'],
           'message': resultData[ApiConstants.message],
         });
 
@@ -103,6 +104,11 @@ class AuthRepository implements IAuthRepository {
         // Save Local
         await _localDataSource.saveUser(user);
         await _localDataSource.saveToken(dto.cookies);
+
+        // Save GPA if available
+        if (resultData['gpa'] != null) {
+          await _localDataSource.saveGpa(resultData['gpa'].toString());
+        }
 
         // Notify App
         _authStateController.add(user);

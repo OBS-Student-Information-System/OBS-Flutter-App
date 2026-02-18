@@ -76,7 +76,9 @@ class GradesRepository implements IGradesRepository {
                   GradeDto.fromJson(json as Map<String, dynamic>).toEntity())
               .toList();
 
-          if (data.containsKey('gpa')) {
+          if (data.containsKey('gpa') &&
+              data['gpa'] != null &&
+              data['gpa'] != '0.00') {
             await authBox.put(StorageConstants.keyStudentGpa, data['gpa']);
           }
 

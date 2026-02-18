@@ -11,6 +11,7 @@ _$LoginResponseDtoImpl _$$LoginResponseDtoImplFromJson(
     _$LoginResponseDtoImpl(
       cookies: json['cookies'] as Map<String, dynamic>,
       studentName: json['student_name'] as String?,
+      profilePhoto: json['profile_photo'] as String?,
       message: json['message'] as String?,
     );
 
@@ -19,5 +20,6 @@ Map<String, dynamic> _$$LoginResponseDtoImplToJson(
     <String, dynamic>{
       'cookies': instance.cookies,
       'student_name': instance.studentName,
+      'profile_photo': instance.profilePhoto,
       'message': instance.message,
     };

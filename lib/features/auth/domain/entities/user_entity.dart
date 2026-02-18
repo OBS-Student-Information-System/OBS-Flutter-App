@@ -10,8 +10,12 @@ class UserEntity extends HiveObject {
   @HiveField(1)
   final String? name; // Student Name
 
+  @HiveField(2)
+  final String? profilePhoto; // Base64 encoded profile photo
+
   UserEntity({
     required this.username,
     this.name,
+    this.profilePhoto,
   });
 }
