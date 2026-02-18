@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../data/auth_repository.dart';
-import 'auth_controller.dart';
+import 'package:obs_app/features/auth/domain/entities/user_entity.dart';
+// Updated Import
+import '../data/repositories/auth_repository.dart';
+import 'controllers/auth_controller.dart';
 import 'widgets/login_header.dart';
 import 'widgets/login_form.dart';
 import 'widgets/quick_login_view.dart';
@@ -26,8 +28,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   // State
   String? _captchaBase64;
+  Map<String, dynamic>? _viewState;
+  Map<String, dynamic>? _initCookies;
   bool _isLoadingCaptcha = false;
-  bool _isLoggingIn = false; // Local loading state for button
 
   // Quick Login State
   bool _hashedCredentials = false; // Quick login mode
@@ -36,24 +39,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   void initState() {
     super.initState();
+    // Start loading initial data
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      _loadCaptcha();
       _checkSavedCredentials();
     });
-  }
-
-  Future<void> _checkSavedCredentials() async {
-    final repo = await ref.read(authRepositoryProvider.future);
-    final saved = await repo.getSavedCredentials();
-
-    if (saved != null && mounted) {
-      setState(() {
-        _hashedCredentials = true;
-        _savedStudentNo = saved['studentNo'];
-      });
-    }
-
-    // Load captcha regardless of saved credentials
-    await _loadCaptcha();
   }
 
   @override
@@ -66,22 +56,102 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     super.dispose();
   }
 
+  Future<void> _checkSavedCredentials() async {
+    try {
+      final repo = await ref.read(authRepositoryProvider.future);
+      final saved = await repo.getSavedCredentials();
+
+      if (mounted && saved != null) {
+        setState(() {
+          _hashedCredentials = true;
+          _savedStudentNo = saved['studentNo'];
+        });
+      }
+    } catch (e) {
+      // Ignore errors, stay in full login mode
+    }
+  }
+
   Future<void> _loadCaptcha() async {
     setState(() => _isLoadingCaptcha = true);
 
-    final repo = await ref.read(authRepositoryProvider.future);
-    final image = await repo.initLogin();
+    // reset init data
+    _viewState = null;
+    _initCookies = null;
+    _captchaBase64 = null;
 
-    if (mounted) {
-      setState(() {
-        _captchaBase64 = image;
-        _isLoadingCaptcha = false;
-      });
+    try {
+      print('DEBUG: Loading Captcha...');
+      final repo = await ref.read(authRepositoryProvider.future);
+      // Wait a moment to ensure mounted is stable? (Should be fine in PostFrameCallback)
+      final dynamic result = await repo.initLogin();
+      print('DEBUG: InitLogin Result Type: ${result.runtimeType}');
+      print(
+          'DEBUG: InitLogin Result (preview 50 chars): ${result.toString().substring(0, result.toString().length > 50 ? 50 : result.toString().length)}');
+      print('DEBUG: Mounted: $mounted');
+
+      if (mounted && result is Map) {
+        // Safe extraction with debugging
+        final captchaVal = result['captcha_image'];
+        final viewStateVal = result['view_state'];
+        final cookiesVal = result['cookies'];
+
+        print('DEBUG: Captcha Type: ${captchaVal.runtimeType}');
+        print('DEBUG: ViewState Type: ${viewStateVal.runtimeType}');
+
+        setState(() {
+          // Convert to String safely instead of casting
+          _captchaBase64 = captchaVal?.toString();
+
+          // Correctly handle ViewState as Map
+          if (viewStateVal is Map) {
+            _viewState = Map<String, dynamic>.from(viewStateVal);
+            print(
+                'DEBUG: ViewState Map set with keys: ${_viewState?.keys.toList()}');
+          } else {
+            print(
+                'ERROR: ViewState is NOT a Map! Type: ${viewStateVal.runtimeType}');
+            // This is a critical error now as backend expects Map
+            _viewState = null;
+          }
+
+          if (cookiesVal is Map) {
+            _initCookies = Map<String, dynamic>.from(cookiesVal);
+          } else {
+            print('WARNING: Cookies is not a map: ${cookiesVal.runtimeType}');
+          }
+          _isLoadingCaptcha = false;
+        });
+        print('DEBUG: Captcha Set. Base64 length: ${_captchaBase64?.length}');
+      } else {
+        print(
+            'DEBUG: Failed to update state. Mounted: $mounted, IsResultMap: ${result is Map}');
+        if (mounted) {
+          setState(() => _isLoadingCaptcha = false);
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+                content: Text('Captcha verisi hatalı formatta geldi')),
+          );
+        }
+      }
+    } catch (e) {
+      print('DEBUG: Load Captcha Error: $e');
+      if (mounted) {
+        setState(() => _isLoadingCaptcha = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Captcha yüklenemedi: $e')),
+        );
+      }
     }
   }
 
   Future<void> _handleLogin() async {
-    setState(() => _isLoggingIn = true);
+    if (_viewState == null || _initCookies == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Lütfen captcha yüklenmesini bekleyin')),
+      );
+      return;
+    }
 
     // Get credentials based on mode
     String username, password;
@@ -95,7 +165,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         // Credentials lost somehow, switch to full login
         setState(() {
           _hashedCredentials = false;
-          _isLoggingIn = false;
         });
         return;
       }
@@ -108,14 +177,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       password = _passController.text;
     }
 
+    // Call Controller
     await ref.read(authControllerProvider.notifier).login(
           username,
           password,
           _captchaController.text,
+          _viewState!,
+          _initCookies!,
         );
-
-    // Reset loading after login completes (success or failure)
-    if (mounted) setState(() => _isLoggingIn = false);
   }
 
   void _switchToFullLogin() {
@@ -127,9 +196,22 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     // Screen size for responsive layout
     final colorScheme = Theme.of(context).colorScheme;
 
-    // Watch auth state for errors
-    final authState = ref.watch(authControllerProvider);
-    final credentialError = authState.errorMessage; // Simplify handling
+    // Listen for Auth Errors
+    ref.listen(authControllerProvider, (previous, next) {
+      if (next is AsyncError) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(next.error.toString()),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    });
+
+    // Watch auth state for loading
+    final AsyncValue<UserEntity?> authState = ref.watch(authControllerProvider);
+    final isLoading = authState.isLoading;
+    final credentialError = authState.error?.toString();
     const captchaError = null; // Can be improved
 
     return Scaffold(
@@ -160,6 +242,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 colorScheme,
                 credentialError,
                 captchaError,
+                isLoading,
               ),
 
               const SizedBox(height: 48),
@@ -177,8 +260,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   /// Form Card: White container with inputs (max 500px width)
-  Widget _buildLoginCard(
-      ColorScheme colorScheme, String? credentialError, String? captchaError) {
+  Widget _buildLoginCard(ColorScheme colorScheme, String? credentialError,
+      String? captchaError, bool isLoading) {
     return ConstrainedBox(
       constraints: const BoxConstraints(
         maxWidth: 500, // Max width for better desktop/tablet view
@@ -197,7 +280,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   captchaFocusNode: _captchaFocusNode,
                   captchaBase64: _captchaBase64,
                   isLoadingCaptcha: _isLoadingCaptcha,
-                  isLoggingIn: _isLoggingIn,
+                  isLoggingIn: isLoading,
                   captchaError: captchaError,
                   onRefreshCaptcha: _loadCaptcha,
                   onLogin: _handleLogin,
@@ -211,7 +294,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   captchaFocusNode: _captchaFocusNode,
                   captchaBase64: _captchaBase64,
                   isLoadingCaptcha: _isLoadingCaptcha,
-                  isLoggingIn: _isLoggingIn,
+                  isLoggingIn: isLoading,
                   credentialError: credentialError,
                   captchaError: captchaError,
                   onRefreshCaptcha: _loadCaptcha,

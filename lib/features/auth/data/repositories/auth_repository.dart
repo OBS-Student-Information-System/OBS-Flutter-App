@@ -69,7 +69,7 @@ class AuthRepository implements IAuthRepository {
 
   @override
   Future<void> login(String username, String password, String captchaCode,
-      String viewState, Map<String, dynamic> initCookies) async {
+      Map<String, dynamic> viewState, Map<String, dynamic> initCookies) async {
     try {
       final response = await _dio.post(
         '',
@@ -119,6 +119,21 @@ class AuthRepository implements IAuthRepository {
   Future<void> logout() async {
     await _localDataSource.deleteToken();
     _authStateController.add(null);
+  }
+
+  @override
+  Future<void> saveCredentials(String studentNo, String password) async {
+    await _localDataSource.saveCredentials(studentNo, password);
+  }
+
+  @override
+  Future<Map<String, String>?> getSavedCredentials() async {
+    return _localDataSource.getCredentials();
+  }
+
+  @override
+  Future<void> clearSavedCredentials() async {
+    await _localDataSource.deleteCredentials();
   }
 
   Failure _mapToFailure(Object e) {

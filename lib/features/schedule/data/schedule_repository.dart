@@ -4,6 +4,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../../core/network/network_service.dart';
 import '../../../../core/constants/storage_constants.dart';
+import '../../auth/data/repositories/auth_repository.dart';
 import '../domain/schedule_model.dart';
 import 'dart:convert';
 
@@ -12,19 +13,24 @@ part 'schedule_repository.g.dart';
 // Provider is now Sync because Repository creation is Sync
 @Riverpod(keepAlive: true)
 ScheduleRepository scheduleRepository(ScheduleRepositoryRef ref) {
-  // Network Service might be loading, but we expect it ready.
-  // Using read/watch with requireValue might throw if not ready.
-  // But since we are in a Provider based on another provider...
-  // Actually, let's use valueOrNull just to be safe during hot reload,
-  // but for production flow, Auth has ensured Network is ready.
   final asyncNetwork = ref.watch(networkServiceProvider);
   final dio = asyncNetwork.valueOrNull?.client ?? Dio();
 
   // Get Box Synchronously (Opened in main.dart)
-  // Hardcoded box name used in main.dart was 'schedule_cache'
   final box = Hive.box('schedule_cache');
 
-  return ScheduleRepository(dio, box);
+  // Inject callback for session expiry
+  // This avoids direct dependency on AuthRepository and handles async provider issues
+  return ScheduleRepository(dio, box, onSessionExpired: () async {
+    try {
+      // Read future to get the repository instance
+      // We use the generated provider from auth_repository.dart
+      final authRepo = await ref.read(authRepositoryProvider.future);
+      await authRepo.logout();
+    } catch (e) {
+      print('Auto-logout failed: $e');
+    }
+  });
 }
 
 final scheduleProvider = FutureProvider<WeeklySchedule>((ref) async {
@@ -36,8 +42,9 @@ final scheduleProvider = FutureProvider<WeeklySchedule>((ref) async {
 class ScheduleRepository {
   final Dio _dio;
   final Box _box;
+  final Future<void> Function() onSessionExpired;
 
-  ScheduleRepository(this._dio, this._box);
+  ScheduleRepository(this._dio, this._box, {required this.onSessionExpired});
 
   Future<WeeklySchedule> getSchedule() async {
     // 1. Try Cache
@@ -104,7 +111,19 @@ class ScheduleRepository {
 
       return parseSchedule(data);
     } else {
-      throw Exception(response.data['message'] ?? 'Failed to load schedule');
+      final message =
+          response.data['message'] as String? ?? 'Failed to load schedule';
+
+      // Check for session expiry keywords
+      if (message.toLowerCase().contains('session expired') ||
+          message.toLowerCase().contains('invalid session') ||
+          message.toLowerCase().contains('oturum')) {
+        // Force Logout
+        await onSessionExpired();
+        throw Exception('Oturum süresi doldu. Lütfen tekrar giriş yapın.');
+      }
+
+      throw Exception(message);
     }
   }
 }

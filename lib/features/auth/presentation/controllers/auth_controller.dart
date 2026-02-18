@@ -25,15 +25,25 @@ class AuthController extends _$AuthController {
   Stream<UserEntity?> _streamUser() async* {
     // Wait for repository initialization
     final repository = await ref.watch(authRepositoryProvider.future);
+
+    // Explicitly yield the current user to ensure we have an initial state
+    // This fixes the race condition where the repository might have already emitted
+    // the initial state before we started listening to the broadcast stream.
+    yield repository.currentUser;
+
     yield* repository.authStateChanges;
   }
 
   Future<void> login(String username, String password, String captcha,
-      String viewState, Map<String, dynamic> cookies) async {
+      Map<String, dynamic> viewState, Map<String, dynamic> cookies) async {
     state = const AsyncValue.loading();
     try {
       final repository = await ref.read(authRepositoryProvider.future);
       await repository.login(username, password, captcha, viewState, cookies);
+
+      // Save credentials for Remember Me / Quick Login
+      await repository.saveCredentials(username, password);
+
       // Stream will update the state automatically via build()
     } catch (e, st) {
       state = AsyncValue.error(e, st);

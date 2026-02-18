@@ -59,6 +59,44 @@ class AuthLocalDataSource {
     }
   }
 
+  /// Save Credentials for Quick Login (Use SecureStorage in prod, Hive here for consistency with existing codebase)
+  Future<void> saveCredentials(String studentNo, String password) async {
+    try {
+      if (!_authBox.isOpen) return;
+      await _authBox.put('studentNo', studentNo);
+      await _authBox.put('password', password);
+    } catch (e) {
+      throw const CacheFailure('Kimlik bilgileri kaydedilemedi');
+    }
+  }
+
+  /// Get Saved Credentials
+  Map<String, String>? getCredentials() {
+    try {
+      if (!_authBox.isOpen) return null;
+      final studentNo = _authBox.get('studentNo') as String?;
+      final password = _authBox.get('password') as String?;
+
+      if (studentNo != null && password != null) {
+        return {'studentNo': studentNo, 'password': password};
+      }
+      return null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /// Delete Credentials
+  Future<void> deleteCredentials() async {
+    try {
+      if (!_authBox.isOpen) return;
+      await _authBox.delete('studentNo');
+      await _authBox.delete('password');
+    } catch (e) {
+      // ignore
+    }
+  }
+
   /// Delete Token & User (Logout)
   Future<void> deleteToken() async {
     try {
@@ -66,6 +104,7 @@ class AuthLocalDataSource {
       await _authBox.delete(StorageConstants.keyAuthCookies);
       await _authBox.delete(StorageConstants.keyUsername);
       await _authBox.delete(StorageConstants.keyStudentName);
+      // Don't delete saved credentials here unless explicitly requested
     } catch (e) {
       throw const CacheFailure('Çıkış yapılamadı');
     }

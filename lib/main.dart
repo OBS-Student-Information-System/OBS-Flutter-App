@@ -11,8 +11,9 @@ import 'core/providers/theme_mode_provider.dart';
 import 'features/calendar/domain/entities/calendar_entity.dart';
 import 'features/grades/domain/grade.dart';
 import 'features/transcript/domain/transcript_model.dart';
-import 'features/auth/domain/auth_state.dart';
-import 'features/auth/presentation/auth_controller.dart';
+
+import 'features/auth/domain/entities/user_entity.dart';
+import 'features/auth/presentation/controllers/auth_controller.dart';
 import 'features/auth/presentation/login_screen.dart';
 import 'features/home/presentation/home_screen.dart';
 
@@ -112,14 +113,20 @@ class _AuthWrapper extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final authState = ref.watch(authControllerProvider);
+    final AsyncValue<UserEntity?> authState = ref.watch(authControllerProvider);
 
-    return switch (authState.status) {
-      AuthStatus.initial || AuthStatus.loading => const Scaffold(
-          body: Center(child: CircularProgressIndicator()),
-        ),
-      AuthStatus.authenticated => const HomeScreen(),
-      AuthStatus.unauthenticated => const LoginScreen(),
-    };
+    return authState.when(
+      data: (user) {
+        if (user != null) {
+          return const HomeScreen(); // Authenticated
+        }
+        return const LoginScreen(); // Unauthenticated
+      },
+      loading: () => const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      ),
+      error: (error, stack) =>
+          const LoginScreen(), // Fallback to login on error
+    );
   }
 }

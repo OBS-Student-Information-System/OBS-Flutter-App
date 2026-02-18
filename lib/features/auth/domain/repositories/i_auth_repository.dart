@@ -10,11 +10,20 @@ abstract interface class IAuthRepository {
 
   /// Login with username and password
   Future<void> login(String username, String password, String captchaCode,
-      String viewState, Map<String, dynamic> initCookies);
+      Map<String, dynamic> viewState, Map<String, dynamic> initCookies);
 
   /// Initialize Login (Get Captcha)
   Future<Map<String, dynamic>> initLogin();
 
   /// Logout
   Future<void> logout();
+
+  /// Save Credentials for Quick Login
+  Future<void> saveCredentials(String studentNo, String password);
+
+  /// Get Saved Credentials
+  Future<Map<String, String>?> getSavedCredentials();
+
+  /// Clear Saved Credentials
+  Future<void> clearSavedCredentials();
 }

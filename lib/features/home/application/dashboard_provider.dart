@@ -5,7 +5,7 @@ import '../../grades/data/grades_repository.dart';
 import '../../grades/domain/entities/grade_entity.dart';
 import '../../food/data/food_repository.dart';
 import '../../food/domain/food_menu.dart';
-import '../../auth/presentation/auth_controller.dart';
+import '../../auth/presentation/controllers/auth_controller.dart';
 
 part 'dashboard_provider.g.dart';
 
@@ -77,7 +77,7 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
       cachedGrades,
       cachedMenu,
       cachedGpa,
-      authState.studentName,
+      authState.valueOrNull?.name,
       isFresh: false,
     );
 
@@ -114,7 +114,7 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
         grades,
         dailyMenu,
         gpa,
-        authState.studentName,
+        authState.valueOrNull?.name,
         isFresh: true,
       );
 
