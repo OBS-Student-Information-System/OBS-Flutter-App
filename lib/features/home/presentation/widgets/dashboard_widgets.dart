@@ -63,9 +63,34 @@ class DiningMiniWidget extends StatelessWidget {
 
     return DashboardCard(
       onTap: () {
-        // User Request: "Şu an aktif değil" message
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Yemekhane modülü şu an aktif değil.")),
+        if (menu == null) return;
+        showDialog(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text("Günün Menüsü (${menu!.date})"),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _buildMenuItem(context, "Ana Yemek", menu!.mainDish),
+                _buildMenuItem(context, "Yan Yemek", menu!.sideDish),
+                _buildMenuItem(context, "Çorba", menu!.soup),
+                _buildMenuItem(context, "Tatlı/Diğer", menu!.dessert),
+                const Divider(),
+                Text(
+                  "Toplam Kalori: ${menu!.calorie} kCal",
+                  style: theme.textTheme.bodySmall
+                      ?.copyWith(color: appColors.textSecondary),
+                ),
+              ],
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text("Kapat"),
+              ),
+            ],
+          ),
         );
       },
       child: Column(
@@ -90,7 +115,7 @@ class DiningMiniWidget extends StatelessWidget {
           ),
           // Removed Spacer
           Text(
-            menu?.mainDish ?? "Menü Yükleniyor...",
+            menu?.mainDish ?? "Menü Bilgisi Yok",
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.bold,
               color: colorScheme.onSurface,
@@ -104,6 +129,29 @@ class DiningMiniWidget extends StatelessWidget {
             style: theme.textTheme.bodySmall
                 ?.copyWith(color: appColors.textSecondary),
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMenuItem(BuildContext context, String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 80,
+            child: Text(
+              label,
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 12,
+                color: Theme.of(context).primaryColor,
+              ),
+            ),
+          ),
+          Expanded(child: Text(value)),
         ],
       ),
     );

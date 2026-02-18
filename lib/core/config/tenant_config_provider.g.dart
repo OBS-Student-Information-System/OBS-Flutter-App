@@ -6,7 +6,7 @@ part of 'tenant_config_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$tenantConfigHash() => r'1d0e0bb5b7b5e2ea5e38b1b0d0959cbdbbb1516f';
+String _$tenantConfigHash() => r'7c6d2a97d2b4864270128d81826f0698877cb604';
 
 /// Riverpod provider for tenant configuration
 /// Loads config from bundled asset (build-time configuration)

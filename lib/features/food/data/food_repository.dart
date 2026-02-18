@@ -1,22 +1,47 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import '../../../core/config/tenant_config_provider.dart';
+import '../../../core/network/network_service.dart';
 import '../domain/food_menu.dart';
+import 'datasources/food_remote_datasource.dart';
 
 part 'food_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-FoodRepository foodRepository(FoodRepositoryRef ref) {
-  return FoodRepository();
+Future<FoodRepository> foodRepository(FoodRepositoryRef ref) async {
+  final config = await ref.watch(tenantConfigProvider.future);
+  final networkService = await ref.watch(networkServiceProvider.future);
+  final remoteDataSource = FoodRemoteDataSource(networkService.client);
+  return FoodRepository(config, remoteDataSource);
 }
 
 class FoodRepository {
+  final TenantConfig _config;
+  final FoodRemoteDataSource _remoteDataSource;
+
+  FoodRepository(this._config, this._remoteDataSource);
+
   Future<FoodMenu?> getDailyMenu() async {
-    // Simulating network delay
-    await Future.delayed(const Duration(milliseconds: 500));
-    return FoodMenu.mock();
+    // 1. Check if module is enabled and has URL
+    final foodConfig = _config.modules['food'];
+    if (foodConfig == null || !foodConfig.enabled) return null;
+
+    final menuUrl = foodConfig.settings['menu_url'] as String?;
+    if (menuUrl != null && menuUrl.isNotEmpty) {
+      try {
+        return await _remoteDataSource.fetchDailyMenu(menuUrl);
+      } catch (e) {
+        // TODO: Replace with proper logging
+        print('Food Menu Error: $e');
+        return null;
+      }
+    }
+
+    // No URL configured
+    return null;
   }
 
   FoodMenu? getCachedMenuOnly() {
-    // For now, mock data is instant
-    return FoodMenu.mock();
+    // TODO: Implement Hive cache lookup
+    return null;
   }
 }

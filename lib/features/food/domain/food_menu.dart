@@ -26,4 +26,15 @@ class FoodMenu {
       calorie: 850,
     );
   }
+
+  factory FoodMenu.fromJson(Map<String, dynamic> json) {
+    return FoodMenu(
+      date: json['date'] as String? ?? '',
+      mainDish: json['mainDish'] as String? ?? '-',
+      sideDish: json['sideDish'] as String? ?? '-',
+      soup: json['soup'] as String? ?? '-',
+      dessert: json['dessert'] as String? ?? '-',
+      calorie: json['calorie'] as int? ?? 0,
+    );
+  }
 }

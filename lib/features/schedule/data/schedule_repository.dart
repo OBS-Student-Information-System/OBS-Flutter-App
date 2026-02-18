@@ -93,37 +93,45 @@ class ScheduleRepository {
     final cookies = authBox.get(StorageConstants.keyAuthCookies);
 
     if (cookies == null) {
-      throw Exception('Oturum bulunamadı. Lütfen tekrar giriş yapın.');
+      // No session found — trigger logout and return empty
+      await onSessionExpired();
+      return {};
     }
 
-    final response = await _dio.post('/', data: {
-      'action': 'get_schedule',
-      'cookies': cookies,
-    });
+    try {
+      final response = await _dio.post('/', data: {
+        'action': 'get_schedule',
+        'cookies': cookies,
+      });
 
-    if (response.data['status'] == 'success') {
-      final rawData = response.data['data'];
-      final data =
-          (rawData is Map<String, dynamic>) ? rawData : <String, dynamic>{};
+      if (response.data['status'] == 'success') {
+        final rawData = response.data['data'];
+        final data =
+            (rawData is Map<String, dynamic>) ? rawData : <String, dynamic>{};
 
-      // Save to Cache
-      await _box.put('weekly_schedule', data);
+        // Save to Cache
+        await _box.put('weekly_schedule', data);
 
-      return parseSchedule(data);
-    } else {
-      final message =
-          response.data['message'] as String? ?? 'Failed to load schedule';
+        return parseSchedule(data);
+      } else {
+        final message =
+            response.data['message'] as String? ?? 'Failed to load schedule';
 
-      // Check for session expiry keywords
-      if (message.toLowerCase().contains('session expired') ||
-          message.toLowerCase().contains('invalid session') ||
-          message.toLowerCase().contains('oturum')) {
-        // Force Logout
-        await onSessionExpired();
-        throw Exception('Oturum süresi doldu. Lütfen tekrar giriş yapın.');
+        // Check for session expiry keywords
+        if (message.toLowerCase().contains('session expired') ||
+            message.toLowerCase().contains('invalid session') ||
+            message.toLowerCase().contains('oturum')) {
+          // Trigger logout gracefully — _AuthWrapper will navigate to login
+          await onSessionExpired();
+          return {};
+        }
+
+        // Non-session related error — return cached or empty
+        return getCachedScheduleOnly();
       }
-
-      throw Exception(message);
+    } catch (e) {
+      // Network or parsing error — return cached data instead of crashing
+      return getCachedScheduleOnly();
     }
   }
 }

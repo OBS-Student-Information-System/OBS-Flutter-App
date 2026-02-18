@@ -50,6 +50,10 @@
         "dining": {
             "enabled": false
         },
+        "food": {
+            "enabled": true,
+            "menu_url": "https://sksdb.ozal.edu.tr/yemek_listesi"
+        },
         "library": {
             "enabled": false
         }

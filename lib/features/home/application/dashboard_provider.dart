@@ -62,7 +62,7 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
   Future<DashboardMetrics> build() async {
     final scheduleRepo = ref.watch(scheduleRepositoryProvider);
     final gradesRepo = ref.watch(gradesRepositoryProvider);
-    final foodRepo = ref.watch(foodRepositoryProvider);
+    final foodRepo = await ref.watch(foodRepositoryProvider.future);
     final authState = ref.watch(authControllerProvider);
 
     // Fetch cached data without network (Synchronous)
@@ -94,7 +94,7 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
     try {
       final scheduleRepo = ref.read(scheduleRepositoryProvider);
       final gradesRepo = ref.read(gradesRepositoryProvider);
-      final foodRepo = ref.read(foodRepositoryProvider);
+      final foodRepo = await ref.read(foodRepositoryProvider.future);
       final authState = ref.read(authControllerProvider);
 
       // Fetch Data in Parallel
