@@ -7,12 +7,12 @@ part of 'transcript_repository.dart';
 // **************************************************************************
 
 String _$transcriptRepositoryHash() =>
-    r'e3c6842b82cd32a2cdc79c1345850477963038ed';
+    r'10aa1c8cf2ca2c6de35abb805147adf742e5b985';
 
 /// See also [transcriptRepository].
 @ProviderFor(transcriptRepository)
 final transcriptRepositoryProvider =
-    FutureProvider<TranscriptRepository>.internal(
+    FutureProvider<ITranscriptRepository>.internal(
   transcriptRepository,
   name: r'transcriptRepositoryProvider',
   debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
@@ -22,7 +22,7 @@ final transcriptRepositoryProvider =
   allTransitiveDependencies: null,
 );
 
-typedef TranscriptRepositoryRef = FutureProviderRef<TranscriptRepository>;
+typedef TranscriptRepositoryRef = FutureProviderRef<ITranscriptRepository>;
 String _$transcriptHash() => r'9e260450f3300fa2a3edbf32763456c3dd75f840';
 
 /// See also [transcript].

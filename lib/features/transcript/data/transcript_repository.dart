@@ -8,11 +8,12 @@ import '../../../core/utils/app_logger.dart';
 import '../../../core/providers/session_provider.dart';
 import '../domain/transcript_model.dart';
 import 'models/transcript_hive_model.dart';
+import '../domain/repositories/i_transcript_repository.dart';
 
 part 'transcript_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-Future<TranscriptRepository> transcriptRepository(
+Future<ITranscriptRepository> transcriptRepository(
     TranscriptRepositoryRef ref) async {
   final networkService = ref.watch(networkServiceProvider);
   return TranscriptRepository(networkService.valueOrNull?.client ?? Dio(),
@@ -29,7 +30,7 @@ Future<Transcript?> transcript(TranscriptRef ref) async {
 
 /// Repository for transcript data with offline caching.
 /// Implements stale-while-revalidate pattern for optimal UX.
-class TranscriptRepository {
+class TranscriptRepository implements ITranscriptRepository {
   final Dio _dio;
   final Box _transcriptBox;
   final Future<Map<String, dynamic>?> Function() getSessionCookies;
@@ -39,6 +40,7 @@ class TranscriptRepository {
             Hive.box<TranscriptHiveModel>(StorageConstants.boxTranscript);
 
   /// Gets cached transcript from local storage.
+  @override
   Transcript? getCachedTranscript() {
     final cached = _transcriptBox.get(StorageConstants.keyTranscript);
     if (cached != null) {
@@ -49,6 +51,7 @@ class TranscriptRepository {
 
   /// Fetches transcript with stale-while-revalidate pattern.
   /// Returns cached data immediately if available, fetches fresh data in background.
+  @override
   Future<Transcript?> getTranscript() async {
     // 1. Return cached data immediately if available
     final cached = getCachedTranscript();
@@ -63,6 +66,7 @@ class TranscriptRepository {
   }
 
   /// Forces a fresh fetch from network (bypasses cache).
+  @override
   Future<Transcript?> refreshTranscript() async {
     return _fetchAndCache();
   }
