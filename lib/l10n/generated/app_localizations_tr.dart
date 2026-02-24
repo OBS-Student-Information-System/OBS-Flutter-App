@@ -238,6 +238,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get allGradesCta => 'Tüm Notlar';
 
   @override
+  String get favoritesTitle => 'Favoriler';
+
+  @override
   String get otherModulesTitle => 'Diğer Modüller';
 
   @override

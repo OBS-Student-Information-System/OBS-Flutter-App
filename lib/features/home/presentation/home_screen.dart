@@ -84,7 +84,18 @@ class HomeScreen extends ConsumerWidget {
               child: SizedBox(height: 16),
             ),
 
-            // 4. Other Modules
+            // 4. Favorites & Other Modules
+            const SliverPadding(
+              padding: EdgeInsets.symmetric(horizontal: 20),
+              sliver: SliverToBoxAdapter(
+                child: FavoritesWidget(),
+              ),
+            ),
+
+            const SliverToBoxAdapter(
+              child: SizedBox(height: 16),
+            ),
+
             const SliverPadding(
               padding: EdgeInsets.symmetric(horizontal: 20),
               sliver: SliverToBoxAdapter(

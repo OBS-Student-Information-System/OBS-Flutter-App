@@ -312,9 +312,9 @@ class GradeGlanceWidget extends StatelessWidget {
   }
 }
 
-// --- Other Modules Widget ---
-class OtherModulesWidget extends StatelessWidget {
-  const OtherModulesWidget({super.key});
+// --- Favorites Widget ---
+class FavoritesWidget extends StatelessWidget {
+  const FavoritesWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -329,10 +329,10 @@ class OtherModulesWidget extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.apps_rounded, size: 20, color: colorScheme.primary),
+              Icon(Icons.star_rounded, size: 20, color: appColors.special),
               const SizedBox(width: 8),
               Text(
-                l10n.otherModulesTitle,
+                l10n.favoritesTitle,
                 style: theme.textTheme.labelMedium?.copyWith(
                   color: appColors.textSecondary,
                   fontWeight: FontWeight.bold,
@@ -367,18 +367,62 @@ class OtherModulesWidget extends StatelessWidget {
                 color: colorScheme.tertiary,
                 onTap: () => _showComingSoon(context, l10n),
               ),
-              const SizedBox(width: 12),
+              const Spacer(),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showComingSoon(BuildContext context, AppLocalizations l10n) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(l10n.comingSoonMessage),
+        duration: const Duration(seconds: 2),
+      ),
+    );
+  }
+}
+
+// --- Other Modules Widget ---
+class OtherModulesWidget extends StatelessWidget {
+  const OtherModulesWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final appColors = theme.appColors;
+    final colorScheme = theme.colorScheme;
+    final l10n = AppLocalizations.of(context)!;
+
+    return DashboardCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.apps_rounded, size: 20, color: colorScheme.primary),
+              const SizedBox(width: 8),
+              Text(
+                l10n.otherModulesTitle,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: appColors.textSecondary,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
               _ModuleBtn(
                 icon: Icons.table_chart_outlined,
                 label: l10n.departmentScheduleLabel,
                 color: appColors.special,
                 onTap: () => _showComingSoon(context, l10n),
               ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
+              const SizedBox(width: 12),
               _ModuleBtn(
                 icon: Icons.bar_chart_rounded,
                 label: l10n.termAverageLabel,
@@ -395,8 +439,6 @@ class OtherModulesWidget extends StatelessWidget {
                     MaterialPageRoute(
                         builder: (_) => const UserManualScreen())),
               ),
-              const Spacer(),
-              const Spacer(),
               const Spacer(),
             ],
           ),

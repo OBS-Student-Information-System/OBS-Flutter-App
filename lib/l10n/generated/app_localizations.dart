@@ -518,6 +518,12 @@ abstract class AppLocalizations {
   /// **'Tüm Notlar'**
   String get allGradesCta;
 
+  /// No description provided for @favoritesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Favoriler'**
+  String get favoritesTitle;
+
   /// No description provided for @otherModulesTitle.
   ///
   /// In tr, this message translates to:

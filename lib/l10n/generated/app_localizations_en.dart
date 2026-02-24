@@ -237,6 +237,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get allGradesCta => 'All Grades';
 
   @override
+  String get favoritesTitle => 'Favorites';
+
+  @override
   String get otherModulesTitle => 'Other Modules';
 
   @override
