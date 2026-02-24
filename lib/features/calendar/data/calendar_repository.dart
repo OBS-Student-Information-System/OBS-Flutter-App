@@ -49,7 +49,7 @@ class CalendarRepository {
   /// Internal method to fetch and update cache
   Future<List<CalendarEntity>> _fetchAndCache() async {
     try {
-      final authBox = await Hive.openBox(StorageConstants.boxAuth);
+      final authBox = Hive.box(StorageConstants.boxAuth);
       final cookies = authBox.get(StorageConstants.keyAuthCookies);
 
       if (cookies == null) {

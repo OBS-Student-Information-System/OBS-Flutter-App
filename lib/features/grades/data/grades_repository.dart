@@ -40,7 +40,7 @@ class GradesRepository implements IGradesRepository {
 
     try {
       // 2. Fetch Fresh Data
-      final authBox = await Hive.openBox(StorageConstants.boxAuth);
+      final authBox = Hive.box(StorageConstants.boxAuth);
       final cookies = authBox.get(StorageConstants.keyAuthCookies);
 
       if (cookies == null) {
@@ -127,7 +127,7 @@ class GradesRepository implements IGradesRepository {
   @override
   Future<List<Map<String, String>>> fetchAvailableTerms() async {
     try {
-      final authBox = await Hive.openBox(StorageConstants.boxAuth);
+      final authBox = Hive.box(StorageConstants.boxAuth);
       final cookies = authBox.get(StorageConstants.keyAuthCookies);
 
       if (cookies == null) {

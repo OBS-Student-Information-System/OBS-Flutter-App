@@ -59,7 +59,7 @@ class TranscriptRepository {
   /// Internal method to fetch from network and update cache.
   Future<Transcript?> _fetchAndCache() async {
     try {
-      final authBox = await Hive.openBox(StorageConstants.boxAuth);
+      final authBox = Hive.box(StorageConstants.boxAuth);
       final cookies = authBox.get(StorageConstants.keyAuthCookies);
 
       if (cookies == null) {
