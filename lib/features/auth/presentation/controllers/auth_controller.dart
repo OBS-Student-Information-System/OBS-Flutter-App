@@ -61,4 +61,14 @@ class AuthController extends _$AuthController {
       rethrow;
     }
   }
+
+  Future<Map<String, dynamic>> initLogin() async {
+    final repository = await ref.read(authRepositoryProvider.future);
+    return repository.initLogin();
+  }
+
+  Future<Map<String, String>?> getSavedCredentials() async {
+    final repository = await ref.read(authRepositoryProvider.future);
+    return repository.getSavedCredentials();
+  }
 }

@@ -15,7 +15,7 @@ import '../../../../core/constants/storage_constants.dart';
 part 'auth_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-Future<AuthRepository> authRepository(AuthRepositoryRef ref) async {
+Future<IAuthRepository> authRepository(AuthRepositoryRef ref) async {
   final networkService = await ref.watch(networkServiceProvider.future);
   final authBox = Hive.box(StorageConstants.boxAuth);
   final localDataSource = AuthLocalDataSource(authBox);

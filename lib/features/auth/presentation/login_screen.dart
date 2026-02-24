@@ -3,7 +3,6 @@ import '../../../../l10n/generated/app_localizations.dart';
 import '../../../core/utils/app_logger.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 // Updated Import
-import '../data/repositories/auth_repository.dart';
 import 'controllers/auth_controller.dart';
 import 'widgets/login_header.dart';
 import 'widgets/login_form.dart';
@@ -60,8 +59,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _checkSavedCredentials() async {
     try {
-      final repo = await ref.read(authRepositoryProvider.future);
-      final saved = await repo.getSavedCredentials();
+      final saved =
+          await ref.read(authControllerProvider.notifier).getSavedCredentials();
 
       if (mounted && saved != null) {
         setState(() {
@@ -84,22 +83,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     try {
       AppLogger.d(LogTag.auth, 'Loading Captcha...');
-      final repo = await ref.read(authRepositoryProvider.future);
-      // Wait a moment to ensure mounted is stable? (Should be fine in PostFrameCallback)
-      final dynamic result = await repo.initLogin();
-      AppLogger.d(LogTag.auth, 'InitLogin Result Type: ${result.runtimeType}');
-      AppLogger.d(LogTag.auth,
-          'InitLogin Result (preview): ${result.toString().substring(0, result.toString().length > 50 ? 50 : result.toString().length)}');
-      AppLogger.d(LogTag.auth, 'Mounted: $mounted');
+      final dynamic result =
+          await ref.read(authControllerProvider.notifier).initLogin();
 
       if (mounted && result is Map) {
         // Safe extraction with debugging
         final captchaVal = result['captcha_image'];
         final viewStateVal = result['view_state'];
         final cookiesVal = result['cookies'];
-
-        AppLogger.d(LogTag.auth, 'Captcha Type: ${captchaVal.runtimeType}');
-        AppLogger.d(LogTag.auth, 'ViewState Type: ${viewStateVal.runtimeType}');
 
         setState(() {
           // Convert to String safely instead of casting
@@ -108,8 +99,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           // Correctly handle ViewState as Map
           if (viewStateVal is Map) {
             _viewState = Map<String, dynamic>.from(viewStateVal);
-            AppLogger.d(LogTag.auth,
-                'ViewState Map set with keys: ${_viewState?.keys.toList()}');
           } else {
             AppLogger.e(LogTag.auth,
                 'ViewState is NOT a Map! Type: ${viewStateVal.runtimeType}');
@@ -164,8 +153,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     if (_hashedCredentials) {
       // Quick login: use saved credentials
-      final repo = await ref.read(authRepositoryProvider.future);
-      final saved = await repo.getSavedCredentials();
+      final saved =
+          await ref.read(authControllerProvider.notifier).getSavedCredentials();
 
       if (saved == null) {
         // Credentials lost somehow, switch to full login
