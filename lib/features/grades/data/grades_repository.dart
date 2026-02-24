@@ -191,29 +191,28 @@ class GradesRepository implements IGradesRepository {
 
   // --- Private Helpers ---
 
-  /// Mark new grades by comparing with cached versions
+  /// Mark new grades by comparing with cached versions.
+  /// Uses HashMap lookup for O(N) instead of O(N²) firstWhere.
   List<GradeEntity> _markNewGrades(
       List<GradeEntity> oldGrades, List<GradeEntity> newGrades) {
-    final result = <GradeEntity>[];
+    // Build O(1) lookup map from old grades
+    final oldMap = <String, GradeEntity>{
+      for (final g in oldGrades) '${g.termId}_${g.courseCode}': g,
+    };
 
-    for (final newGrade in newGrades) {
-      // Find matching old grade
-      final oldGrade = oldGrades.firstWhere(
-        (g) =>
-            g.courseCode == newGrade.courseCode && g.termId == newGrade.termId,
-        orElse: () => newGrade, // If not found, it's a new course
-      );
+    return newGrades.map((newGrade) {
+      final key = '${newGrade.termId}_${newGrade.courseCode}';
+      final oldGrade = oldMap[key];
 
-      // Check if any grade changed
-      final hasChanged = oldGrade.midterm != newGrade.midterm ||
+      // If not found in old grades → new course, mark as new
+      // If found but values differ → grade updated, mark as new
+      final hasChanged = oldGrade == null ||
+          oldGrade.midterm != newGrade.midterm ||
           oldGrade.finalExam != newGrade.finalExam ||
           oldGrade.makeup != newGrade.makeup ||
           oldGrade.letterGrade != newGrade.letterGrade;
 
-      // We aren't using isNew variable logic here anymore, passing hasChanged directly
-      result.add(newGrade.copyWith(isNew: hasChanged));
-    }
-
-    return result;
+      return newGrade.copyWith(isNew: hasChanged);
+    }).toList();
   }
 }
