@@ -7,11 +7,11 @@ part of 'schedule_repository.dart';
 // **************************************************************************
 
 String _$scheduleRepositoryHash() =>
-    r'ac112c404db1b4add1d80a959137266956e4c59a';
+    r'93409b72b1a88585c4846d650a32ab804fcb43e6';
 
 /// See also [scheduleRepository].
 @ProviderFor(scheduleRepository)
-final scheduleRepositoryProvider = Provider<ScheduleRepository>.internal(
+final scheduleRepositoryProvider = Provider<IScheduleRepository>.internal(
   scheduleRepository,
   name: r'scheduleRepositoryProvider',
   debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
@@ -21,6 +21,6 @@ final scheduleRepositoryProvider = Provider<ScheduleRepository>.internal(
   allTransitiveDependencies: null,
 );
 
-typedef ScheduleRepositoryRef = ProviderRef<ScheduleRepository>;
+typedef ScheduleRepositoryRef = ProviderRef<IScheduleRepository>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

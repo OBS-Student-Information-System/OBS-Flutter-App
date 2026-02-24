@@ -8,12 +8,13 @@ import '../../../../core/utils/app_logger.dart';
 import '../../../../core/providers/session_provider.dart';
 import '../../auth/data/repositories/auth_repository.dart';
 import '../domain/schedule_model.dart';
+import '../domain/repositories/i_schedule_repository.dart';
 
 part 'schedule_repository.g.dart';
 
 // Provider is now Sync because Repository creation is Sync
 @Riverpod(keepAlive: true)
-ScheduleRepository scheduleRepository(ScheduleRepositoryRef ref) {
+IScheduleRepository scheduleRepository(ScheduleRepositoryRef ref) {
   final asyncNetwork = ref.watch(networkServiceProvider);
   final dio = asyncNetwork.valueOrNull?.client ?? Dio();
 
@@ -40,7 +41,7 @@ final scheduleProvider = FutureProvider<WeeklySchedule>((ref) async {
 });
 
 /// Repository for class schedule with stale-while-revalidate caching strategy.
-class ScheduleRepository {
+class ScheduleRepository implements IScheduleRepository {
   final Dio _dio;
   final Box _box;
   final Future<void> Function() onSessionExpired;
@@ -53,6 +54,7 @@ class ScheduleRepository {
     required this.getSessionCookies,
   });
 
+  @override
   Future<WeeklySchedule> getSchedule() async {
     // 1. Try Cache
     try {
@@ -77,6 +79,7 @@ class ScheduleRepository {
   /// Returns cached schedule if available, otherwise empty map.
   /// Does NOT trigger network call.
   // Changed to SYNC to avoid Future deadlock
+  @override
   WeeklySchedule getCachedScheduleOnly() {
     try {
       if (_box.isNotEmpty) {
