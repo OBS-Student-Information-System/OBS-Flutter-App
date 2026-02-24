@@ -60,7 +60,7 @@ class ScheduleRepository implements IScheduleRepository {
     // 1. Try Cache
     try {
       if (_box.isNotEmpty) {
-        final cachedData = _box.get('weekly_schedule');
+        final cachedData = _box.get(StorageConstants.keyWeeklySchedule);
         if (cachedData != null) {
           final jsonMap = _deepCastMap(cachedData);
           // Background fetch to update cache (Stale-while-revalidate pattern could be implemented here)
@@ -84,7 +84,7 @@ class ScheduleRepository implements IScheduleRepository {
   WeeklySchedule getCachedScheduleOnly() {
     try {
       if (_box.isNotEmpty) {
-        final cachedData = _box.get('weekly_schedule');
+        final cachedData = _box.get(StorageConstants.keyWeeklySchedule);
 
         if (cachedData != null) {
           final jsonMap = _deepCastMap(cachedData);
@@ -121,7 +121,7 @@ class ScheduleRepository implements IScheduleRepository {
             (rawData is Map<String, dynamic>) ? rawData : <String, dynamic>{};
 
         // Save to Cache
-        await _box.put('weekly_schedule', data);
+        await _box.put(StorageConstants.keyWeeklySchedule, data);
 
         return parseSchedule(data);
       } else {

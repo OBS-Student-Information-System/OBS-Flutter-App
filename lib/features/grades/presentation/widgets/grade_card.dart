@@ -166,7 +166,7 @@ class _GradeCardState extends State<GradeCard> {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFF9FAFB), // Slightly darker background
+        color: colorScheme.surfaceContainerLow, // Slightly darker background
         borderRadius: BorderRadius.circular(8),
       ),
       child: Column(
@@ -220,9 +220,9 @@ class _GradeCardState extends State<GradeCard> {
             const SizedBox(height: 8),
             Text(
               _formatTimestamp(widget.grade.fetchedAt!),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 11,
-                color: Color(0xFF9CA3AF),
+                color: colorScheme.onSurfaceVariant,
               ),
             ),
           ],

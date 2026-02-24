@@ -45,7 +45,7 @@ class GradesScreen extends ConsumerWidget {
     });
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF3F4F6), // clr_background
+      backgroundColor: colorScheme.surfaceContainerLow, // P2-3
       appBar: AppBar(
         title: Text(l10n.gradesTitle),
         backgroundColor: colorScheme.primary,
@@ -90,7 +90,7 @@ class GradesScreen extends ConsumerWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 12),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF9FAFB),
+                          color: colorScheme.surface,
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(
                             color: colorScheme.primary.withValues(alpha: 0.2),

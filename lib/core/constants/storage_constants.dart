@@ -20,4 +20,7 @@ class StorageConstants {
 
   // Transcript Box Keys
   static const String keyTranscript = 'transcript';
+
+  // Schedule Box Keys
+  static const String keyWeeklySchedule = 'weekly_schedule';
 }
