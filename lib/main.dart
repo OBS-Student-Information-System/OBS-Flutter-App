@@ -11,11 +11,12 @@ import 'core/theme/theme_provider.dart';
 import 'core/config/tenant_config_provider.dart';
 import 'core/providers/locale_provider.dart';
 import 'core/providers/theme_mode_provider.dart';
-import 'features/calendar/domain/entities/calendar_entity.dart';
-import 'features/grades/domain/grade.dart';
-import 'features/transcript/domain/transcript_model.dart';
+import 'features/calendar/data/models/calendar_hive_model.dart';
+import 'features/grades/data/models/grade_hive_model.dart';
+import 'features/transcript/data/models/transcript_hive_model.dart';
 
 import 'features/auth/domain/entities/user_entity.dart';
+import 'features/auth/data/models/user_hive_model.dart';
 import 'features/auth/presentation/controllers/auth_controller.dart';
 import 'features/auth/presentation/login_screen.dart';
 import 'features/home/presentation/home_screen.dart';
@@ -41,18 +42,19 @@ void main() async {
   await Hive.initFlutter();
 
   // Register Adapters
-  Hive.registerAdapter(CalendarEntityAdapter());
-  Hive.registerAdapter(GradeAdapter());
-  Hive.registerAdapter(TranscriptAdapter());
+  Hive.registerAdapter(UserHiveModelAdapter());
+  Hive.registerAdapter(CalendarHiveModelAdapter());
+  Hive.registerAdapter(GradeHiveModelAdapter());
+  Hive.registerAdapter(TranscriptHiveModelAdapter());
 
   // Open all boxes in parallel to reduce startup time
   await Future.wait([
     Hive.openBox(StorageConstants.boxAuth),
-    Hive.openBox<Grade>(StorageConstants.boxGrade),
+    Hive.openBox<GradeHiveModel>(StorageConstants.boxGrade),
     Hive.openBox(StorageConstants.boxSchedule),
-    Hive.openBox(StorageConstants.boxTranscript),
+    Hive.openBox<TranscriptHiveModel>(StorageConstants.boxTranscript),
     Hive.openBox(StorageConstants.boxSettings),
-    Hive.openBox<CalendarEntity>(StorageConstants.boxCalendar),
+    Hive.openBox<CalendarHiveModel>(StorageConstants.boxCalendar),
   ]);
 
   runApp(const ProviderScope(child: MyApp()));

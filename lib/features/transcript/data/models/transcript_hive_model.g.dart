@@ -1,22 +1,22 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'transcript_model.dart';
+part of 'transcript_hive_model.dart';
 
 // **************************************************************************
 // TypeAdapterGenerator
 // **************************************************************************
 
-class TranscriptAdapter extends TypeAdapter<Transcript> {
+class TranscriptHiveModelAdapter extends TypeAdapter<TranscriptHiveModel> {
   @override
   final int typeId = 5;
 
   @override
-  Transcript read(BinaryReader reader) {
+  TranscriptHiveModel read(BinaryReader reader) {
     final numOfFields = reader.readByte();
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    return Transcript(
+    return TranscriptHiveModel(
       pdfBase64: fields[0] as String,
       fetchedAt: fields[1] as DateTime,
       sizeBytes: fields[2] as int,
@@ -24,7 +24,7 @@ class TranscriptAdapter extends TypeAdapter<Transcript> {
   }
 
   @override
-  void write(BinaryWriter writer, Transcript obj) {
+  void write(BinaryWriter writer, TranscriptHiveModel obj) {
     writer
       ..writeByte(3)
       ..writeByte(0)
@@ -41,7 +41,7 @@ class TranscriptAdapter extends TypeAdapter<Transcript> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is TranscriptAdapter &&
+      other is TranscriptHiveModelAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }

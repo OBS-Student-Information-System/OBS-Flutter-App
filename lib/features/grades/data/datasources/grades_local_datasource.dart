@@ -1,20 +1,12 @@
 import 'package:hive_flutter/hive_flutter.dart';
 import '../../domain/entities/grade_entity.dart';
-import '../../domain/grade.dart'; // Legacy model if needed
+import '../models/grade_hive_model.dart';
 import '../../../../core/utils/app_logger.dart';
-
-// Since Hive stores Grade objects (legacy), we need to handle mapping.
-// However, refactoring to store GradeEntity directly would be cleaner if possible.
-// Given strict instructions not to break existing data if possible, let's see.
-// The user previously registered GradeAdapter alongside GradeEntityAdapter.
-// Let's assume we want to migrate to storing GradeEntity or map to/from legacy Grade.
-// The previous repository mapped between Grade and GradeEntity.
-// Let's keep that logic here to encapsulate it.
 
 // Mappers moved here
 
 class GradesLocalDataSource {
-  final Box<Grade> _gradesBox;
+  final Box<GradeHiveModel> _gradesBox;
 
   GradesLocalDataSource(this._gradesBox);
 
@@ -23,7 +15,7 @@ class GradesLocalDataSource {
     try {
       if (!_gradesBox.isOpen) return [];
 
-      final allGrades = _gradesBox.values.map(_mapToEntity).toList();
+      final allGrades = _gradesBox.values.map((g) => g.toEntity()).toList();
       if (termId != null) {
         return allGrades.where((g) => g.termId == termId).toList();
       }
@@ -53,7 +45,7 @@ class GradesLocalDataSource {
       // Add new grades
       for (final grade in grades) {
         final key = '${grade.termId}_${grade.courseCode}';
-        await _gradesBox.put(key, _mapFromEntity(grade));
+        await _gradesBox.put(key, GradeHiveModel.fromEntity(grade));
       }
     } catch (e, st) {
       AppLogger.e(LogTag.cache, 'Hive write failed (saveGrades)',
@@ -71,7 +63,10 @@ class GradesLocalDataSource {
       final grade = _gradesBox.get(key);
 
       if (grade != null) {
-        await _gradesBox.put(key, grade.copyWith(isNew: false));
+        // Since GradeHiveModel is separated, we need to map to entity to update flags then map back
+        // Or add a copyWith to GradeHiveModel. We can just mutate or replace it.
+        final entity = grade.toEntity().copyWith(isNew: false);
+        await _gradesBox.put(key, GradeHiveModel.fromEntity(entity));
       }
     } catch (e, st) {
       AppLogger.e(LogTag.cache, 'Hive write failed (markGradeAsSeen)',
@@ -94,33 +89,5 @@ class GradesLocalDataSource {
     }
   }
 
-  // --- Mappers (Moved from Repository) ---
-
-  GradeEntity _mapToEntity(Grade g) {
-    return GradeEntity(
-      courseCode: g.courseCode,
-      courseName: g.courseName,
-      termId: g.termId,
-      midterm: g.midterm,
-      finalExam: g.finalExam,
-      makeup: g.makeup,
-      letterGrade: g.letterGrade,
-      isNew: g.isNew,
-      fetchedAt: g.fetchedAt,
-    );
-  }
-
-  Grade _mapFromEntity(GradeEntity e) {
-    return Grade(
-      courseCode: e.courseCode,
-      courseName: e.courseName,
-      termId: e.termId,
-      midterm: e.midterm,
-      finalExam: e.finalExam,
-      makeup: e.makeup,
-      letterGrade: e.letterGrade,
-      isNew: e.isNew,
-      fetchedAt: e.fetchedAt,
-    );
-  }
+  // --- Mappers ---
 }

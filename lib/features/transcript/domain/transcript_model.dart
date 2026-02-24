@@ -1,17 +1,7 @@
-import 'package:hive/hive.dart';
-
-part 'transcript_model.g.dart';
-
 /// Model for storing cached transcript data.
-@HiveType(typeId: 5)
 class Transcript {
-  @HiveField(0)
   final String pdfBase64;
-
-  @HiveField(1)
   final DateTime fetchedAt;
-
-  @HiveField(2)
   final int sizeBytes;
 
   Transcript({

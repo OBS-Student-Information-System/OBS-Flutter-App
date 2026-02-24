@@ -1,22 +1,22 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'grade.dart';
+part of 'grade_hive_model.dart';
 
 // **************************************************************************
 // TypeAdapterGenerator
 // **************************************************************************
 
-class GradeAdapter extends TypeAdapter<Grade> {
+class GradeHiveModelAdapter extends TypeAdapter<GradeHiveModel> {
   @override
   final int typeId = 2;
 
   @override
-  Grade read(BinaryReader reader) {
+  GradeHiveModel read(BinaryReader reader) {
     final numOfFields = reader.readByte();
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    return Grade(
+    return GradeHiveModel(
       courseCode: fields[0] as String,
       courseName: fields[1] as String,
       termId: fields[6] as String,
@@ -30,7 +30,7 @@ class GradeAdapter extends TypeAdapter<Grade> {
   }
 
   @override
-  void write(BinaryWriter writer, Grade obj) {
+  void write(BinaryWriter writer, GradeHiveModel obj) {
     writer
       ..writeByte(9)
       ..writeByte(0)
@@ -59,7 +59,7 @@ class GradeAdapter extends TypeAdapter<Grade> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is GradeAdapter &&
+      other is GradeHiveModelAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }

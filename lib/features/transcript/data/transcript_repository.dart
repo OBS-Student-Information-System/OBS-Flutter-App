@@ -7,6 +7,7 @@ import '../../../core/network/network_service.dart';
 import '../../../core/utils/app_logger.dart';
 import '../../../core/providers/session_provider.dart';
 import '../domain/transcript_model.dart';
+import 'models/transcript_hive_model.dart';
 
 part 'transcript_repository.g.dart';
 
@@ -34,11 +35,16 @@ class TranscriptRepository {
   final Future<Map<String, dynamic>?> Function() getSessionCookies;
 
   TranscriptRepository(this._dio, {required this.getSessionCookies})
-      : _transcriptBox = Hive.box(StorageConstants.boxTranscript);
+      : _transcriptBox =
+            Hive.box<TranscriptHiveModel>(StorageConstants.boxTranscript);
 
   /// Gets cached transcript from local storage.
   Transcript? getCachedTranscript() {
-    return _transcriptBox.get(StorageConstants.keyTranscript) as Transcript?;
+    final cached = _transcriptBox.get(StorageConstants.keyTranscript);
+    if (cached != null) {
+      return cached.toEntity();
+    }
+    return null;
   }
 
   /// Fetches transcript with stale-while-revalidate pattern.
@@ -88,7 +94,8 @@ class TranscriptRepository {
           final transcript = Transcript.fromJson(transcriptData);
 
           // Save to cache
-          await _transcriptBox.put(StorageConstants.keyTranscript, transcript);
+          await _transcriptBox.put(StorageConstants.keyTranscript,
+              TranscriptHiveModel.fromEntity(transcript));
 
           return transcript;
         }

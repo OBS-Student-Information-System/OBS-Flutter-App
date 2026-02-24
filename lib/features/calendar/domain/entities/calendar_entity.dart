@@ -1,17 +1,8 @@
-import 'package:hive/hive.dart';
 import '../../../../core/utils/app_logger.dart';
 
-part 'calendar_entity.g.dart';
-
-@HiveType(typeId: 4)
-class CalendarEntity extends HiveObject {
-  @HiveField(0)
+class CalendarEntity {
   final String name;
-
-  @HiveField(1)
   final String startDate;
-
-  @HiveField(2)
   final String endDate;
 
   CalendarEntity({

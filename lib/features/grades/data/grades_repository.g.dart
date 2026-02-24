@@ -6,7 +6,7 @@ part of 'grades_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$gradesRepositoryHash() => r'd3186f2644e6bf8b161a188e784a4e10999725ca';
+String _$gradesRepositoryHash() => r'ecb748e01696fa2e1e11ba8f64790b6225778954';
 
 /// See also [gradesRepository].
 @ProviderFor(gradesRepository)

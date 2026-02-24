@@ -7,6 +7,7 @@ import '../../../../core/utils/app_logger.dart';
 import '../domain/entities/calendar_entity.dart';
 import 'dtos/calendar_dto.dart';
 import '../domain/mappers/calendar_mapper.dart';
+import 'models/calendar_hive_model.dart';
 import '../../../../core/constants/api_constants.dart';
 import '../../../../core/constants/storage_constants.dart';
 
@@ -32,11 +33,11 @@ CalendarRepository calendarRepository(CalendarRepositoryRef ref) {
 /// Repository for academic calendar data with offline caching support.
 class CalendarRepository {
   final Dio _dio;
-  final Box<CalendarEntity> _box;
+  final Box<CalendarHiveModel> _box;
   final Future<Map<String, dynamic>?> Function() getSessionCookies;
 
   CalendarRepository(this._dio, {required this.getSessionCookies})
-      : _box = Hive.box<CalendarEntity>(StorageConstants.boxCalendar);
+      : _box = Hive.box<CalendarHiveModel>(StorageConstants.boxCalendar);
 
   /// Fetches academic calendar from backend with offline fallback.
   /// Implements stale-while-revalidate: returns cache immediately, updates in background.
@@ -45,7 +46,7 @@ class CalendarRepository {
     if (_box.isNotEmpty) {
       // Trigger background refresh (fire and forget)
       _fetchAndCache();
-      return _box.values.toList();
+      return _box.values.map((e) => e.toEntity()).toList();
     }
 
     // 2. No cache available, fetch from network (with loading state)
@@ -59,7 +60,8 @@ class CalendarRepository {
 
       if (cookies == null) {
         // If no session, try to return cache or rethrow
-        if (_box.isNotEmpty) return _box.values.toList();
+        if (_box.isNotEmpty)
+          return _box.values.map((e) => e.toEntity()).toList();
         throw Exception("Oturum bulunamadı");
       }
 
@@ -75,8 +77,11 @@ class CalendarRepository {
         final entries =
             data.map((e) => CalendarDto.fromJson(e).toDomain()).toList();
 
+        final hiveModels =
+            entries.map((e) => CalendarHiveModel.fromEntity(e)).toList();
+
         await _box.clear();
-        await _box.addAll(entries);
+        await _box.addAll(hiveModels);
 
         return entries;
       } else {
@@ -86,7 +91,7 @@ class CalendarRepository {
       AppLogger.e(LogTag.calendar, 'Calendar fetch failed',
           error: e, stackTrace: st);
       if (_box.isNotEmpty) {
-        return _box.values.toList();
+        return _box.values.map((e) => e.toEntity()).toList();
       }
       rethrow;
     }

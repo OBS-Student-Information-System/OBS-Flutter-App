@@ -1,22 +1,22 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'calendar_entity.dart';
+part of 'calendar_hive_model.dart';
 
 // **************************************************************************
 // TypeAdapterGenerator
 // **************************************************************************
 
-class CalendarEntityAdapter extends TypeAdapter<CalendarEntity> {
+class CalendarHiveModelAdapter extends TypeAdapter<CalendarHiveModel> {
   @override
   final int typeId = 4;
 
   @override
-  CalendarEntity read(BinaryReader reader) {
+  CalendarHiveModel read(BinaryReader reader) {
     final numOfFields = reader.readByte();
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    return CalendarEntity(
+    return CalendarHiveModel(
       name: fields[0] as String,
       startDate: fields[1] as String,
       endDate: fields[2] as String,
@@ -24,7 +24,7 @@ class CalendarEntityAdapter extends TypeAdapter<CalendarEntity> {
   }
 
   @override
-  void write(BinaryWriter writer, CalendarEntity obj) {
+  void write(BinaryWriter writer, CalendarHiveModel obj) {
     writer
       ..writeByte(3)
       ..writeByte(0)
@@ -41,7 +41,7 @@ class CalendarEntityAdapter extends TypeAdapter<CalendarEntity> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is CalendarEntityAdapter &&
+      other is CalendarHiveModelAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }

@@ -5,11 +5,11 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../../core/network/network_service.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/utils/app_logger.dart';
-import '../domain/grade.dart';
 import '../domain/entities/grade_entity.dart';
 import '../domain/repositories/i_grades_repository.dart';
 import '../data/models/grade_dto.dart';
 import '../data/datasources/grades_local_datasource.dart';
+import '../data/models/grade_hive_model.dart';
 import '../../../core/constants/api_constants.dart';
 import '../../../core/constants/storage_constants.dart';
 import '../../../../core/providers/session_provider.dart';
@@ -20,7 +20,7 @@ part 'grades_repository.g.dart';
 @Riverpod(keepAlive: true)
 IGradesRepository gradesRepository(GradesRepositoryRef ref) {
   final networkService = ref.watch(networkServiceProvider).requireValue;
-  final gradesBox = Hive.box<Grade>(StorageConstants.boxGrade);
+  final gradesBox = Hive.box<GradeHiveModel>(StorageConstants.boxGrade);
   final localDataSource = GradesLocalDataSource(gradesBox);
 
   return GradesRepository(networkService.client, localDataSource,

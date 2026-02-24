@@ -3,6 +3,7 @@ import '../../../../core/constants/storage_constants.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/utils/app_logger.dart';
 import '../../domain/entities/user_entity.dart';
+import '../models/user_hive_model.dart';
 
 class AuthLocalDataSource {
   final Box _authBox;
@@ -13,12 +14,16 @@ class AuthLocalDataSource {
   Future<void> saveUser(UserEntity user) async {
     try {
       if (!_authBox.isOpen) return;
-      await _authBox.put(StorageConstants.keyUsername, user.username);
-      if (user.name != null) {
-        await _authBox.put(StorageConstants.keyStudentName, user.name);
+
+      final hiveModel = UserHiveModel.fromEntity(user);
+
+      await _authBox.put(StorageConstants.keyUsername, hiveModel.username);
+      if (hiveModel.name != null) {
+        await _authBox.put(StorageConstants.keyStudentName, hiveModel.name);
       }
-      if (user.profilePhoto != null) {
-        await _authBox.put(StorageConstants.keyProfilePhoto, user.profilePhoto);
+      if (hiveModel.profilePhoto != null) {
+        await _authBox.put(
+            StorageConstants.keyProfilePhoto, hiveModel.profilePhoto);
       }
     } catch (e, st) {
       AppLogger.e(LogTag.cache, 'Failed to save user',
@@ -60,8 +65,11 @@ class AuthLocalDataSource {
       final name = _authBox.get(StorageConstants.keyStudentName) as String?;
       final profilePhoto =
           _authBox.get(StorageConstants.keyProfilePhoto) as String?;
-      return UserEntity(
+
+      final hiveModel = UserHiveModel(
           username: username, name: name, profilePhoto: profilePhoto);
+
+      return hiveModel.toEntity();
     } catch (e, st) {
       AppLogger.e(LogTag.cache, 'Failed to read user',
           error: e, stackTrace: st);
