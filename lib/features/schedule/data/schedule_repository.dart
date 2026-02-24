@@ -17,7 +17,7 @@ ScheduleRepository scheduleRepository(ScheduleRepositoryRef ref) {
   final dio = asyncNetwork.valueOrNull?.client ?? Dio();
 
   // Get Box Synchronously (Opened in main.dart)
-  final box = Hive.box('schedule_cache');
+  final box = Hive.box(StorageConstants.boxSchedule);
 
   // Inject callback for session expiry
   // This avoids direct dependency on AuthRepository and handles async provider issues

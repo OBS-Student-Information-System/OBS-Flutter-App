@@ -3,6 +3,9 @@ class StorageConstants {
   static const String boxAuth = 'authBox';
   static const String boxGrade = 'gradeBox';
   static const String boxTranscript = 'transcriptBox';
+  static const String boxSchedule = 'schedule_cache';
+  static const String boxSettings = 'settingsBox';
+  static const String boxCalendar = 'calendarBox';
 
   // Auth Box Keys
   static const String keyAuthCookies = 'auth_cookies';

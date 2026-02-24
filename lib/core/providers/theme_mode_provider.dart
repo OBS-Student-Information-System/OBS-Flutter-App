@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import '../constants/storage_constants.dart';
 
 part 'theme_mode_provider.g.dart';
 
 @Riverpod(keepAlive: true)
 class AppThemeMode extends _$AppThemeMode {
-  static const _boxName = 'settingsBox';
+  static const _boxName = StorageConstants.boxSettings;
   static const _key = 'themeMode';
 
   @override

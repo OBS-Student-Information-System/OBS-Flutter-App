@@ -30,7 +30,7 @@ class CalendarRepository {
   final Box<CalendarEntity> _box;
 
   CalendarRepository(this._dio)
-      : _box = Hive.box<CalendarEntity>('calendarBox');
+      : _box = Hive.box<CalendarEntity>(StorageConstants.boxCalendar);
 
   /// Fetches academic calendar from backend with offline fallback.
   /// Implements stale-while-revalidate: returns cache immediately, updates in background.

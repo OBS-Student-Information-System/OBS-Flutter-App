@@ -45,13 +45,15 @@ void main() async {
   Hive.registerAdapter(GradeAdapter());
   Hive.registerAdapter(TranscriptAdapter());
 
-  // Open all boxes at startup to prevent race conditions in providers
-  await Hive.openBox(StorageConstants.boxAuth);
-  await Hive.openBox<Grade>(StorageConstants.boxGrade);
-  await Hive.openBox('schedule_cache'); // Defined in ScheduleRepository
-  await Hive.openBox(StorageConstants.boxTranscript);
-  await Hive.openBox('settingsBox');
-  await Hive.openBox<CalendarEntity>('calendarBox');
+  // Open all boxes in parallel to reduce startup time
+  await Future.wait([
+    Hive.openBox(StorageConstants.boxAuth),
+    Hive.openBox<Grade>(StorageConstants.boxGrade),
+    Hive.openBox(StorageConstants.boxSchedule),
+    Hive.openBox(StorageConstants.boxTranscript),
+    Hive.openBox(StorageConstants.boxSettings),
+    Hive.openBox<CalendarEntity>(StorageConstants.boxCalendar),
+  ]);
 
   runApp(const ProviderScope(child: MyApp()));
 }

@@ -1,12 +1,13 @@
 import 'dart:ui';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import '../constants/storage_constants.dart';
 
 part 'locale_provider.g.dart';
 
 @Riverpod(keepAlive: true)
 class AppLocale extends _$AppLocale {
-  static const _boxName = 'settingsBox';
+  static const _boxName = StorageConstants.boxSettings;
   static const _key = 'locale';
 
   @override
