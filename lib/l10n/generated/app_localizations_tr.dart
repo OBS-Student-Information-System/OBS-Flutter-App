@@ -313,6 +313,74 @@ class AppLocalizationsTr extends AppLocalizations {
   String get userManualLoading => 'Kullanım Kılavuzu yükleniyor...';
 
   @override
+  String get personalInfoTitle => 'Özlük Bilgileri';
+
+  @override
+  String get personalInfoNotFound => 'Özlük Bilgileri bulunamadı';
+
+  @override
+  String get personalInfoRefreshFailed => 'Özlük bilgileri yenilenemedi';
+
+  @override
+  String get personalInfoLoading => 'Özlük Bilgileri yükleniyor...';
+
+  @override
+  String get yoksisBannerText =>
+      'E-Posta ve Cep Telefonu bilgileriniz YÖKSİS\'e aktarılacaktır.';
+
+  @override
+  String get contactInfoCardTitle => 'İLETİŞİM BİLGİLERİ';
+
+  @override
+  String get addressInfoCardTitle => 'ADRES BİLGİLERİ';
+
+  @override
+  String get financialInfoCardTitle => 'BANKA BİLGİLERİ';
+
+  @override
+  String get phone1Label => '1. Cep Telefonu';
+
+  @override
+  String get phone2Label => '2. Cep Telefonu';
+
+  @override
+  String get email1Label => '1. E-Posta';
+
+  @override
+  String get email2Label => '2. E-Posta';
+
+  @override
+  String get familyAddressLabel => 'Aile';
+
+  @override
+  String get residentialAddressLabel => 'İkamet';
+
+  @override
+  String get ibanLabel => 'IBAN';
+
+  @override
+  String get notSpecified => 'Belirtilmemiş';
+
+  @override
+  String get editButtonTooltip => 'Düzenle';
+
+  @override
+  String get updateBankInfoSheetTitle => 'Banka Bilgilerini Güncelle';
+
+  @override
+  String get updateContactInfoSheetTitle => 'İletişim Bilgilerini Güncelle';
+
+  @override
+  String get bankNameLabel => 'Banka Adı';
+
+  @override
+  String get saveButton => 'KAYDET';
+
+  @override
+  String get demoSavedMessage =>
+      'Toplantı Demosu: Bilgiler başarıyla güncellendi (gibi yapıldı) 🎉';
+
+  @override
   String get midtermAbbr => 'V';
 
   @override

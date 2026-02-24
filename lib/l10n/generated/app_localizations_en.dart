@@ -312,6 +312,75 @@ class AppLocalizationsEn extends AppLocalizations {
   String get userManualLoading => 'Loading User Manual...';
 
   @override
+  String get personalInfoTitle => 'Personal Info';
+
+  @override
+  String get personalInfoNotFound => 'Personal Information not found';
+
+  @override
+  String get personalInfoRefreshFailed =>
+      'Failed to refresh Personal Information';
+
+  @override
+  String get personalInfoLoading => 'Loading Personal Information...';
+
+  @override
+  String get yoksisBannerText =>
+      'Your Email and Phone details will be synced with YÖKSİS.';
+
+  @override
+  String get contactInfoCardTitle => 'CONTACT INFO';
+
+  @override
+  String get addressInfoCardTitle => 'ADDRESS INFO';
+
+  @override
+  String get financialInfoCardTitle => 'FINANCIAL INFO';
+
+  @override
+  String get phone1Label => 'Primary Phone';
+
+  @override
+  String get phone2Label => 'Secondary Phone';
+
+  @override
+  String get email1Label => 'Primary Email';
+
+  @override
+  String get email2Label => 'Secondary Email';
+
+  @override
+  String get familyAddressLabel => 'Family';
+
+  @override
+  String get residentialAddressLabel => 'Residential';
+
+  @override
+  String get ibanLabel => 'IBAN';
+
+  @override
+  String get notSpecified => 'Not Specified';
+
+  @override
+  String get editButtonTooltip => 'Edit';
+
+  @override
+  String get updateBankInfoSheetTitle => 'Update Bank Details';
+
+  @override
+  String get updateContactInfoSheetTitle => 'Update Contact Details';
+
+  @override
+  String get bankNameLabel => 'Bank Name';
+
+  @override
+  String get saveButton => 'SAVE';
+
+  @override
+  String get demoSavedMessage =>
+      'Meeting Demo: Information updated successfully (simulated) 🎉';
+
+  @override
   String get midtermAbbr => 'M';
 
   @override

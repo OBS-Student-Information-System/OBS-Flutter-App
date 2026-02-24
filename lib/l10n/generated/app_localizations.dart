@@ -668,6 +668,138 @@ abstract class AppLocalizations {
   /// **'Kullanım Kılavuzu yükleniyor...'**
   String get userManualLoading;
 
+  /// No description provided for @personalInfoTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özlük Bilgileri'**
+  String get personalInfoTitle;
+
+  /// No description provided for @personalInfoNotFound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özlük Bilgileri bulunamadı'**
+  String get personalInfoNotFound;
+
+  /// No description provided for @personalInfoRefreshFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özlük bilgileri yenilenemedi'**
+  String get personalInfoRefreshFailed;
+
+  /// No description provided for @personalInfoLoading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özlük Bilgileri yükleniyor...'**
+  String get personalInfoLoading;
+
+  /// No description provided for @yoksisBannerText.
+  ///
+  /// In tr, this message translates to:
+  /// **'E-Posta ve Cep Telefonu bilgileriniz YÖKSİS\'e aktarılacaktır.'**
+  String get yoksisBannerText;
+
+  /// No description provided for @contactInfoCardTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İLETİŞİM BİLGİLERİ'**
+  String get contactInfoCardTitle;
+
+  /// No description provided for @addressInfoCardTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'ADRES BİLGİLERİ'**
+  String get addressInfoCardTitle;
+
+  /// No description provided for @financialInfoCardTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'BANKA BİLGİLERİ'**
+  String get financialInfoCardTitle;
+
+  /// No description provided for @phone1Label.
+  ///
+  /// In tr, this message translates to:
+  /// **'1. Cep Telefonu'**
+  String get phone1Label;
+
+  /// No description provided for @phone2Label.
+  ///
+  /// In tr, this message translates to:
+  /// **'2. Cep Telefonu'**
+  String get phone2Label;
+
+  /// No description provided for @email1Label.
+  ///
+  /// In tr, this message translates to:
+  /// **'1. E-Posta'**
+  String get email1Label;
+
+  /// No description provided for @email2Label.
+  ///
+  /// In tr, this message translates to:
+  /// **'2. E-Posta'**
+  String get email2Label;
+
+  /// No description provided for @familyAddressLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aile'**
+  String get familyAddressLabel;
+
+  /// No description provided for @residentialAddressLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'İkamet'**
+  String get residentialAddressLabel;
+
+  /// No description provided for @ibanLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'IBAN'**
+  String get ibanLabel;
+
+  /// No description provided for @notSpecified.
+  ///
+  /// In tr, this message translates to:
+  /// **'Belirtilmemiş'**
+  String get notSpecified;
+
+  /// No description provided for @editButtonTooltip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzenle'**
+  String get editButtonTooltip;
+
+  /// No description provided for @updateBankInfoSheetTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Banka Bilgilerini Güncelle'**
+  String get updateBankInfoSheetTitle;
+
+  /// No description provided for @updateContactInfoSheetTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İletişim Bilgilerini Güncelle'**
+  String get updateContactInfoSheetTitle;
+
+  /// No description provided for @bankNameLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Banka Adı'**
+  String get bankNameLabel;
+
+  /// No description provided for @saveButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'KAYDET'**
+  String get saveButton;
+
+  /// No description provided for @demoSavedMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplantı Demosu: Bilgiler başarıyla güncellendi (gibi yapıldı) 🎉'**
+  String get demoSavedMessage;
+
   /// No description provided for @midtermAbbr.
   ///
   /// In tr, this message translates to:

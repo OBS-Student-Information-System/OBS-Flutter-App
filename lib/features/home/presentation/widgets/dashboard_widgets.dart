@@ -7,6 +7,7 @@ import '../../../calendar/presentation/calendar_screen.dart';
 import '../../../transcript/presentation/transcript_screen.dart';
 import '../../../schedule/presentation/schedule_screen.dart';
 import '../../../user_manual/presentation/user_manual_screen.dart';
+import '../../../personal_info/presentation/personal_info_screen.dart';
 
 // --- Base Card ---
 class DashboardCard extends StatelessWidget {
@@ -438,6 +439,16 @@ class OtherModulesWidget extends StatelessWidget {
                     context,
                     MaterialPageRoute(
                         builder: (_) => const UserManualScreen())),
+              ),
+              const SizedBox(width: 12),
+              _ModuleBtn(
+                icon: Icons.person_outline,
+                label: l10n.personalInfoTitle,
+                color: colorScheme.secondary,
+                onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => const PersonalInfoScreen())),
               ),
               const Spacer(),
             ],
