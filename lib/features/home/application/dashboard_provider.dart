@@ -86,21 +86,26 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
     );
 
     // 2. Trigger Network Refresh in Background (Fire-and-forget)
-    // Delayed to prevent UI thread lock during initial render
+    // Capture refs BEFORE async gap to avoid ref.read after dispose
+    final scheduleRepoRef = scheduleRepo;
+    final gradesRepoRef = gradesRepo;
+    final foodRepoRef = foodRepo;
+    final userName = authState.valueOrNull?.name;
+
     Future.delayed(const Duration(milliseconds: 500), () {
-      _refreshData();
+      _refreshData(scheduleRepoRef, gradesRepoRef, foodRepoRef, userName);
     });
 
     return initialMetrics;
   }
 
-  Future<void> _refreshData() async {
+  Future<void> _refreshData(
+    dynamic scheduleRepo,
+    dynamic gradesRepo,
+    dynamic foodRepo,
+    String? userName,
+  ) async {
     try {
-      final scheduleRepo = ref.read(scheduleRepositoryProvider);
-      final gradesRepo = ref.read(gradesRepositoryProvider);
-      final foodRepo = await ref.read(foodRepositoryProvider.future);
-      final authState = ref.read(authControllerProvider);
-
       // Fetch Data in Parallel
       final results = await Future.wait([
         _safeFetchSchedule(scheduleRepo),
@@ -118,12 +123,14 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
         grades,
         dailyMenu,
         gpa,
-        authState.valueOrNull?.name,
+        userName,
         isFresh: true,
       );
 
-      // Update State
-      state = AsyncData(freshMetrics);
+      // Only update if provider is still alive
+      if (state is! AsyncLoading) {
+        state = AsyncData(freshMetrics);
+      }
     } catch (e, st) {
       AppLogger.w(LogTag.ui, 'Dashboard refresh failed',
           error: e, stackTrace: st);
