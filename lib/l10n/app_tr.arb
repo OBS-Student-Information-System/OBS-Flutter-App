@@ -161,6 +161,11 @@
   "refreshTooltip": "Yenile",
   "pdfNotFound": "PDF dosyası bulunamadı",
 
+  "userManualTitle": "Kullanım Kılavuzu",
+  "userManualNotFound": "Kullanım Kılavuzu bulunamadı",
+  "userManualRefreshFailed": "Kullanım Kılavuzu yenilenemedi",
+  "userManualLoading": "Kullanım Kılavuzu yükleniyor...",
+
   "midtermAbbr": "V",
   "finalAbbr": "F",
   "makeupAbbr": "B",

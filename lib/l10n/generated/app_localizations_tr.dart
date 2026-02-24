@@ -298,6 +298,18 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pdfNotFound => 'PDF dosyası bulunamadı';
 
   @override
+  String get userManualTitle => 'Kullanım Kılavuzu';
+
+  @override
+  String get userManualNotFound => 'Kullanım Kılavuzu bulunamadı';
+
+  @override
+  String get userManualRefreshFailed => 'Kullanım Kılavuzu yenilenemedi';
+
+  @override
+  String get userManualLoading => 'Kullanım Kılavuzu yükleniyor...';
+
+  @override
   String get midtermAbbr => 'V';
 
   @override

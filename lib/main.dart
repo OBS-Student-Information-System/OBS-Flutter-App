@@ -14,6 +14,7 @@ import 'core/providers/theme_mode_provider.dart';
 import 'features/calendar/data/models/calendar_hive_model.dart';
 import 'features/grades/data/models/grade_hive_model.dart';
 import 'features/transcript/data/models/transcript_hive_model.dart';
+import 'features/user_manual/data/models/user_manual_hive_model.dart';
 
 import 'features/auth/domain/entities/user_entity.dart';
 import 'features/auth/data/models/user_hive_model.dart';
@@ -46,6 +47,7 @@ void main() async {
   Hive.registerAdapter(CalendarHiveModelAdapter());
   Hive.registerAdapter(GradeHiveModelAdapter());
   Hive.registerAdapter(TranscriptHiveModelAdapter());
+  Hive.registerAdapter(UserManualHiveModelAdapter());
 
   // Open all boxes in parallel to reduce startup time
   await Future.wait([
@@ -55,6 +57,7 @@ void main() async {
     Hive.openBox<TranscriptHiveModel>(StorageConstants.boxTranscript),
     Hive.openBox(StorageConstants.boxSettings),
     Hive.openBox<CalendarHiveModel>(StorageConstants.boxCalendar),
+    Hive.openBox<UserManualHiveModel>(StorageConstants.boxUserManual),
   ]);
 
   runApp(const ProviderScope(child: MyApp()));

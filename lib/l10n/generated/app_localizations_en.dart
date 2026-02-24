@@ -297,6 +297,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pdfNotFound => 'PDF file not found';
 
   @override
+  String get userManualTitle => 'User Manual';
+
+  @override
+  String get userManualNotFound => 'User Manual not found';
+
+  @override
+  String get userManualRefreshFailed => 'Failed to refresh User Manual';
+
+  @override
+  String get userManualLoading => 'Loading User Manual...';
+
+  @override
   String get midtermAbbr => 'M';
 
   @override

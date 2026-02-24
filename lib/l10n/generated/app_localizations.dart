@@ -638,6 +638,30 @@ abstract class AppLocalizations {
   /// **'PDF dosyası bulunamadı'**
   String get pdfNotFound;
 
+  /// No description provided for @userManualTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanım Kılavuzu'**
+  String get userManualTitle;
+
+  /// No description provided for @userManualNotFound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanım Kılavuzu bulunamadı'**
+  String get userManualNotFound;
+
+  /// No description provided for @userManualRefreshFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanım Kılavuzu yenilenemedi'**
+  String get userManualRefreshFailed;
+
+  /// No description provided for @userManualLoading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanım Kılavuzu yükleniyor...'**
+  String get userManualLoading;
+
   /// No description provided for @midtermAbbr.
   ///
   /// In tr, this message translates to:

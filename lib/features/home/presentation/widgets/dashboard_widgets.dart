@@ -6,6 +6,7 @@ import '../../../grades/presentation/grades_screen.dart';
 import '../../../calendar/presentation/calendar_screen.dart';
 import '../../../transcript/presentation/transcript_screen.dart';
 import '../../../schedule/presentation/schedule_screen.dart';
+import '../../../user_manual/presentation/user_manual_screen.dart';
 
 // --- Base Card ---
 class DashboardCard extends StatelessWidget {
@@ -383,6 +384,16 @@ class OtherModulesWidget extends StatelessWidget {
                 label: l10n.termAverageLabel,
                 color: colorScheme.tertiary,
                 onTap: () => _showComingSoon(context, l10n),
+              ),
+              const SizedBox(width: 12),
+              _ModuleBtn(
+                icon: Icons.menu_book_outlined,
+                label: l10n.userManualTitle,
+                color: colorScheme.primary,
+                onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => const UserManualScreen())),
               ),
               const Spacer(),
               const Spacer(),

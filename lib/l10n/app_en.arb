@@ -98,6 +98,11 @@
   "refreshTooltip": "Refresh",
   "pdfNotFound": "PDF file not found",
 
+  "userManualTitle": "User Manual",
+  "userManualNotFound": "User Manual not found",
+  "userManualRefreshFailed": "Failed to refresh User Manual",
+  "userManualLoading": "Loading User Manual...",
+
   "midtermAbbr": "M",
   "finalAbbr": "F",
   "makeupAbbr": "MU",

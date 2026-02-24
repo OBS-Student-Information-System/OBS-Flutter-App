@@ -7,6 +7,7 @@ class ApiConstants {
   static const String actionGetSchedule = 'get_schedule';
   static const String actionGetCalendar = 'get_academic_calendar';
   static const String actionGetTranscript = 'get_transcript';
+  static const String actionGetUserManual = 'get_user_manual';
 
   // Response Keys
   static const String status = 'status';
