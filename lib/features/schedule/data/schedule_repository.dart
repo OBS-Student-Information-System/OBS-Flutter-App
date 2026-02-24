@@ -7,7 +7,6 @@ import '../../../../core/constants/storage_constants.dart';
 import '../../../../core/utils/app_logger.dart';
 import '../../auth/data/repositories/auth_repository.dart';
 import '../domain/schedule_model.dart';
-import 'dart:convert';
 
 part 'schedule_repository.g.dart';
 
@@ -53,8 +52,7 @@ class ScheduleRepository {
       if (_box.isNotEmpty) {
         final cachedData = _box.get('weekly_schedule');
         if (cachedData != null) {
-          final jsonMap =
-              Map<String, dynamic>.from(jsonDecode(jsonEncode(cachedData)));
+          final jsonMap = _deepCastMap(cachedData);
           // Background fetch to update cache (Stale-while-revalidate pattern could be implemented here)
           _fetchAndCache();
           return parseSchedule(jsonMap);
@@ -78,8 +76,7 @@ class ScheduleRepository {
         final cachedData = _box.get('weekly_schedule');
 
         if (cachedData != null) {
-          final jsonMap =
-              Map<String, dynamic>.from(jsonDecode(jsonEncode(cachedData)));
+          final jsonMap = _deepCastMap(cachedData);
           return parseSchedule(jsonMap);
         }
       }
@@ -139,5 +136,21 @@ class ScheduleRepository {
           error: e, stackTrace: st);
       return getCachedScheduleOnly();
     }
+  }
+
+  /// Recursively cast Hive's internal map types to Map<String, dynamic>
+  /// without the CPU cost of jsonEncode → jsonDecode round-trip.
+  static Map<String, dynamic> _deepCastMap(dynamic data) {
+    if (data is Map) {
+      return data.map((k, v) => MapEntry(
+            k.toString(),
+            v is Map
+                ? _deepCastMap(v)
+                : v is List
+                    ? v.map((e) => e is Map ? _deepCastMap(e) : e).toList()
+                    : v,
+          ));
+    }
+    return <String, dynamic>{};
   }
 }
