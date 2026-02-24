@@ -4,23 +4,25 @@ import '../../../core/network/network_service.dart';
 import '../../../core/utils/app_logger.dart';
 import '../domain/food_menu.dart';
 import 'datasources/food_remote_datasource.dart';
+import '../domain/repositories/i_food_repository.dart';
 
 part 'food_repository.g.dart';
 
 @Riverpod(keepAlive: true)
-Future<FoodRepository> foodRepository(FoodRepositoryRef ref) async {
+Future<IFoodRepository> foodRepository(FoodRepositoryRef ref) async {
   final config = await ref.watch(tenantConfigProvider.future);
   final networkService = await ref.watch(networkServiceProvider.future);
   final remoteDataSource = FoodRemoteDataSource(networkService.client);
   return FoodRepository(config, remoteDataSource);
 }
 
-class FoodRepository {
+class FoodRepository implements IFoodRepository {
   final TenantConfig _config;
   final FoodRemoteDataSource _remoteDataSource;
 
   FoodRepository(this._config, this._remoteDataSource);
 
+  @override
   Future<FoodMenu?> getDailyMenu() async {
     // 1. Check if module is enabled and has URL
     final foodConfig = _config.modules['food'];
@@ -41,6 +43,7 @@ class FoodRepository {
     return null;
   }
 
+  @override
   FoodMenu? getCachedMenuOnly() {
     // TODO: Implement Hive cache lookup
     return null;
