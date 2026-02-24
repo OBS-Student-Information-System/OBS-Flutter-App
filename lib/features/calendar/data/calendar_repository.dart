@@ -8,6 +8,7 @@ import '../domain/entities/calendar_entity.dart';
 import 'dtos/calendar_dto.dart';
 import '../domain/mappers/calendar_mapper.dart';
 import 'models/calendar_hive_model.dart';
+import '../domain/repositories/i_calendar_repository.dart';
 import '../../../../core/constants/api_constants.dart';
 import '../../../../core/constants/storage_constants.dart';
 
@@ -22,7 +23,7 @@ Future<List<CalendarEntity>> academicCalendar(AcademicCalendarRef ref) async {
 }
 
 @Riverpod(keepAlive: true)
-CalendarRepository calendarRepository(CalendarRepositoryRef ref) {
+ICalendarRepository calendarRepository(CalendarRepositoryRef ref) {
   final networkService = ref.watch(networkServiceProvider);
   return CalendarRepository(networkService.valueOrNull?.client ?? Dio(),
       getSessionCookies: () async {
@@ -31,7 +32,7 @@ CalendarRepository calendarRepository(CalendarRepositoryRef ref) {
 }
 
 /// Repository for academic calendar data with offline caching support.
-class CalendarRepository {
+class CalendarRepository implements ICalendarRepository {
   final Dio _dio;
   final Box<CalendarHiveModel> _box;
   final Future<Map<String, dynamic>?> Function() getSessionCookies;
@@ -41,6 +42,7 @@ class CalendarRepository {
 
   /// Fetches academic calendar from backend with offline fallback.
   /// Implements stale-while-revalidate: returns cache immediately, updates in background.
+  @override
   Future<List<CalendarEntity>> getCalendar() async {
     // 1. Return cached data immediately if available
     if (_box.isNotEmpty) {

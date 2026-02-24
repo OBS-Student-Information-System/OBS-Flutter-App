@@ -22,11 +22,11 @@ final academicCalendarProvider = FutureProvider<List<CalendarEntity>>.internal(
 
 typedef AcademicCalendarRef = FutureProviderRef<List<CalendarEntity>>;
 String _$calendarRepositoryHash() =>
-    r'9fe57f5f9ac3327975f1b645f7c6feb94a70376a';
+    r'6e66f945775a4923e858b7693e672023d4f76978';
 
 /// See also [calendarRepository].
 @ProviderFor(calendarRepository)
-final calendarRepositoryProvider = Provider<CalendarRepository>.internal(
+final calendarRepositoryProvider = Provider<ICalendarRepository>.internal(
   calendarRepository,
   name: r'calendarRepositoryProvider',
   debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
@@ -36,6 +36,6 @@ final calendarRepositoryProvider = Provider<CalendarRepository>.internal(
   allTransitiveDependencies: null,
 );
 
-typedef CalendarRepositoryRef = ProviderRef<CalendarRepository>;
+typedef CalendarRepositoryRef = ProviderRef<ICalendarRepository>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member
