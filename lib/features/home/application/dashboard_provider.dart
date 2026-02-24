@@ -1,10 +1,13 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/utils/app_logger.dart';
 import '../../schedule/data/schedule_repository.dart';
+import '../../schedule/domain/repositories/i_schedule_repository.dart';
 import '../../schedule/domain/schedule_model.dart';
 import '../../grades/data/grades_repository.dart';
+import '../../grades/domain/repositories/i_grades_repository.dart';
 import '../../grades/domain/entities/grade_entity.dart';
 import '../../food/data/food_repository.dart';
+import '../../food/domain/repositories/i_food_repository.dart';
 import '../../food/domain/food_menu.dart';
 import '../../auth/presentation/controllers/auth_controller.dart';
 
@@ -100,9 +103,9 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
   }
 
   Future<void> _refreshData(
-    dynamic scheduleRepo,
-    dynamic gradesRepo,
-    dynamic foodRepo,
+    IScheduleRepository scheduleRepo,
+    IGradesRepository gradesRepo,
+    IFoodRepository foodRepo,
     String? userName,
   ) async {
     try {
@@ -138,7 +141,7 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
   }
 
   Future<Map<String, List<ScheduleLesson>>> _safeFetchSchedule(
-      dynamic repo) async {
+      IScheduleRepository repo) async {
     try {
       return await repo.getSchedule();
     } catch (e, st) {
@@ -148,7 +151,7 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
     }
   }
 
-  Future<List<GradeEntity>> _safeFetchGrades(dynamic repo) async {
+  Future<List<GradeEntity>> _safeFetchGrades(IGradesRepository repo) async {
     try {
       // Use the stream to get the latest data.
       // We assume the stream yields [Cached] -> [Fresh].
@@ -173,7 +176,7 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
     }
   }
 
-  Future<FoodMenu?> _safeFetchFood(dynamic repo) async {
+  Future<FoodMenu?> _safeFetchFood(IFoodRepository repo) async {
     try {
       return await repo.getDailyMenu();
     } catch (e, st) {
