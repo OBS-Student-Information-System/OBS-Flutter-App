@@ -13,41 +13,40 @@ import '../data/models/grade_hive_model.dart';
 import '../../../core/constants/api_constants.dart';
 import '../../../core/constants/storage_constants.dart';
 import '../../../../core/providers/session_provider.dart';
-import '../../auth/data/repositories/auth_repository.dart';
+import '../domain/services/i_gpa_service.dart';
+import '../application/gpa_service.dart';
 
 part 'grades_repository.g.dart';
 
 @Riverpod(keepAlive: true)
 IGradesRepository gradesRepository(GradesRepositoryRef ref) {
+  // Use requireValue to eliminate silent Dio fallback (P1-5 part 1)
   final networkService = ref.watch(networkServiceProvider).requireValue;
   final gradesBox = Hive.box<GradeHiveModel>(StorageConstants.boxGrade);
   final localDataSource = GradesLocalDataSource(gradesBox);
+  final gpaSvc = ref.watch(gpaServiceProvider);
 
-  return GradesRepository(networkService.client, localDataSource,
-      getSessionCookies: () async {
-    return await ref.read(sessionProvider.future);
-  }, getGpaCallback: () {
-    final authRepo = ref.read(authRepositoryProvider).valueOrNull;
-    return authRepo?.getGpa();
-  }, saveGpaCallback: (gpa) async {
-    final authRepo = await ref.read(authRepositoryProvider.future);
-    await authRepo.saveGpa(gpa);
-  });
+  return GradesRepository(
+    networkService.client,
+    localDataSource,
+    getSessionCookies: () async {
+      return await ref.read(sessionProvider.future);
+    },
+    gpaService: gpaSvc,
+  );
 }
 
 class GradesRepository implements IGradesRepository {
   final Dio _dio;
   final GradesLocalDataSource _localDataSource;
   final Future<Map<String, dynamic>?> Function() getSessionCookies;
-  final String? Function() getGpaCallback;
-  final Future<void> Function(String gpa) saveGpaCallback;
+  final IGpaService gpaService;
 
   GradesRepository(
     this._dio,
     this._localDataSource, {
     required this.getSessionCookies,
-    required this.getGpaCallback,
-    required this.saveGpaCallback,
+    required this.gpaService,
   });
 
   @override
@@ -99,7 +98,7 @@ class GradesRepository implements IGradesRepository {
           if (data.containsKey('gpa') &&
               data['gpa'] != null &&
               data['gpa'] != '0.00') {
-            await saveGpaCallback(data['gpa'].toString());
+            await gpaService.saveGpa(data['gpa'].toString());
           }
 
           // Mark new grades logic
@@ -190,11 +189,6 @@ class GradesRepository implements IGradesRepository {
   @override
   Future<void> markGradeAsSeen(String courseCode, String termId) async {
     await _localDataSource.markGradeAsSeen(courseCode, termId);
-  }
-
-  @override
-  String? getCumulativeGpa() {
-    return getGpaCallback();
   }
 
   @override

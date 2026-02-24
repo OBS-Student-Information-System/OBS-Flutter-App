@@ -24,9 +24,9 @@ Future<List<CalendarEntity>> academicCalendar(AcademicCalendarRef ref) async {
 
 @Riverpod(keepAlive: true)
 ICalendarRepository calendarRepository(CalendarRepositoryRef ref) {
-  final networkService = ref.watch(networkServiceProvider);
-  return CalendarRepository(networkService.valueOrNull?.client ?? Dio(),
-      getSessionCookies: () async {
+  // Use requireValue to establish a hard requirement and prevent silent Dio fallback (P1-5)
+  final networkService = ref.watch(networkServiceProvider).requireValue;
+  return CalendarRepository(networkService.client, getSessionCookies: () async {
     return await ref.read(sessionProvider.future);
   });
 }

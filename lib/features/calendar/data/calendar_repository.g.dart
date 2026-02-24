@@ -22,7 +22,7 @@ final academicCalendarProvider = FutureProvider<List<CalendarEntity>>.internal(
 
 typedef AcademicCalendarRef = FutureProviderRef<List<CalendarEntity>>;
 String _$calendarRepositoryHash() =>
-    r'6e66f945775a4923e858b7693e672023d4f76978';
+    r'b9999c00f353801fb505d1636ac523fd620523e9';
 
 /// See also [calendarRepository].
 @ProviderFor(calendarRepository)

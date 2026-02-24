@@ -15,8 +15,9 @@ part 'schedule_repository.g.dart';
 // Provider is now Sync because Repository creation is Sync
 @Riverpod(keepAlive: true)
 IScheduleRepository scheduleRepository(ScheduleRepositoryRef ref) {
-  final asyncNetwork = ref.watch(networkServiceProvider);
-  final dio = asyncNetwork.valueOrNull?.client ?? Dio();
+  // Use requireValue to establish a hard requirement and prevent silent Dio fallback (P1-5)
+  final asyncNetwork = ref.watch(networkServiceProvider).requireValue;
+  final dio = asyncNetwork.client;
 
   // Get Box Synchronously (Opened in main.dart)
   final box = Hive.box(StorageConstants.boxSchedule);

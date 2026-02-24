@@ -13,9 +13,6 @@ abstract interface class IGradesRepository {
   /// Mark a grade as viewed
   Future<void> markGradeAsSeen(String courseCode, String termId);
 
-  /// Get stored Cumulative GPA
-  String? getCumulativeGpa();
-
   /// Get cached grades synchronously
   List<GradeEntity> getCachedGrades({String? termId});
 }

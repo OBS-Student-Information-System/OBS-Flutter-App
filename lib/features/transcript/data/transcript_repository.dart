@@ -15,8 +15,9 @@ part 'transcript_repository.g.dart';
 @Riverpod(keepAlive: true)
 Future<ITranscriptRepository> transcriptRepository(
     TranscriptRepositoryRef ref) async {
-  final networkService = ref.watch(networkServiceProvider);
-  return TranscriptRepository(networkService.valueOrNull?.client ?? Dio(),
+  // Await network service initialization to prevent silent `Dio()` instantiation (P1-5)
+  final networkService = await ref.watch(networkServiceProvider.future);
+  return TranscriptRepository(networkService.client,
       getSessionCookies: () async {
     return await ref.read(sessionProvider.future);
   });

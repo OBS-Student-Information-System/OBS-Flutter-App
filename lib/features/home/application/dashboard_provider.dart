@@ -10,6 +10,8 @@ import '../../food/data/food_repository.dart';
 import '../../food/domain/repositories/i_food_repository.dart';
 import '../../food/domain/food_menu.dart';
 import '../../auth/presentation/controllers/auth_controller.dart';
+import '../../grades/application/gpa_service.dart';
+import '../../grades/domain/services/i_gpa_service.dart';
 
 part 'dashboard_provider.g.dart';
 
@@ -71,12 +73,12 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
     final gradesRepo = ref.watch(gradesRepositoryProvider);
     final foodRepo = await ref.watch(foodRepositoryProvider.future);
     final authState = ref.watch(authControllerProvider);
+    final gpaSvc = ref.watch(gpaServiceProvider);
 
-    // Fetch cached data without network (Synchronous)
     final cachedSchedule = scheduleRepo.getCachedScheduleOnly();
     final cachedGrades = gradesRepo.getCachedGrades();
     final cachedMenu = foodRepo.getCachedMenuOnly();
-    final cachedGpa = gradesRepo.getCumulativeGpa();
+    final cachedGpa = gpaSvc.getGpa();
 
     // Construct Cache-based Metrics
     final initialMetrics = _calculateMetrics(
@@ -93,10 +95,12 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
     final scheduleRepoRef = scheduleRepo;
     final gradesRepoRef = gradesRepo;
     final foodRepoRef = foodRepo;
+    final gpaSvcRef = gpaSvc;
     final userName = authState.valueOrNull?.name;
 
     Future.delayed(const Duration(milliseconds: 500), () {
-      _refreshData(scheduleRepoRef, gradesRepoRef, foodRepoRef, userName);
+      _refreshData(
+          scheduleRepoRef, gradesRepoRef, foodRepoRef, gpaSvcRef, userName);
     });
 
     return initialMetrics;
@@ -106,6 +110,7 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
     IScheduleRepository scheduleRepo,
     IGradesRepository gradesRepo,
     IFoodRepository foodRepo,
+    IGpaService gpaSvc,
     String? userName,
   ) async {
     try {
@@ -119,7 +124,7 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
       final weeklySchedule = results[0] as Map<String, List<ScheduleLesson>>;
       final grades = results[1] as List<GradeEntity>;
       final dailyMenu = results[2] as FoodMenu?;
-      final gpa = gradesRepo.getCumulativeGpa();
+      final gpa = gpaSvc.getGpa();
 
       final freshMetrics = _calculateMetrics(
         weeklySchedule,
