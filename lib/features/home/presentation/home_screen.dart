@@ -36,7 +36,9 @@ class HomeScreen extends ConsumerWidget {
                 return SliverPadding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   sliver: SliverToBoxAdapter(
-                    child: IntrinsicHeight(
+                    child: SizedBox(
+                      height:
+                          280, // Fixed height eliminates IntrinsicHeight double layout pass
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
