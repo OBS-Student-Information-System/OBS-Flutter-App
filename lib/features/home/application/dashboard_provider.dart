@@ -1,4 +1,5 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import '../../../core/utils/app_logger.dart';
 import '../../schedule/data/schedule_repository.dart';
 import '../../schedule/domain/schedule_model.dart';
 import '../../grades/data/grades_repository.dart';
@@ -123,8 +124,9 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
 
       // Update State
       state = AsyncData(freshMetrics);
-    } catch (e) {
-      // Optionally set error state or keep showing cached data
+    } catch (e, st) {
+      AppLogger.w(LogTag.ui, 'Dashboard refresh failed',
+          error: e, stackTrace: st);
     }
   }
 
@@ -132,7 +134,9 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
       dynamic repo) async {
     try {
       return await repo.getSchedule();
-    } catch (e) {
+    } catch (e, st) {
+      AppLogger.w(LogTag.schedule, 'Safe schedule fetch failed',
+          error: e, stackTrace: st);
       return {};
     }
   }
@@ -155,8 +159,9 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
 
       final stream = repo.getGradesStream();
       return await stream.last;
-    } catch (e) {
-      // If stream throws (e.g. no cache and api error), return empty
+    } catch (e, st) {
+      AppLogger.w(LogTag.grades, 'Safe grades fetch failed',
+          error: e, stackTrace: st);
       return [];
     }
   }
@@ -164,7 +169,9 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
   Future<FoodMenu?> _safeFetchFood(dynamic repo) async {
     try {
       return await repo.getDailyMenu();
-    } catch (e) {
+    } catch (e, st) {
+      AppLogger.w(LogTag.food, 'Safe food fetch failed',
+          error: e, stackTrace: st);
       return null;
     }
   }

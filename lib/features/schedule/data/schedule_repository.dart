@@ -4,6 +4,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../../core/network/network_service.dart';
 import '../../../../core/constants/storage_constants.dart';
+import '../../../../core/utils/app_logger.dart';
 import '../../auth/data/repositories/auth_repository.dart';
 import '../domain/schedule_model.dart';
 import 'dart:convert';
@@ -27,8 +28,8 @@ ScheduleRepository scheduleRepository(ScheduleRepositoryRef ref) {
       // We use the generated provider from auth_repository.dart
       final authRepo = await ref.read(authRepositoryProvider.future);
       await authRepo.logout();
-    } catch (e) {
-      print('Auto-logout failed: $e');
+    } catch (e, st) {
+      AppLogger.e(LogTag.auth, 'Auto-logout failed', error: e, stackTrace: st);
     }
   });
 }
@@ -59,9 +60,10 @@ class ScheduleRepository {
           return parseSchedule(jsonMap);
         }
       }
-    } catch (e) {
+    } catch (e, st) {
       // Ignore cache errors, fallback to network
-      print("Schedule Cache Error: $e");
+      AppLogger.w(LogTag.cache, 'Schedule cache read failed',
+          error: e, stackTrace: st);
     }
 
     return _fetchAndCache();
@@ -81,8 +83,10 @@ class ScheduleRepository {
           return parseSchedule(jsonMap);
         }
       }
-    } catch (e) {
-      // Ignore cache errors
+    } catch (e, st) {
+      AppLogger.w(
+          LogTag.cache, 'Schedule cache read failed (getCachedScheduleOnly)',
+          error: e, stackTrace: st);
     }
     return {};
   }
@@ -129,8 +133,10 @@ class ScheduleRepository {
         // Non-session related error — return cached or empty
         return getCachedScheduleOnly();
       }
-    } catch (e) {
+    } catch (e, st) {
       // Network or parsing error — return cached data instead of crashing
+      AppLogger.w(LogTag.schedule, 'Network fetch failed, serving cache',
+          error: e, stackTrace: st);
       return getCachedScheduleOnly();
     }
   }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../core/theme/theme_generator.dart';
+import '../../../../core/utils/app_logger.dart';
 import '../../application/dashboard_provider.dart';
 import '../../../auth/presentation/controllers/auth_controller.dart';
 
@@ -129,8 +130,8 @@ class ProfileHeader extends ConsumerWidget {
           backgroundImage: MemoryImage(bytes),
           backgroundColor: colorScheme.primary.withValues(alpha: 0.1),
         );
-      } catch (_) {
-        // Fallback if base64 decode fails
+      } catch (e) {
+        AppLogger.w(LogTag.ui, 'Profile photo base64 decode failed', error: e);
       }
     }
     return CircleAvatar(

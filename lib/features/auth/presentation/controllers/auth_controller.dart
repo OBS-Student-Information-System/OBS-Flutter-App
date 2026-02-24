@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import '../../../../core/utils/app_logger.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../domain/entities/user_entity.dart';
 
@@ -46,6 +47,7 @@ class AuthController extends _$AuthController {
 
       // Stream will update the state automatically via build()
     } catch (e, st) {
+      AppLogger.e(LogTag.auth, 'Login action failed', error: e, stackTrace: st);
       state = AsyncValue.error(e, st);
     }
   }
@@ -56,6 +58,8 @@ class AuthController extends _$AuthController {
       final repository = await ref.read(authRepositoryProvider.future);
       await repository.logout();
     } catch (e, st) {
+      AppLogger.e(LogTag.auth, 'Logout action failed',
+          error: e, stackTrace: st);
       state = AsyncValue.error(e, st);
     }
   }

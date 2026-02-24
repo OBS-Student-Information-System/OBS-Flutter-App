@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../../core/network/network_service.dart';
 import '../../../../core/constants/api_constants.dart';
 import '../../../../core/error/failure.dart';
+import '../../../../core/utils/app_logger.dart';
 import '../../domain/repositories/i_auth_repository.dart';
 import '../../domain/entities/user_entity.dart';
 import '../datasources/auth_local_datasource.dart';
@@ -61,8 +62,9 @@ class AuthRepository implements IAuthRepository {
       } else {
         throw ServerFailure(data[ApiConstants.message] ?? 'Captcha alınamadı');
       }
-    } catch (e) {
+    } catch (e, st) {
       if (e is Failure) rethrow;
+      AppLogger.e(LogTag.auth, 'initLogin failed', error: e, stackTrace: st);
       throw _mapToFailure(e);
     }
   }
@@ -115,8 +117,9 @@ class AuthRepository implements IAuthRepository {
       } else {
         throw AuthFailure(data[ApiConstants.message] ?? 'Giriş yapılamadı');
       }
-    } catch (e) {
+    } catch (e, st) {
       if (e is Failure) rethrow;
+      AppLogger.e(LogTag.auth, 'Login failed', error: e, stackTrace: st);
       throw _mapToFailure(e);
     }
   }

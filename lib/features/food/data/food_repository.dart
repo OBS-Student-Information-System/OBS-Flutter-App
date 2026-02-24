@@ -1,6 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/config/tenant_config_provider.dart';
 import '../../../core/network/network_service.dart';
+import '../../../core/utils/app_logger.dart';
 import '../domain/food_menu.dart';
 import 'datasources/food_remote_datasource.dart';
 
@@ -29,9 +30,9 @@ class FoodRepository {
     if (menuUrl != null && menuUrl.isNotEmpty) {
       try {
         return await _remoteDataSource.fetchDailyMenu(menuUrl);
-      } catch (e) {
-        // TODO: Replace with proper logging
-        print('Food Menu Error: $e');
+      } catch (e, st) {
+        AppLogger.e(LogTag.food, 'Failed to fetch daily menu',
+            error: e, stackTrace: st);
         return null;
       }
     }

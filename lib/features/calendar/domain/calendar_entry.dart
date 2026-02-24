@@ -1,4 +1,5 @@
 import 'package:hive/hive.dart';
+import '../../../../core/utils/app_logger.dart';
 
 part 'calendar_entry.g.dart';
 
@@ -59,6 +60,7 @@ class CalendarEntry {
 
       return DateTime(year, month, day, hour, minute);
     } catch (e) {
+      AppLogger.w(LogTag.calendar, 'Date parse failed: $dateStr', error: e);
       return null;
     }
   }

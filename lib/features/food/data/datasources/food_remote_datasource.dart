@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import '../../../../core/error/failure.dart';
+import '../../../../core/utils/app_logger.dart';
 import '../../domain/food_menu.dart';
 
 class FoodRemoteDataSource {
@@ -24,8 +25,10 @@ class FoodRemoteDataSource {
         }
       }
       return null;
-    } catch (e) {
-      throw ServerFailure('Yemek listesi alınamadı: $e');
+    } catch (e, st) {
+      AppLogger.e(LogTag.food, 'Failed to fetch daily menu from remote',
+          error: e, stackTrace: st);
+      throw ServerFailure('Failed to fetch food menu: $e');
     }
   }
 }

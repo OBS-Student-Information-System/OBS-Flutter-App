@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:flutter/foundation.dart';
 import '../config/tenant_config_provider.dart';
+import '../utils/app_logger.dart';
 
 part 'network_service.g.dart';
 
@@ -23,19 +23,21 @@ class NetworkService {
           connectTimeout: const Duration(seconds: 60),
           receiveTimeout: const Duration(seconds: 60),
         )) {
-    // Interceptor: Add logging
+    // Interceptor: Structured logging via AppLogger
     _dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) {
-        debugPrint('[DIO] Request: ${options.method} ${options.path}');
+        AppLogger.d(
+            LogTag.network, 'Request: ${options.method} ${options.path}');
         return handler.next(options);
       },
       onResponse: (response, handler) {
-        debugPrint(
-            '[DIO] Response: ${response.statusCode} from ${response.requestOptions.path}');
+        AppLogger.d(LogTag.network,
+            'Response: ${response.statusCode} from ${response.requestOptions.path}');
         return handler.next(response);
       },
       onError: (DioException e, handler) {
-        debugPrint('[DIO] Error: ${e.message}');
+        AppLogger.e(LogTag.network, 'DIO Error: ${e.message}',
+            error: e, stackTrace: e.stackTrace);
         return handler.next(e);
       },
     ));

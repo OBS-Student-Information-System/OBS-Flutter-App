@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/constants/storage_constants.dart';
 import '../../../core/constants/api_constants.dart';
 import '../../../core/network/network_service.dart';
+import '../../../core/utils/app_logger.dart';
 import '../domain/transcript_model.dart';
 
 part 'transcript_repository.g.dart';
@@ -91,8 +92,9 @@ class TranscriptRepository {
 
       // Fetch failed, return cached if available
       return getCachedTranscript();
-    } catch (e) {
-      // On error, return cached if available
+    } catch (e, st) {
+      AppLogger.w(LogTag.transcript, 'Transcript fetch failed, serving cache',
+          error: e, stackTrace: st);
       return getCachedTranscript();
     }
   }

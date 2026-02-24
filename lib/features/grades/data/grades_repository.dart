@@ -4,6 +4,7 @@ import 'package:hive/hive.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../../core/network/network_service.dart';
 import '../../../../core/error/failure.dart';
+import '../../../../core/utils/app_logger.dart';
 import '../domain/grade.dart';
 import '../domain/entities/grade_entity.dart';
 import '../domain/repositories/i_grades_repository.dart';
@@ -100,7 +101,8 @@ class GradesRepository implements IGradesRepository {
         throw _mapToFailure(e);
       }
       // If we have cache, just log the error and keep showing cache
-      print('Background fetch failed (Cache served): $e');
+      AppLogger.w(LogTag.grades, 'Background fetch failed (cache served)',
+          error: e);
     }
   }
 
@@ -155,7 +157,9 @@ class GradesRepository implements IGradesRepository {
       }
 
       return [];
-    } catch (e) {
+    } catch (e, st) {
+      AppLogger.w(LogTag.grades, 'fetchAvailableTerms failed',
+          error: e, stackTrace: st);
       return [];
     }
   }

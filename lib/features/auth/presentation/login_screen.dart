@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../core/utils/app_logger.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:obs_app/features/auth/domain/entities/user_entity.dart';
 // Updated Import
@@ -81,14 +82,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     _captchaBase64 = null;
 
     try {
-      print('DEBUG: Loading Captcha...');
+      AppLogger.d(LogTag.auth, 'Loading Captcha...');
       final repo = await ref.read(authRepositoryProvider.future);
       // Wait a moment to ensure mounted is stable? (Should be fine in PostFrameCallback)
       final dynamic result = await repo.initLogin();
-      print('DEBUG: InitLogin Result Type: ${result.runtimeType}');
-      print(
-          'DEBUG: InitLogin Result (preview 50 chars): ${result.toString().substring(0, result.toString().length > 50 ? 50 : result.toString().length)}');
-      print('DEBUG: Mounted: $mounted');
+      AppLogger.d(LogTag.auth, 'InitLogin Result Type: ${result.runtimeType}');
+      AppLogger.d(LogTag.auth,
+          'InitLogin Result (preview): ${result.toString().substring(0, result.toString().length > 50 ? 50 : result.toString().length)}');
+      AppLogger.d(LogTag.auth, 'Mounted: $mounted');
 
       if (mounted && result is Map) {
         // Safe extraction with debugging
@@ -96,8 +97,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         final viewStateVal = result['view_state'];
         final cookiesVal = result['cookies'];
 
-        print('DEBUG: Captcha Type: ${captchaVal.runtimeType}');
-        print('DEBUG: ViewState Type: ${viewStateVal.runtimeType}');
+        AppLogger.d(LogTag.auth, 'Captcha Type: ${captchaVal.runtimeType}');
+        AppLogger.d(LogTag.auth, 'ViewState Type: ${viewStateVal.runtimeType}');
 
         setState(() {
           // Convert to String safely instead of casting
@@ -106,11 +107,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           // Correctly handle ViewState as Map
           if (viewStateVal is Map) {
             _viewState = Map<String, dynamic>.from(viewStateVal);
-            print(
-                'DEBUG: ViewState Map set with keys: ${_viewState?.keys.toList()}');
+            AppLogger.d(LogTag.auth,
+                'ViewState Map set with keys: ${_viewState?.keys.toList()}');
           } else {
-            print(
-                'ERROR: ViewState is NOT a Map! Type: ${viewStateVal.runtimeType}');
+            AppLogger.e(LogTag.auth,
+                'ViewState is NOT a Map! Type: ${viewStateVal.runtimeType}');
             // This is a critical error now as backend expects Map
             _viewState = null;
           }
@@ -118,14 +119,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           if (cookiesVal is Map) {
             _initCookies = Map<String, dynamic>.from(cookiesVal);
           } else {
-            print('WARNING: Cookies is not a map: ${cookiesVal.runtimeType}');
+            AppLogger.w(
+                LogTag.auth, 'Cookies is not a map: ${cookiesVal.runtimeType}');
           }
           _isLoadingCaptcha = false;
         });
-        print('DEBUG: Captcha Set. Base64 length: ${_captchaBase64?.length}');
+        AppLogger.d(LogTag.auth,
+            'Captcha Set. Base64 length: ${_captchaBase64?.length}');
       } else {
-        print(
-            'DEBUG: Failed to update state. Mounted: $mounted, IsResultMap: ${result is Map}');
+        AppLogger.w(LogTag.auth,
+            'Failed to update state. Mounted: $mounted, IsResultMap: ${result is Map}');
         if (mounted) {
           setState(() => _isLoadingCaptcha = false);
           final l10n = AppLocalizations.of(context)!;
@@ -134,8 +137,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           );
         }
       }
-    } catch (e) {
-      print('DEBUG: Load Captcha Error: $e');
+    } catch (e, st) {
+      AppLogger.e(LogTag.auth, 'Load Captcha Error', error: e, stackTrace: st);
       if (mounted) {
         setState(() => _isLoadingCaptcha = false);
         final l10n = AppLocalizations.of(context)!;

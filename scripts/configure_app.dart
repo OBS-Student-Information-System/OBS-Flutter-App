@@ -1,3 +1,6 @@
+// ignore_for_file: avoid_print
+// This is a CLI build script — print() is the correct output mechanism here.
+
 import 'dart:convert';
 import 'dart:io';
 

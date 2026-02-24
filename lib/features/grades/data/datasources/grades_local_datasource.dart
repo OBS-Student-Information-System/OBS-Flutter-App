@@ -1,6 +1,7 @@
 import 'package:hive_flutter/hive_flutter.dart';
 import '../../domain/entities/grade_entity.dart';
 import '../../domain/grade.dart'; // Legacy model if needed
+import '../../../../core/utils/app_logger.dart';
 
 // Since Hive stores Grade objects (legacy), we need to handle mapping.
 // However, refactoring to store GradeEntity directly would be cleaner if possible.
@@ -27,10 +28,9 @@ class GradesLocalDataSource {
         return allGrades.where((g) => g.termId == termId).toList();
       }
       return allGrades;
-    } catch (e) {
-      // Data corruption or Hive error
-      // TODO: Log error to Crashlytics
-      print('Hive Error (getGrades): $e');
+    } catch (e, st) {
+      AppLogger.e(LogTag.cache, 'Hive read failed (getGrades)',
+          error: e, stackTrace: st);
       return [];
     }
   }
@@ -55,8 +55,9 @@ class GradesLocalDataSource {
         final key = '${grade.termId}_${grade.courseCode}';
         await _gradesBox.put(key, _mapFromEntity(grade));
       }
-    } catch (e) {
-      print('Hive Error (saveGrades): $e');
+    } catch (e, st) {
+      AppLogger.e(LogTag.cache, 'Hive write failed (saveGrades)',
+          error: e, stackTrace: st);
       // We don't rethrow here to allow the app to continue with network data
     }
   }
@@ -72,8 +73,9 @@ class GradesLocalDataSource {
       if (grade != null) {
         await _gradesBox.put(key, grade.copyWith(isNew: false));
       }
-    } catch (e) {
-      print('Hive Error (markGradeAsSeen): $e');
+    } catch (e, st) {
+      AppLogger.e(LogTag.cache, 'Hive write failed (markGradeAsSeen)',
+          error: e, stackTrace: st);
     }
   }
 
@@ -85,8 +87,9 @@ class GradesLocalDataSource {
       final terms = _gradesBox.values.map((g) => g.termId).toSet().toList();
       terms.sort((a, b) => b.compareTo(a)); // Latest first
       return terms;
-    } catch (e) {
-      print('Hive Error (getAvailableTerms): $e');
+    } catch (e, st) {
+      AppLogger.e(LogTag.cache, 'Hive read failed (getAvailableTerms)',
+          error: e, stackTrace: st);
       return [];
     }
   }

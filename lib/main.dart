@@ -1,4 +1,7 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
+import 'core/utils/app_logger.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -21,6 +24,18 @@ import 'core/constants/storage_constants.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Global error handlers — safety net for uncaught exceptions.
+  FlutterError.onError = (details) {
+    AppLogger.f(LogTag.ui, 'Flutter Framework Error',
+        error: details.exception, stackTrace: details.stack);
+  };
+
+  PlatformDispatcher.instance.onError = (error, stack) {
+    AppLogger.f(LogTag.ui, 'Uncaught Platform Error',
+        error: error, stackTrace: stack);
+    return true;
+  };
 
   // Initialize Hive
   await Hive.initFlutter();

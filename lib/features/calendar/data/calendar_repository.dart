@@ -3,6 +3,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/network/network_service.dart';
+import '../../../../core/utils/app_logger.dart';
 import '../domain/entities/calendar_entity.dart';
 import 'dtos/calendar_dto.dart';
 import '../domain/mappers/calendar_mapper.dart';
@@ -76,7 +77,9 @@ class CalendarRepository {
       } else {
         throw Exception(response.data['message']);
       }
-    } catch (e) {
+    } catch (e, st) {
+      AppLogger.e(LogTag.calendar, 'Calendar fetch failed',
+          error: e, stackTrace: st);
       if (_box.isNotEmpty) {
         return _box.values.toList();
       }

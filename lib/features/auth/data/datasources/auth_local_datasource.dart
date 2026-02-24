@@ -1,6 +1,7 @@
 import 'package:hive_flutter/hive_flutter.dart';
 import '../../../../core/constants/storage_constants.dart';
 import '../../../../core/error/failure.dart';
+import '../../../../core/utils/app_logger.dart';
 import '../../domain/entities/user_entity.dart';
 
 class AuthLocalDataSource {
@@ -19,8 +20,10 @@ class AuthLocalDataSource {
       if (user.profilePhoto != null) {
         await _authBox.put(StorageConstants.keyProfilePhoto, user.profilePhoto);
       }
-    } catch (e) {
-      throw const CacheFailure('Kullanıcı kaydedilemedi');
+    } catch (e, st) {
+      AppLogger.e(LogTag.cache, 'Failed to save user',
+          error: e, stackTrace: st);
+      throw const CacheFailure('Failed to save user');
     }
   }
 
@@ -29,8 +32,9 @@ class AuthLocalDataSource {
     try {
       if (!_authBox.isOpen) return;
       await _authBox.put(StorageConstants.keyStudentGpa, gpa);
-    } catch (e) {
-      // Ignore cache failure for GPA
+    } catch (e, st) {
+      AppLogger.w(LogTag.cache, 'GPA cache write failed (non-critical)',
+          error: e, stackTrace: st);
     }
   }
 
@@ -46,8 +50,10 @@ class AuthLocalDataSource {
           _authBox.get(StorageConstants.keyProfilePhoto) as String?;
       return UserEntity(
           username: username, name: name, profilePhoto: profilePhoto);
-    } catch (e) {
-      throw const CacheFailure('Kullanıcı okunamadı');
+    } catch (e, st) {
+      AppLogger.e(LogTag.cache, 'Failed to read user',
+          error: e, stackTrace: st);
+      throw const CacheFailure('Failed to read user');
     }
   }
 
@@ -56,8 +62,10 @@ class AuthLocalDataSource {
     try {
       if (!_authBox.isOpen) return;
       await _authBox.put(StorageConstants.keyAuthCookies, cookies);
-    } catch (e) {
-      throw const CacheFailure('Oturum kaydedilemedi');
+    } catch (e, st) {
+      AppLogger.e(LogTag.cache, 'Failed to save session token',
+          error: e, stackTrace: st);
+      throw const CacheFailure('Failed to save session');
     }
   }
 
@@ -70,8 +78,10 @@ class AuthLocalDataSource {
         return Map<String, dynamic>.from(cookies);
       }
       return null;
-    } catch (e) {
-      throw const CacheFailure('Oturum okunamadı');
+    } catch (e, st) {
+      AppLogger.e(LogTag.cache, 'Failed to read session token',
+          error: e, stackTrace: st);
+      throw const CacheFailure('Failed to read session');
     }
   }
 
@@ -81,8 +91,10 @@ class AuthLocalDataSource {
       if (!_authBox.isOpen) return;
       await _authBox.put('studentNo', studentNo);
       await _authBox.put('password', password);
-    } catch (e) {
-      throw const CacheFailure('Kimlik bilgileri kaydedilemedi');
+    } catch (e, st) {
+      AppLogger.e(LogTag.cache, 'Failed to save credentials',
+          error: e, stackTrace: st);
+      throw const CacheFailure('Failed to save credentials');
     }
   }
 
@@ -97,7 +109,9 @@ class AuthLocalDataSource {
         return {'studentNo': studentNo, 'password': password};
       }
       return null;
-    } catch (e) {
+    } catch (e, st) {
+      AppLogger.w(LogTag.cache, 'Failed to read credentials (non-critical)',
+          error: e, stackTrace: st);
       return null;
     }
   }
@@ -108,8 +122,9 @@ class AuthLocalDataSource {
       if (!_authBox.isOpen) return;
       await _authBox.delete('studentNo');
       await _authBox.delete('password');
-    } catch (e) {
-      // ignore
+    } catch (e, st) {
+      AppLogger.w(LogTag.cache, 'Failed to delete credentials (non-critical)',
+          error: e, stackTrace: st);
     }
   }
 
@@ -121,8 +136,10 @@ class AuthLocalDataSource {
       await _authBox.delete(StorageConstants.keyUsername);
       await _authBox.delete(StorageConstants.keyStudentName);
       // Don't delete saved credentials here unless explicitly requested
-    } catch (e) {
-      throw const CacheFailure('Çıkış yapılamadı');
+    } catch (e, st) {
+      AppLogger.e(LogTag.cache, 'Logout cache cleanup failed',
+          error: e, stackTrace: st);
+      throw const CacheFailure('Failed to logout');
     }
   }
 }
