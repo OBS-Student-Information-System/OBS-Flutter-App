@@ -143,6 +143,21 @@ class AuthRepository implements IAuthRepository {
   }
 
   @override
+  Future<Map<String, dynamic>?> getSessionCookies() async {
+    return _localDataSource.getToken();
+  }
+
+  @override
+  String? getGpa() {
+    return _localDataSource.getGpa();
+  }
+
+  @override
+  Future<void> saveGpa(String gpa) async {
+    await _localDataSource.saveGpa(gpa);
+  }
+
+  @override
   Future<void> clearSavedCredentials() async {
     await _localDataSource.deleteCredentials();
   }

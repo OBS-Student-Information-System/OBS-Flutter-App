@@ -24,6 +24,15 @@ abstract interface class IAuthRepository {
   /// Get Saved Credentials
   Future<Map<String, String>?> getSavedCredentials();
 
+  /// Get current session cookies for network requests
+  Future<Map<String, dynamic>?> getSessionCookies();
+
+  /// Retrieve the student's cumulative GPA
+  String? getGpa();
+
+  /// Save the student's cumulative GPA
+  Future<void> saveGpa(String gpa);
+
   /// Clear Saved Credentials
   Future<void> clearSavedCredentials();
 }

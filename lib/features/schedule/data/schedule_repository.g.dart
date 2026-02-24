@@ -7,7 +7,7 @@ part of 'schedule_repository.dart';
 // **************************************************************************
 
 String _$scheduleRepositoryHash() =>
-    r'ad325fbaa2c7a91c3499aa7922964200f98d8426';
+    r'ac112c404db1b4add1d80a959137266956e4c59a';
 
 /// See also [scheduleRepository].
 @ProviderFor(scheduleRepository)

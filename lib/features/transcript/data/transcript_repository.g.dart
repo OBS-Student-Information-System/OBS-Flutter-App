@@ -7,7 +7,7 @@ part of 'transcript_repository.dart';
 // **************************************************************************
 
 String _$transcriptRepositoryHash() =>
-    r'45af0157997fa5ff6902f9d2c85b00267834d44e';
+    r'e3c6842b82cd32a2cdc79c1345850477963038ed';
 
 /// See also [transcriptRepository].
 @ProviderFor(transcriptRepository)

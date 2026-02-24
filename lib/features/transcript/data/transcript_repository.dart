@@ -5,6 +5,7 @@ import '../../../core/constants/storage_constants.dart';
 import '../../../core/constants/api_constants.dart';
 import '../../../core/network/network_service.dart';
 import '../../../core/utils/app_logger.dart';
+import '../../../core/providers/session_provider.dart';
 import '../domain/transcript_model.dart';
 
 part 'transcript_repository.g.dart';
@@ -13,7 +14,10 @@ part 'transcript_repository.g.dart';
 Future<TranscriptRepository> transcriptRepository(
     TranscriptRepositoryRef ref) async {
   final networkService = ref.watch(networkServiceProvider);
-  return TranscriptRepository(networkService.valueOrNull?.client ?? Dio());
+  return TranscriptRepository(networkService.valueOrNull?.client ?? Dio(),
+      getSessionCookies: () async {
+    return await ref.read(sessionProvider.future);
+  });
 }
 
 @Riverpod(keepAlive: true)
@@ -27,8 +31,9 @@ Future<Transcript?> transcript(TranscriptRef ref) async {
 class TranscriptRepository {
   final Dio _dio;
   final Box _transcriptBox;
+  final Future<Map<String, dynamic>?> Function() getSessionCookies;
 
-  TranscriptRepository(this._dio)
+  TranscriptRepository(this._dio, {required this.getSessionCookies})
       : _transcriptBox = Hive.box(StorageConstants.boxTranscript);
 
   /// Gets cached transcript from local storage.
@@ -59,8 +64,7 @@ class TranscriptRepository {
   /// Internal method to fetch from network and update cache.
   Future<Transcript?> _fetchAndCache() async {
     try {
-      final authBox = Hive.box(StorageConstants.boxAuth);
-      final cookies = authBox.get(StorageConstants.keyAuthCookies);
+      final cookies = await getSessionCookies();
 
       if (cookies == null) {
         // Return cached if available, null otherwise
@@ -70,7 +74,7 @@ class TranscriptRepository {
       final response = await _dio.post(
         '',
         data: {
-          ApiConstants.action: 'get_transcript',
+          ApiConstants.action: ApiConstants.actionGetTranscript,
           ApiConstants.cookies: cookies,
         },
       );

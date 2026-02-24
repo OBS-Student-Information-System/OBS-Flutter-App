@@ -38,6 +38,18 @@ class AuthLocalDataSource {
     }
   }
 
+  /// Get GPA
+  String? getGpa() {
+    try {
+      if (!_authBox.isOpen) return null;
+      return _authBox.get(StorageConstants.keyStudentGpa) as String?;
+    } catch (e, st) {
+      AppLogger.w(LogTag.cache, 'Failed to read GPA (non-critical)',
+          error: e, stackTrace: st);
+      return null;
+    }
+  }
+
   /// Get User Entity
   UserEntity? getUser() {
     try {

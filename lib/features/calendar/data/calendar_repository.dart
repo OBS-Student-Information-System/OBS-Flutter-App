@@ -10,6 +10,8 @@ import '../domain/mappers/calendar_mapper.dart';
 import '../../../../core/constants/api_constants.dart';
 import '../../../../core/constants/storage_constants.dart';
 
+import '../../../../core/providers/session_provider.dart';
+
 part 'calendar_repository.g.dart';
 
 @Riverpod(keepAlive: true)
@@ -21,15 +23,19 @@ Future<List<CalendarEntity>> academicCalendar(AcademicCalendarRef ref) async {
 @Riverpod(keepAlive: true)
 CalendarRepository calendarRepository(CalendarRepositoryRef ref) {
   final networkService = ref.watch(networkServiceProvider);
-  return CalendarRepository(networkService.valueOrNull?.client ?? Dio());
+  return CalendarRepository(networkService.valueOrNull?.client ?? Dio(),
+      getSessionCookies: () async {
+    return await ref.read(sessionProvider.future);
+  });
 }
 
 /// Repository for academic calendar data with offline caching support.
 class CalendarRepository {
   final Dio _dio;
   final Box<CalendarEntity> _box;
+  final Future<Map<String, dynamic>?> Function() getSessionCookies;
 
-  CalendarRepository(this._dio)
+  CalendarRepository(this._dio, {required this.getSessionCookies})
       : _box = Hive.box<CalendarEntity>(StorageConstants.boxCalendar);
 
   /// Fetches academic calendar from backend with offline fallback.
@@ -49,8 +55,7 @@ class CalendarRepository {
   /// Internal method to fetch and update cache
   Future<List<CalendarEntity>> _fetchAndCache() async {
     try {
-      final authBox = Hive.box(StorageConstants.boxAuth);
-      final cookies = authBox.get(StorageConstants.keyAuthCookies);
+      final cookies = await getSessionCookies();
 
       if (cookies == null) {
         // If no session, try to return cache or rethrow
@@ -59,12 +64,12 @@ class CalendarRepository {
       }
 
       final response = await _dio.post('/', data: {
-        ApiConstants.action: 'get_academic_calendar',
+        ApiConstants.action: ApiConstants.actionGetCalendar,
         ApiConstants.cookies: cookies,
       });
 
-      if (response.data['status'] == 'success') {
-        final List<dynamic> data = response.data['data'];
+      if (response.data[ApiConstants.status] == ApiConstants.statusSuccess) {
+        final List<dynamic> data = response.data[ApiConstants.data];
 
         // Parse DTOs and map to Domain Entities
         final entries =
@@ -75,7 +80,7 @@ class CalendarRepository {
 
         return entries;
       } else {
-        throw Exception(response.data['message']);
+        throw Exception(response.data[ApiConstants.message]);
       }
     } catch (e, st) {
       AppLogger.e(LogTag.calendar, 'Calendar fetch failed',

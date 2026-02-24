@@ -6,7 +6,7 @@ part of 'theme_mode_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$appThemeModeHash() => r'a8fdb54743facf9a37b2e9b55e45b19f1cbf0a91';
+String _$appThemeModeHash() => r'c31a3326887049233db640670182fa678945f4aa';
 
 /// See also [AppThemeMode].
 @ProviderFor(AppThemeMode)

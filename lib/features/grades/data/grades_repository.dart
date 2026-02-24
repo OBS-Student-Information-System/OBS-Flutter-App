@@ -12,6 +12,8 @@ import '../data/models/grade_dto.dart';
 import '../data/datasources/grades_local_datasource.dart';
 import '../../../core/constants/api_constants.dart';
 import '../../../core/constants/storage_constants.dart';
+import '../../../../core/providers/session_provider.dart';
+import '../../auth/data/repositories/auth_repository.dart';
 
 part 'grades_repository.g.dart';
 
@@ -21,14 +23,32 @@ IGradesRepository gradesRepository(GradesRepositoryRef ref) {
   final gradesBox = Hive.box<Grade>(StorageConstants.boxGrade);
   final localDataSource = GradesLocalDataSource(gradesBox);
 
-  return GradesRepository(networkService.client, localDataSource);
+  return GradesRepository(networkService.client, localDataSource,
+      getSessionCookies: () async {
+    return await ref.read(sessionProvider.future);
+  }, getGpaCallback: () {
+    final authRepo = ref.read(authRepositoryProvider).valueOrNull;
+    return authRepo?.getGpa();
+  }, saveGpaCallback: (gpa) async {
+    final authRepo = await ref.read(authRepositoryProvider.future);
+    await authRepo.saveGpa(gpa);
+  });
 }
 
 class GradesRepository implements IGradesRepository {
   final Dio _dio;
   final GradesLocalDataSource _localDataSource;
+  final Future<Map<String, dynamic>?> Function() getSessionCookies;
+  final String? Function() getGpaCallback;
+  final Future<void> Function(String gpa) saveGpaCallback;
 
-  GradesRepository(this._dio, this._localDataSource);
+  GradesRepository(
+    this._dio,
+    this._localDataSource, {
+    required this.getSessionCookies,
+    required this.getGpaCallback,
+    required this.saveGpaCallback,
+  });
 
   @override
   Stream<List<GradeEntity>> getGradesStream({String? termId}) async* {
@@ -39,9 +59,8 @@ class GradesRepository implements IGradesRepository {
     }
 
     try {
-      // 2. Fetch Fresh Data
-      final authBox = Hive.box(StorageConstants.boxAuth);
-      final cookies = authBox.get(StorageConstants.keyAuthCookies);
+      // 2. Fetch Fresh Data via abstracted session provider
+      final cookies = await getSessionCookies();
 
       if (cookies == null) {
         if (cachedGrades.isEmpty) throw Exception("Oturum bulunamadı");
@@ -80,7 +99,7 @@ class GradesRepository implements IGradesRepository {
           if (data.containsKey('gpa') &&
               data['gpa'] != null &&
               data['gpa'] != '0.00') {
-            await authBox.put(StorageConstants.keyStudentGpa, data['gpa']);
+            await saveGpaCallback(data['gpa'].toString());
           }
 
           // Mark new grades logic
@@ -127,8 +146,7 @@ class GradesRepository implements IGradesRepository {
   @override
   Future<List<Map<String, String>>> fetchAvailableTerms() async {
     try {
-      final authBox = Hive.box(StorageConstants.boxAuth);
-      final cookies = authBox.get(StorageConstants.keyAuthCookies);
+      final cookies = await getSessionCookies();
 
       if (cookies == null) {
         return [];
@@ -176,12 +194,7 @@ class GradesRepository implements IGradesRepository {
 
   @override
   String? getCumulativeGpa() {
-    // Access authBox synchronously as it is usually open
-    if (Hive.isBoxOpen(StorageConstants.boxAuth)) {
-      return Hive.box(StorageConstants.boxAuth)
-          .get(StorageConstants.keyStudentGpa) as String?;
-    }
-    return null;
+    return getGpaCallback();
   }
 
   @override
