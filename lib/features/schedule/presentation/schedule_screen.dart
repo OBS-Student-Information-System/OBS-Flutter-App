@@ -129,115 +129,135 @@ class _LessonCard extends StatelessWidget {
     final isCurrent = isToday && lesson.isCurrent;
     final isPast = isToday && lesson.isPast;
 
-    final accentColor =
-        isPractice ? theme.appColors.success : theme.colorScheme.primary;
-    final opacity = isPast ? 0.5 : 1.0;
+    // Apply alpha to colors directly instead of using Opacity widget
+    // (Opacity triggers expensive GPU saveLayer per frame)
+    final accentColor = isPast
+        ? (isPractice ? theme.appColors.success : theme.colorScheme.primary)
+            .withValues(alpha: 0.5)
+        : (isPractice ? theme.appColors.success : theme.colorScheme.primary);
+    final cardColor = isPast
+        ? (theme.cardTheme.color ?? theme.colorScheme.surface)
+            .withValues(alpha: 0.5)
+        : (theme.cardTheme.color ?? theme.colorScheme.surface);
+    final primaryTextColor = isPast
+        ? theme.colorScheme.onSurface.withValues(alpha: 0.5)
+        : theme.colorScheme.onSurface;
+    final secondaryTextColor = isPast
+        ? theme.appColors.textSecondary.withValues(alpha: 0.5)
+        : theme.appColors.textSecondary;
+    final disabledTextColor = isPast
+        ? theme.appColors.textDisabled.withValues(alpha: 0.5)
+        : theme.appColors.textDisabled;
 
-    return Opacity(
-      opacity: opacity,
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 12),
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: theme.cardTheme.color ?? theme.colorScheme.surface,
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: [
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: cardColor,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          if (!isPast)
             BoxShadow(
               color: theme.shadowColor.withValues(alpha: 0.05),
               blurRadius: isCurrent ? 12 : 8,
               offset: const Offset(0, 2),
             ),
-          ],
-          border: isCurrent
-              ? Border.all(
-                  color:
-                      theme.colorScheme.tertiary, // clr_accent (orange/warning)
-                  width: 2,
-                )
-              : Border(
-                  left: BorderSide(color: accentColor, width: 4),
-                ),
-        ),
-        child: Stack(
-          children: [
-            Row(
-              children: [
-                // Time
-                SizedBox(
-                  width: 50,
-                  child: Text(
-                    lesson.time.split('-')[0],
-                    style: const TextStyle(
-                        fontWeight: FontWeight.bold, fontSize: 16),
-                  ),
-                ),
-                const SizedBox(width: 12),
-
-                // Details
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        lesson.name,
-                        style: const TextStyle(
-                            fontWeight: FontWeight.bold, fontSize: 15),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          Icon(Icons.location_on,
-                              size: 14, color: theme.colorScheme.secondary),
-                          const SizedBox(width: 4),
-                          Expanded(
-                            child: Text(
-                              lesson.location,
-                              style: TextStyle(
-                                  fontSize: 13,
-                                  color: theme.appColors.textSecondary),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ],
-                      ),
-                      Text(
-                        lesson.lecturer,
-                        style: TextStyle(
-                            fontSize: 11,
-                            color: theme.appColors.textDisabled,
-                            fontStyle: FontStyle.italic),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            // "NOW" Badge for current lesson
-            if (isCurrent)
-              Positioned(
-                top: -4,
-                right: -4,
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.tertiary, // clr_accent
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text(
-                    l10n.nowBadge,
-                    style: TextStyle(
-                      color: theme.colorScheme.onTertiary,
-                      fontSize: 10,
+        ],
+        border: isCurrent
+            ? Border.all(
+                color:
+                    theme.colorScheme.tertiary, // clr_accent (orange/warning)
+                width: 2,
+              )
+            : Border(
+                left: BorderSide(color: accentColor, width: 4),
+              ),
+      ),
+      child: Stack(
+        children: [
+          Row(
+            children: [
+              // Time
+              SizedBox(
+                width: 50,
+                child: Text(
+                  lesson.time.split('-')[0],
+                  style: TextStyle(
                       fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                      color: primaryTextColor),
+                ),
+              ),
+              const SizedBox(width: 12),
+
+              // Details
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      lesson.name,
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 15,
+                          color: primaryTextColor),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        Icon(Icons.location_on,
+                            size: 14,
+                            color: isPast
+                                ? theme.colorScheme.secondary
+                                    .withValues(alpha: 0.5)
+                                : theme.colorScheme.secondary),
+                        const SizedBox(width: 4),
+                        Expanded(
+                          child: Text(
+                            lesson.location,
+                            style: TextStyle(
+                                fontSize: 13, color: secondaryTextColor),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Text(
+                      lesson.lecturer,
+                      style: TextStyle(
+                          fontSize: 11,
+                          color: disabledTextColor,
+                          fontStyle: FontStyle.italic),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          // "NOW" Badge for current lesson
+          if (isCurrent)
+            Positioned(
+              top: -4,
+              right: -4,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.tertiary, // clr_accent
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  l10n.nowBadge,
+                  style: TextStyle(
+                    color: theme.colorScheme.onTertiary,
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
-          ],
-        ),
+            ),
+        ],
       ),
     );
   }
