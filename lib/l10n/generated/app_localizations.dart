@@ -295,6 +295,438 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Takvim yüklenemedi: {error}'**
   String calendarError(String error);
+
+  /// No description provided for @captchaFormatError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Captcha verisi hatalı formatta geldi'**
+  String get captchaFormatError;
+
+  /// No description provided for @captchaLoadError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Captcha yüklenemedi: {error}'**
+  String captchaLoadError(String error);
+
+  /// No description provided for @captchaWaitMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Lütfen captcha yüklenmesini bekleyin'**
+  String get captchaWaitMessage;
+
+  /// No description provided for @changeThemeTooltip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tema Değiştir'**
+  String get changeThemeTooltip;
+
+  /// No description provided for @errorWithDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hata: {error}'**
+  String errorWithDetail(String error);
+
+  /// No description provided for @retryButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar Dene'**
+  String get retryButton;
+
+  /// No description provided for @retryLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar'**
+  String get retryLabel;
+
+  /// No description provided for @configError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yapılandırma Hatası: {error}'**
+  String configError(String error);
+
+  /// No description provided for @networkFailureMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnternet bağlantınızı kontrol edin'**
+  String get networkFailureMessage;
+
+  /// No description provided for @authFailureMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturum süresi doldu'**
+  String get authFailureMessage;
+
+  /// No description provided for @cacheFailureMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Veri okuma hatası'**
+  String get cacheFailureMessage;
+
+  /// No description provided for @greetingMorning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günaydın'**
+  String get greetingMorning;
+
+  /// No description provided for @greetingAfternoon.
+  ///
+  /// In tr, this message translates to:
+  /// **'İyi Günler'**
+  String get greetingAfternoon;
+
+  /// No description provided for @greetingEvening.
+  ///
+  /// In tr, this message translates to:
+  /// **'İyi Akşamlar'**
+  String get greetingEvening;
+
+  /// No description provided for @greetingNight.
+  ///
+  /// In tr, this message translates to:
+  /// **'İyi Geceler'**
+  String get greetingNight;
+
+  /// No description provided for @loadingText.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yükleniyor...'**
+  String get loadingText;
+
+  /// No description provided for @helloFallback.
+  ///
+  /// In tr, this message translates to:
+  /// **'Merhaba'**
+  String get helloFallback;
+
+  /// No description provided for @logoutButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çıkış Yap'**
+  String get logoutButton;
+
+  /// No description provided for @studentFallbackName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenci'**
+  String get studentFallbackName;
+
+  /// No description provided for @currentLessonTag.
+  ///
+  /// In tr, this message translates to:
+  /// **'ŞU ANKİ DERS'**
+  String get currentLessonTag;
+
+  /// No description provided for @nextLessonTag.
+  ///
+  /// In tr, this message translates to:
+  /// **'SIRADAKİ DERS'**
+  String get nextLessonTag;
+
+  /// No description provided for @viewScheduleCta.
+  ///
+  /// In tr, this message translates to:
+  /// **'Programı Gör →'**
+  String get viewScheduleCta;
+
+  /// No description provided for @dailyMenuTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'GÜNÜN MENÜSÜ'**
+  String get dailyMenuTitle;
+
+  /// No description provided for @calorieLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'{calorie} Kalori'**
+  String calorieLabel(int calorie);
+
+  /// No description provided for @freeTimeTag.
+  ///
+  /// In tr, this message translates to:
+  /// **'KEYFİNE BAK'**
+  String get freeTimeTag;
+
+  /// No description provided for @classesOverTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dersler Bitti! 🎉'**
+  String get classesOverTitle;
+
+  /// No description provided for @freeTimeSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şimdilik yapacak bir şey yok. İyi dinlenmeler!'**
+  String get freeTimeSubtitle;
+
+  /// No description provided for @foodMenuTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yemek Menüsü'**
+  String get foodMenuTitle;
+
+  /// No description provided for @noFoodService.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün yemek hizmeti yok'**
+  String get noFoodService;
+
+  /// No description provided for @academicCalendarWidget.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akademik Takvim'**
+  String get academicCalendarWidget;
+
+  /// No description provided for @toFinalsLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Finallere'**
+  String get toFinalsLabel;
+
+  /// No description provided for @daysRemaining.
+  ///
+  /// In tr, this message translates to:
+  /// **'{days} Gün'**
+  String daysRemaining(String days);
+
+  /// No description provided for @remainingLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'kaldı'**
+  String get remainingLabel;
+
+  /// No description provided for @gradesWidgetTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Notlar'**
+  String get gradesWidgetTitle;
+
+  /// No description provided for @agnoLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'AGNO'**
+  String get agnoLabel;
+
+  /// No description provided for @noAgnoInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'AGNO Bilgisi Yok'**
+  String get noAgnoInfo;
+
+  /// No description provided for @allGradesCta.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm Notlar'**
+  String get allGradesCta;
+
+  /// No description provided for @otherModulesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Diğer Modüller'**
+  String get otherModulesTitle;
+
+  /// No description provided for @transcriptLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Transkript'**
+  String get transcriptLabel;
+
+  /// No description provided for @examCalendarLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınav\nTakvimi'**
+  String get examCalendarLabel;
+
+  /// No description provided for @departmentScheduleLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bölüm\nProgramı'**
+  String get departmentScheduleLabel;
+
+  /// No description provided for @termAverageLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dönem\nOrtalama'**
+  String get termAverageLabel;
+
+  /// No description provided for @comingSoonMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu özellik yakında eklenecek ✨'**
+  String get comingSoonMessage;
+
+  /// No description provided for @scheduleTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders Programı'**
+  String get scheduleTitle;
+
+  /// No description provided for @dayMon.
+  ///
+  /// In tr, this message translates to:
+  /// **'PZT'**
+  String get dayMon;
+
+  /// No description provided for @dayTue.
+  ///
+  /// In tr, this message translates to:
+  /// **'SAL'**
+  String get dayTue;
+
+  /// No description provided for @dayWed.
+  ///
+  /// In tr, this message translates to:
+  /// **'ÇAR'**
+  String get dayWed;
+
+  /// No description provided for @dayThu.
+  ///
+  /// In tr, this message translates to:
+  /// **'PER'**
+  String get dayThu;
+
+  /// No description provided for @dayFri.
+  ///
+  /// In tr, this message translates to:
+  /// **'CUM'**
+  String get dayFri;
+
+  /// No description provided for @noClassToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün ders yok, keyfine bak!'**
+  String get noClassToday;
+
+  /// No description provided for @nowBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'ŞİMDİ'**
+  String get nowBadge;
+
+  /// No description provided for @transcriptTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Transkript'**
+  String get transcriptTitle;
+
+  /// No description provided for @transcriptNotFound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Transkript bulunamadı'**
+  String get transcriptNotFound;
+
+  /// No description provided for @transcriptRefreshFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Transkript yenilenemedi'**
+  String get transcriptRefreshFailed;
+
+  /// No description provided for @transcriptLoading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Transkript yükleniyor...'**
+  String get transcriptLoading;
+
+  /// No description provided for @refreshTooltip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yenile'**
+  String get refreshTooltip;
+
+  /// No description provided for @pdfNotFound.
+  ///
+  /// In tr, this message translates to:
+  /// **'PDF dosyası bulunamadı'**
+  String get pdfNotFound;
+
+  /// No description provided for @midtermAbbr.
+  ///
+  /// In tr, this message translates to:
+  /// **'V'**
+  String get midtermAbbr;
+
+  /// No description provided for @finalAbbr.
+  ///
+  /// In tr, this message translates to:
+  /// **'F'**
+  String get finalAbbr;
+
+  /// No description provided for @makeupAbbr.
+  ///
+  /// In tr, this message translates to:
+  /// **'B'**
+  String get makeupAbbr;
+
+  /// No description provided for @monthJan.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oca'**
+  String get monthJan;
+
+  /// No description provided for @monthFeb.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şub'**
+  String get monthFeb;
+
+  /// No description provided for @monthMar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mar'**
+  String get monthMar;
+
+  /// No description provided for @monthApr.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nis'**
+  String get monthApr;
+
+  /// No description provided for @monthMay.
+  ///
+  /// In tr, this message translates to:
+  /// **'May'**
+  String get monthMay;
+
+  /// No description provided for @monthJun.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haz'**
+  String get monthJun;
+
+  /// No description provided for @monthJul.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tem'**
+  String get monthJul;
+
+  /// No description provided for @monthAug.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ağu'**
+  String get monthAug;
+
+  /// No description provided for @monthSep.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eyl'**
+  String get monthSep;
+
+  /// No description provided for @monthOct.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekim'**
+  String get monthOct;
+
+  /// No description provided for @monthNov.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kas'**
+  String get monthNov;
+
+  /// No description provided for @monthDec.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ara'**
+  String get monthDec;
 }
 
 class _AppLocalizationsDelegate

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../application/dashboard_provider.dart';
 import 'widgets/profile_header.dart';
@@ -71,7 +72,9 @@ class HomeScreen extends ConsumerWidget {
                 ),
               ),
               error: (err, stack) => SliverToBoxAdapter(
-                child: Center(child: Text("Hata: $err")),
+                child: Center(
+                    child: Text(AppLocalizations.of(context)!
+                        .errorWithDetail(err.toString()))),
               ),
             ),
 

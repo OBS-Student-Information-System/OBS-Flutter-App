@@ -33,7 +33,7 @@ class GradesScreen extends ConsumerWidget {
               content: Text(next.error.toString()),
               backgroundColor: Colors.red,
               action: SnackBarAction(
-                label: 'Tekrar',
+                label: l10n.retryLabel,
                 textColor: Colors.white,
                 onPressed: () =>
                     ref.read(gradesControllerProvider.notifier).refreshGrades(),
@@ -179,13 +179,13 @@ class GradesScreen extends ConsumerWidget {
                     const Icon(Icons.error_outline,
                         size: 48, color: Colors.red),
                     const SizedBox(height: 16),
-                    Text('Bir hata oluştu: $error'),
+                    Text(l10n.errorWithDetail(error.toString())),
                     const SizedBox(height: 16),
                     ElevatedButton(
                       onPressed: () => ref
                           .read(gradesControllerProvider.notifier)
                           .refreshGrades(),
-                      child: const Text('Tekrar Dene'),
+                      child: Text(l10n.retryButton),
                     ),
                   ],
                 ),

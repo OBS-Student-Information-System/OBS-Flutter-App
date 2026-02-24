@@ -11,12 +11,15 @@ part 'dashboard_provider.g.dart';
 
 enum DashboardContext { lesson, food, free }
 
+/// Greeting type for l10n-safe greeting in UI.
+enum GreetingType { morning, afternoon, evening, night }
+
 class DashboardMetrics {
   final DashboardContext context;
   final ScheduleLesson? nextLesson;
   final FoodMenu? dailyMenu;
   final GradeEntity? latestGrade;
-  final String greeting;
+  final GreetingType greeting;
   final String? studentName;
   final String? gpa;
   final bool
@@ -38,7 +41,7 @@ class DashboardMetrics {
     ScheduleLesson? nextLesson,
     FoodMenu? dailyMenu,
     GradeEntity? latestGrade,
-    String? greeting,
+    GreetingType? greeting,
     String? studentName,
     String? gpa,
     bool? isFresh,
@@ -226,16 +229,16 @@ class DashboardMetricsNotifier extends _$DashboardMetricsNotifier {
       }
     }
 
-    // Greeting
-    String greeting = "İyi Günler";
+    // Greeting (enum-based for l10n mapping in UI)
+    GreetingType greeting = GreetingType.afternoon;
     if (hour < 6) {
-      greeting = "İyi Geceler";
-    } else if (hour > 12 && hour < 17) {
-      greeting = "İyi Günler";
+      greeting = GreetingType.night;
     } else if (hour < 12) {
-      greeting = "Günaydın";
-    } else if (hour > 17) {
-      greeting = "İyi Akşamlar";
+      greeting = GreetingType.morning;
+    } else if (hour >= 12 && hour < 17) {
+      greeting = GreetingType.afternoon;
+    } else {
+      greeting = GreetingType.evening;
     }
 
     // Latest Grade

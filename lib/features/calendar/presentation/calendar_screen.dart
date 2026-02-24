@@ -150,7 +150,7 @@ class _TimelineItem extends StatelessWidget {
           child: Column(
             children: [
               Text(
-                _formatDateShort(entry.startDateTime),
+                _formatDateShort(entry.startDateTime, l10n),
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
@@ -258,23 +258,22 @@ class _TimelineItem extends StatelessWidget {
     );
   }
 
-  String _formatDateShort(DateTime? date) {
+  String _formatDateShort(DateTime? date, AppLocalizations l10n) {
     if (date == null) return '';
-    // TODO: Use L10n for months
-    const months = [
+    final months = [
       '',
-      'Oca',
-      'Şub',
-      'Mar',
-      'Nis',
-      'May',
-      'Haz',
-      'Tem',
-      'Ağu',
-      'Eyl',
-      'Ekim',
-      'Kas',
-      'Ara'
+      l10n.monthJan,
+      l10n.monthFeb,
+      l10n.monthMar,
+      l10n.monthApr,
+      l10n.monthMay,
+      l10n.monthJun,
+      l10n.monthJul,
+      l10n.monthAug,
+      l10n.monthSep,
+      l10n.monthOct,
+      l10n.monthNov,
+      l10n.monthDec
     ];
     return '${date.day}\n${months[date.month]}';
   }

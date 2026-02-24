@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../core/theme/theme_generator.dart';
 import '../../application/dashboard_provider.dart';
 import '../../../schedule/domain/schedule_model.dart';
@@ -54,6 +55,7 @@ class _LessonHero extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
     final bgGradient = isCurrent
         ? LinearGradient(
@@ -73,7 +75,7 @@ class _LessonHero extends StatelessWidget {
             end: Alignment.bottomRight,
           );
 
-    final statusText = isCurrent ? "ŞU ANKİ DERS" : "SIRADAKİ DERS";
+    final statusText = isCurrent ? l10n.currentLessonTag : l10n.nextLessonTag;
 
     return GestureDetector(
       onTap: () => Navigator.push(
@@ -173,7 +175,7 @@ class _LessonHero extends StatelessWidget {
                     ),
                     // CTA
                     Text(
-                      "Programı Gör →",
+                      l10n.viewScheduleCta,
                       style: theme.textTheme.labelMedium?.copyWith(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
@@ -198,6 +200,7 @@ class _FoodHero extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final appColors = theme.appColors;
+    final l10n = AppLocalizations.of(context)!;
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
@@ -226,7 +229,7 @@ class _FoodHero extends StatelessWidget {
               const Icon(Icons.restaurant, color: Colors.white, size: 20),
               const SizedBox(width: 8),
               Text(
-                "GÜNÜN MENÜSÜ",
+                l10n.dailyMenuTitle,
                 style: theme.textTheme.labelSmall?.copyWith(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
@@ -259,7 +262,7 @@ class _FoodHero extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
-              "${menu.calorie} Kalori",
+              l10n.calorieLabel(menu.calorie),
               style: theme.textTheme.bodySmall?.copyWith(color: Colors.white),
             ),
           ),
@@ -276,6 +279,7 @@ class _FreeHero extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
     // Fallback if really no lessons are found (e.g. Weekend and no data for Monday)
     return GestureDetector(
@@ -297,7 +301,7 @@ class _FreeHero extends StatelessWidget {
                 Icon(Icons.weekend, color: colorScheme.primary, size: 20),
                 const SizedBox(width: 8),
                 Text(
-                  "KEYFİNE BAK",
+                  l10n.freeTimeTag,
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: colorScheme.primary,
                     fontWeight: FontWeight.bold,
@@ -307,7 +311,7 @@ class _FreeHero extends StatelessWidget {
             ),
             const Spacer(),
             Text(
-              "Dersler Bitti! 🎉",
+              l10n.classesOverTitle,
               style: theme.textTheme.headlineSmall?.copyWith(
                 color: colorScheme.onSurface,
                 fontWeight: FontWeight.bold,
@@ -318,13 +322,13 @@ class _FreeHero extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "Şimdilik yapacak bir şey yok. İyi dinlenmeler!",
+                  l10n.freeTimeSubtitle,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.appColors.textSecondary,
                   ),
                 ),
                 Text(
-                  "Programı Gör →",
+                  l10n.viewScheduleCta,
                   style: theme.textTheme.labelMedium?.copyWith(
                     color: colorScheme.primary,
                     fontWeight: FontWeight.bold,

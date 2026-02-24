@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/providers/theme_mode_provider.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 
 class ThemeSelector extends ConsumerWidget {
   const ThemeSelector({super.key});
@@ -56,7 +57,7 @@ class ThemeSelector extends ConsumerWidget {
                 .setThemeMode(ThemeMode.system);
           }
         },
-        tooltip: 'Change Theme',
+        tooltip: AppLocalizations.of(context)!.changeThemeTooltip,
       ),
     );
   }

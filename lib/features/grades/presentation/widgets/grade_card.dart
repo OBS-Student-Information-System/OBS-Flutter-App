@@ -140,22 +140,23 @@ class _GradeCardState extends State<GradeCard> {
 
   /// Build grade summary for collapsed state (V: 60 • F: 80 • B: --)
   String _buildGradeSummary() {
+    final l10n = AppLocalizations.of(context)!;
     final parts = <String>[];
 
     if (widget.grade.midterm != null) {
-      parts.add('V: ${widget.grade.midterm}');
+      parts.add('${l10n.midtermAbbr}: ${widget.grade.midterm}');
     } else {
-      parts.add('V: --');
+      parts.add('${l10n.midtermAbbr}: --');
     }
 
     if (widget.grade.finalExam != null) {
-      parts.add('F: ${widget.grade.finalExam}');
+      parts.add('${l10n.finalAbbr}: ${widget.grade.finalExam}');
     } else {
-      parts.add('F: --');
+      parts.add('${l10n.finalAbbr}: --');
     }
 
     if (widget.grade.makeup != null) {
-      parts.add('B: ${widget.grade.makeup}');
+      parts.add('${l10n.makeupAbbr}: ${widget.grade.makeup}');
     }
 
     return parts.join(' • ');

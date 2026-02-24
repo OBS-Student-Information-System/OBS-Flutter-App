@@ -66,7 +66,9 @@ class MyApp extends ConsumerWidget {
       error: (error, stack) => MaterialApp(
         home: Scaffold(
           body: Center(
-            child: Text('Config Error: $error'),
+            // TODO: L10n is not available before MaterialApp builds.
+            // Using a neutral English fallback here.
+            child: Text('Configuration Error: $error'),
           ),
         ),
       ),

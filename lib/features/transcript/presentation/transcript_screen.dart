@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:printing/printing.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import '../data/transcript_repository.dart';
 
 class TranscriptScreen extends ConsumerStatefulWidget {
@@ -39,15 +40,19 @@ class _TranscriptScreenState extends ConsumerState<TranscriptScreen> {
           _isLoading = false;
         });
       } else {
-        setState(() {
-          _errorMessage = 'Transkript bulunamadı';
-          _isLoading = false;
-        });
+        if (mounted) {
+          final l10n = AppLocalizations.of(context)!;
+          setState(() {
+            _errorMessage = l10n.transcriptNotFound;
+            _isLoading = false;
+          });
+        }
       }
     } catch (e) {
       if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
         setState(() {
-          _errorMessage = 'Hata: $e';
+          _errorMessage = l10n.errorWithDetail(e.toString());
           _isLoading = false;
         });
       }
@@ -70,15 +75,19 @@ class _TranscriptScreenState extends ConsumerState<TranscriptScreen> {
           _isLoading = false;
         });
       } else {
-        setState(() {
-          _errorMessage = 'Transkript yenilenemedi';
-          _isLoading = false;
-        });
+        if (mounted) {
+          final l10n = AppLocalizations.of(context)!;
+          setState(() {
+            _errorMessage = l10n.transcriptRefreshFailed;
+            _isLoading = false;
+          });
+        }
       }
     } catch (e) {
       if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
         setState(() {
-          _errorMessage = 'Hata: $e';
+          _errorMessage = l10n.errorWithDetail(e.toString());
           _isLoading = false;
         });
       }
@@ -88,11 +97,12 @@ class _TranscriptScreenState extends ConsumerState<TranscriptScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: theme.colorScheme.surface,
       appBar: AppBar(
-        title: const Text('Transkript'),
+        title: Text(l10n.transcriptTitle),
         backgroundColor: theme.colorScheme.primary,
         foregroundColor: theme.colorScheme.onPrimary,
         elevation: 0,
@@ -101,23 +111,23 @@ class _TranscriptScreenState extends ConsumerState<TranscriptScreen> {
             IconButton(
               icon: const Icon(Icons.refresh),
               onPressed: _refreshTranscript,
-              tooltip: 'Yenile',
+              tooltip: l10n.refreshTooltip,
             ),
         ],
       ),
-      body: _buildBody(theme),
+      body: _buildBody(theme, l10n),
     );
   }
 
-  Widget _buildBody(ThemeData theme) {
+  Widget _buildBody(ThemeData theme, AppLocalizations l10n) {
     if (_isLoading) {
-      return const Center(
+      return Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            CircularProgressIndicator(),
-            SizedBox(height: 16),
-            Text('Transkript yükleniyor...'),
+            const CircularProgressIndicator(),
+            const SizedBox(height: 16),
+            Text(l10n.transcriptLoading),
           ],
         ),
       );
@@ -142,7 +152,7 @@ class _TranscriptScreenState extends ConsumerState<TranscriptScreen> {
             const SizedBox(height: 16),
             ElevatedButton(
               onPressed: _loadTranscript,
-              child: const Text('Tekrar Dene'),
+              child: Text(l10n.retryButton),
             ),
           ],
         ),
@@ -150,8 +160,8 @@ class _TranscriptScreenState extends ConsumerState<TranscriptScreen> {
     }
 
     if (_pdfBytes == null) {
-      return const Center(
-        child: Text('PDF dosyası bulunamadı'),
+      return Center(
+        child: Text(l10n.pdfNotFound),
       );
     }
 

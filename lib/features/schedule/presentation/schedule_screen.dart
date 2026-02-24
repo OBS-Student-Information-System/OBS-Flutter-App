@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import '../data/schedule_repository.dart';
 import '../../../../core/theme/theme_generator.dart';
 import '../domain/schedule_model.dart';
@@ -15,7 +16,6 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final List<String> _days = ['1', '2', '3', '4', '5']; // Mon-Fri
-  final List<String> _dayNames = ['PZT', 'SAL', 'ÇAR', 'PER', 'CUM'];
 
   @override
   void initState() {
@@ -37,18 +37,21 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen>
     super.dispose();
   }
 
+  List<String> _dayNames(AppLocalizations l10n) =>
+      [l10n.dayMon, l10n.dayTue, l10n.dayWed, l10n.dayThu, l10n.dayFri];
+
   @override
   Widget build(BuildContext context) {
     final scheduleAsync = ref.watch(scheduleProvider);
     final theme = Theme.of(context);
-    // final isDark = theme.brightness == Brightness.dark; // Unused for now
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Ders Programı'),
+        title: Text(l10n.scheduleTitle),
         bottom: TabBar(
           controller: _tabController,
-          tabs: _dayNames.map((day) => Tab(text: day)).toList(),
+          tabs: _dayNames(l10n).map((day) => Tab(text: day)).toList(),
           indicatorColor: Colors.white,
           labelColor: Colors.white,
           unselectedLabelColor: Colors.white70,
@@ -56,14 +59,15 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen>
       ),
       body: scheduleAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, stack) => Center(child: Text('Hata: $err')),
+        error: (err, stack) =>
+            Center(child: Text(l10n.errorWithDetail(err.toString()))),
         data: (schedule) {
           return TabBarView(
             controller: _tabController,
             children: _days.map((dayKey) {
               final lessons = schedule[dayKey] ?? [];
               if (lessons.isEmpty) {
-                return _buildEmptyState(theme);
+                return _buildEmptyState(theme, l10n);
               }
               return ListView.builder(
                 padding: const EdgeInsets.all(16),
@@ -88,7 +92,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen>
     );
   }
 
-  Widget _buildEmptyState(ThemeData theme) {
+  Widget _buildEmptyState(ThemeData theme, AppLocalizations l10n) {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -98,7 +102,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen>
               color: theme.appColors.textDisabled.withValues(alpha: 0.3)),
           const SizedBox(height: 16),
           Text(
-            "Bugün ders yok, keyfine bak!",
+            l10n.noClassToday,
             style:
                 TextStyle(color: theme.appColors.textSecondary, fontSize: 16),
           ),
@@ -120,6 +124,7 @@ class _LessonCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
     final isPractice = lesson.isPractice;
     final isCurrent = isToday && lesson.isCurrent;
     final isPast = isToday && lesson.isPast;
@@ -209,7 +214,7 @@ class _LessonCard extends StatelessWidget {
                 ),
               ],
             ),
-            // "ŞİMDİ" Badge for current lesson
+            // "NOW" Badge for current lesson
             if (isCurrent)
               Positioned(
                 top: -4,
@@ -222,7 +227,7 @@ class _LessonCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    'ŞİMDİ',
+                    l10n.nowBadge,
                     style: TextStyle(
                       color: theme.colorScheme.onTertiary,
                       fontSize: 10,

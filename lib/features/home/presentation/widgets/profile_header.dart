@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../core/theme/theme_generator.dart';
 import '../../application/dashboard_provider.dart';
 import '../../../auth/presentation/controllers/auth_controller.dart';
@@ -15,6 +16,7 @@ class ProfileHeader extends ConsumerWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final appColors = theme.appColors;
+    final l10n = AppLocalizations.of(context)!;
 
     // Extract profile photo from auth state
     final profilePhoto = authState.valueOrNull?.profilePhoto;
@@ -31,7 +33,7 @@ class ProfileHeader extends ConsumerWidget {
               children: [
                 metricsAsync.when(
                   data: (metrics) => Text(
-                    "${metrics.greeting}, ${_cleanName(metrics.studentName)} 👋",
+                    "${_greetingText(l10n, metrics.greeting)}, ${_cleanName(l10n, metrics.studentName)} 👋",
                     style: theme.textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: colorScheme.primary,
@@ -40,13 +42,13 @@ class ProfileHeader extends ConsumerWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   loading: () => Text(
-                    "Yükleniyor...",
+                    l10n.loadingText,
                     style: theme.textTheme.titleLarge?.copyWith(
                       color: appColors.textSecondary,
                     ),
                   ),
                   error: (_, __) => Text(
-                    "Merhaba",
+                    l10n.helloFallback,
                     style: theme.textTheme.titleLarge,
                   ),
                 ),
@@ -94,7 +96,7 @@ class ProfileHeader extends ConsumerWidget {
                           ListTile(
                             leading:
                                 Icon(Icons.logout, color: colorScheme.error),
-                            title: Text('Çıkış Yap',
+                            title: Text(l10n.logoutButton,
                                 style: TextStyle(color: colorScheme.error)),
                             onTap: () {
                               Navigator.pop(context); // Close sheet
@@ -138,8 +140,22 @@ class ProfileHeader extends ConsumerWidget {
     );
   }
 
-  String _cleanName(String? name) {
-    if (name == null) return 'Öğrenci';
+  /// Map GreetingType enum to localized string.
+  String _greetingText(AppLocalizations l10n, GreetingType type) {
+    switch (type) {
+      case GreetingType.morning:
+        return l10n.greetingMorning;
+      case GreetingType.afternoon:
+        return l10n.greetingAfternoon;
+      case GreetingType.evening:
+        return l10n.greetingEvening;
+      case GreetingType.night:
+        return l10n.greetingNight;
+    }
+  }
+
+  String _cleanName(AppLocalizations l10n, String? name) {
+    if (name == null) return l10n.studentFallbackName;
     // Remove leading digits and hyphen: "230401010 - Ad Soyad" -> "Ad Soyad"
     final cleaned = name.replaceAll(RegExp(r'^\d+\s*-\s*'), '').trim();
     // Convert to Title Case (backend may return ALL CAPS)

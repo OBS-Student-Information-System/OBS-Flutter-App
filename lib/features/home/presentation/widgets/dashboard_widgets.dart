@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../core/theme/theme_generator.dart';
 import '../../../food/domain/food_menu.dart';
 import '../../../grades/presentation/grades_screen.dart';
@@ -57,6 +58,7 @@ class DiningMiniWidget extends StatelessWidget {
     final theme = Theme.of(context);
     final appColors = theme.appColors;
     final colorScheme = theme.colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return DashboardCard(
       child: Column(
@@ -68,7 +70,7 @@ class DiningMiniWidget extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  "Yemek Menüsü",
+                  l10n.foodMenuTitle,
                   style: theme.textTheme.labelMedium?.copyWith(
                     color: appColors.textSecondary,
                     fontWeight: FontWeight.bold,
@@ -102,7 +104,7 @@ class DiningMiniWidget extends StatelessWidget {
                   Icon(Icons.coffee, size: 32, color: appColors.textSecondary),
                   const SizedBox(height: 8),
                   Text(
-                    "Bugün yemek hizmeti yok",
+                    l10n.noFoodService,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: appColors.textSecondary,
                     ),
@@ -165,6 +167,7 @@ class CountdownWidget extends StatelessWidget {
     final theme = Theme.of(context);
     final appColors = theme.appColors;
     final colorScheme = theme.colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
     // Configured tertiary as accent in ThemeGenerator
     final accentColor = colorScheme.tertiary;
@@ -182,7 +185,7 @@ class CountdownWidget extends StatelessWidget {
               Icon(Icons.timer_outlined, size: 20, color: accentColor),
               const SizedBox(width: 8),
               Text(
-                "Akademik Takvim",
+                l10n.academicCalendarWidget,
                 style: theme.textTheme.labelMedium?.copyWith(
                   color: appColors.textSecondary,
                   fontWeight: FontWeight.bold,
@@ -195,19 +198,19 @@ class CountdownWidget extends StatelessWidget {
             text: TextSpan(
               children: [
                 TextSpan(
-                  text: "Finallere\n",
+                  text: "${l10n.toFinalsLabel}\n",
                   style: theme.textTheme.bodyMedium
                       ?.copyWith(color: colorScheme.onSurface),
                 ),
                 TextSpan(
-                  text: "XX Gün", // Mock Data
+                  text: l10n.daysRemaining("XX"), // Mock Data
                   style: theme.textTheme.titleLarge?.copyWith(
                     color: accentColor,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 TextSpan(
-                  text: "\nkaldı",
+                  text: "\n${l10n.remainingLabel}",
                   style: theme.textTheme.bodyMedium
                       ?.copyWith(color: colorScheme.onSurface),
                 ),
@@ -230,6 +233,7 @@ class GradeGlanceWidget extends StatelessWidget {
     final theme = Theme.of(context);
     final appColors = theme.appColors;
     final colorScheme = theme.colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return DashboardCard(
       onTap: () => Navigator.push(
@@ -243,7 +247,7 @@ class GradeGlanceWidget extends StatelessWidget {
               Icon(Icons.school_outlined, size: 20, color: colorScheme.primary),
               const SizedBox(width: 8),
               Text(
-                "Notlar",
+                l10n.gradesWidgetTitle,
                 style: theme.textTheme.labelMedium?.copyWith(
                   color: appColors.textSecondary,
                   fontWeight: FontWeight.bold,
@@ -257,7 +261,7 @@ class GradeGlanceWidget extends StatelessWidget {
                 Icon(Icons.star_rounded, size: 18, color: appColors.special),
                 const SizedBox(width: 4),
                 Text(
-                  "AGNO",
+                  l10n.agnoLabel,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: appColors.textSecondary,
                   ),
@@ -273,7 +277,7 @@ class GradeGlanceWidget extends StatelessWidget {
             ),
           ] else ...[
             Text(
-              "AGNO Bilgisi Yok",
+              l10n.noAgnoInfo,
               style: theme.textTheme.bodyMedium
                   ?.copyWith(color: appColors.textSecondary),
             ),
@@ -289,7 +293,7 @@ class GradeGlanceWidget extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  "Tüm Notlar",
+                  l10n.allGradesCta,
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: colorScheme.primary,
                     fontWeight: FontWeight.bold,
@@ -315,6 +319,7 @@ class OtherModulesWidget extends StatelessWidget {
     final theme = Theme.of(context);
     final appColors = theme.appColors;
     final colorScheme = theme.colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return DashboardCard(
       child: Column(
@@ -325,7 +330,7 @@ class OtherModulesWidget extends StatelessWidget {
               Icon(Icons.apps_rounded, size: 20, color: colorScheme.primary),
               const SizedBox(width: 8),
               Text(
-                "Diğer Modüller",
+                l10n.otherModulesTitle,
                 style: theme.textTheme.labelMedium?.copyWith(
                   color: appColors.textSecondary,
                   fontWeight: FontWeight.bold,
@@ -338,7 +343,7 @@ class OtherModulesWidget extends StatelessWidget {
             children: [
               _ModuleBtn(
                 icon: Icons.description_outlined,
-                label: "Transkript",
+                label: l10n.transcriptLabel,
                 color: colorScheme.secondary,
                 onTap: () => Navigator.push(
                     context,
@@ -348,23 +353,23 @@ class OtherModulesWidget extends StatelessWidget {
               const SizedBox(width: 12),
               _ModuleBtn(
                 icon: Icons.event_note_outlined,
-                label: "Sınav\nTakvimi",
+                label: l10n.examCalendarLabel,
                 color: colorScheme.tertiary,
-                onTap: () => _showComingSoon(context),
+                onTap: () => _showComingSoon(context, l10n),
               ),
               const SizedBox(width: 12),
               _ModuleBtn(
                 icon: Icons.table_chart_outlined,
-                label: "Bölüm\nProgramı",
+                label: l10n.departmentScheduleLabel,
                 color: colorScheme.primary,
-                onTap: () => _showComingSoon(context),
+                onTap: () => _showComingSoon(context, l10n),
               ),
               const SizedBox(width: 12),
               _ModuleBtn(
                 icon: Icons.bar_chart_rounded,
-                label: "Dönem\nOrtalama",
+                label: l10n.termAverageLabel,
                 color: appColors.special,
-                onTap: () => _showComingSoon(context),
+                onTap: () => _showComingSoon(context, l10n),
               ),
             ],
           ),
@@ -373,11 +378,11 @@ class OtherModulesWidget extends StatelessWidget {
     );
   }
 
-  void _showComingSoon(BuildContext context) {
+  void _showComingSoon(BuildContext context, AppLocalizations l10n) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text("Bu özellik yakında eklenecek ✨"),
-        duration: Duration(seconds: 2),
+      SnackBar(
+        content: Text(l10n.comingSoonMessage),
+        duration: const Duration(seconds: 2),
       ),
     );
   }

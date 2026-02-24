@@ -114,4 +114,230 @@ class AppLocalizationsEn extends AppLocalizations {
   String calendarError(String error) {
     return 'Failed to load calendar: $error';
   }
+
+  @override
+  String get captchaFormatError => 'Captcha data received in invalid format';
+
+  @override
+  String captchaLoadError(String error) {
+    return 'Failed to load captcha: $error';
+  }
+
+  @override
+  String get captchaWaitMessage => 'Please wait for captcha to load';
+
+  @override
+  String get changeThemeTooltip => 'Change Theme';
+
+  @override
+  String errorWithDetail(String error) {
+    return 'Error: $error';
+  }
+
+  @override
+  String get retryButton => 'Try Again';
+
+  @override
+  String get retryLabel => 'Retry';
+
+  @override
+  String configError(String error) {
+    return 'Configuration Error: $error';
+  }
+
+  @override
+  String get networkFailureMessage => 'Please check your internet connection';
+
+  @override
+  String get authFailureMessage => 'Session expired';
+
+  @override
+  String get cacheFailureMessage => 'Data read error';
+
+  @override
+  String get greetingMorning => 'Good Morning';
+
+  @override
+  String get greetingAfternoon => 'Good Afternoon';
+
+  @override
+  String get greetingEvening => 'Good Evening';
+
+  @override
+  String get greetingNight => 'Good Night';
+
+  @override
+  String get loadingText => 'Loading...';
+
+  @override
+  String get helloFallback => 'Hello';
+
+  @override
+  String get logoutButton => 'Log Out';
+
+  @override
+  String get studentFallbackName => 'Student';
+
+  @override
+  String get currentLessonTag => 'CURRENT CLASS';
+
+  @override
+  String get nextLessonTag => 'NEXT CLASS';
+
+  @override
+  String get viewScheduleCta => 'View Schedule →';
+
+  @override
+  String get dailyMenuTitle => 'TODAY\'S MENU';
+
+  @override
+  String calorieLabel(int calorie) {
+    return '$calorie Calories';
+  }
+
+  @override
+  String get freeTimeTag => 'ENJOY';
+
+  @override
+  String get classesOverTitle => 'Classes Over! 🎉';
+
+  @override
+  String get freeTimeSubtitle => 'Nothing to do for now. Enjoy your rest!';
+
+  @override
+  String get foodMenuTitle => 'Food Menu';
+
+  @override
+  String get noFoodService => 'No food service today';
+
+  @override
+  String get academicCalendarWidget => 'Academic Calendar';
+
+  @override
+  String get toFinalsLabel => 'To Finals';
+
+  @override
+  String daysRemaining(String days) {
+    return '$days Days';
+  }
+
+  @override
+  String get remainingLabel => 'remaining';
+
+  @override
+  String get gradesWidgetTitle => 'Grades';
+
+  @override
+  String get agnoLabel => 'GPA';
+
+  @override
+  String get noAgnoInfo => 'No GPA Info';
+
+  @override
+  String get allGradesCta => 'All Grades';
+
+  @override
+  String get otherModulesTitle => 'Other Modules';
+
+  @override
+  String get transcriptLabel => 'Transcript';
+
+  @override
+  String get examCalendarLabel => 'Exam\nCalendar';
+
+  @override
+  String get departmentScheduleLabel => 'Department\nSchedule';
+
+  @override
+  String get termAverageLabel => 'Term\nAverage';
+
+  @override
+  String get comingSoonMessage => 'This feature is coming soon ✨';
+
+  @override
+  String get scheduleTitle => 'Class Schedule';
+
+  @override
+  String get dayMon => 'MON';
+
+  @override
+  String get dayTue => 'TUE';
+
+  @override
+  String get dayWed => 'WED';
+
+  @override
+  String get dayThu => 'THU';
+
+  @override
+  String get dayFri => 'FRI';
+
+  @override
+  String get noClassToday => 'No classes today, enjoy your day!';
+
+  @override
+  String get nowBadge => 'NOW';
+
+  @override
+  String get transcriptTitle => 'Transcript';
+
+  @override
+  String get transcriptNotFound => 'Transcript not found';
+
+  @override
+  String get transcriptRefreshFailed => 'Failed to refresh transcript';
+
+  @override
+  String get transcriptLoading => 'Loading transcript...';
+
+  @override
+  String get refreshTooltip => 'Refresh';
+
+  @override
+  String get pdfNotFound => 'PDF file not found';
+
+  @override
+  String get midtermAbbr => 'M';
+
+  @override
+  String get finalAbbr => 'F';
+
+  @override
+  String get makeupAbbr => 'MU';
+
+  @override
+  String get monthJan => 'Jan';
+
+  @override
+  String get monthFeb => 'Feb';
+
+  @override
+  String get monthMar => 'Mar';
+
+  @override
+  String get monthApr => 'Apr';
+
+  @override
+  String get monthMay => 'May';
+
+  @override
+  String get monthJun => 'Jun';
+
+  @override
+  String get monthJul => 'Jul';
+
+  @override
+  String get monthAug => 'Aug';
+
+  @override
+  String get monthSep => 'Sep';
+
+  @override
+  String get monthOct => 'Oct';
+
+  @override
+  String get monthNov => 'Nov';
+
+  @override
+  String get monthDec => 'Dec';
 }

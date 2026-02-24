@@ -114,4 +114,231 @@ class AppLocalizationsTr extends AppLocalizations {
   String calendarError(String error) {
     return 'Takvim yüklenemedi: $error';
   }
+
+  @override
+  String get captchaFormatError => 'Captcha verisi hatalı formatta geldi';
+
+  @override
+  String captchaLoadError(String error) {
+    return 'Captcha yüklenemedi: $error';
+  }
+
+  @override
+  String get captchaWaitMessage => 'Lütfen captcha yüklenmesini bekleyin';
+
+  @override
+  String get changeThemeTooltip => 'Tema Değiştir';
+
+  @override
+  String errorWithDetail(String error) {
+    return 'Hata: $error';
+  }
+
+  @override
+  String get retryButton => 'Tekrar Dene';
+
+  @override
+  String get retryLabel => 'Tekrar';
+
+  @override
+  String configError(String error) {
+    return 'Yapılandırma Hatası: $error';
+  }
+
+  @override
+  String get networkFailureMessage => 'İnternet bağlantınızı kontrol edin';
+
+  @override
+  String get authFailureMessage => 'Oturum süresi doldu';
+
+  @override
+  String get cacheFailureMessage => 'Veri okuma hatası';
+
+  @override
+  String get greetingMorning => 'Günaydın';
+
+  @override
+  String get greetingAfternoon => 'İyi Günler';
+
+  @override
+  String get greetingEvening => 'İyi Akşamlar';
+
+  @override
+  String get greetingNight => 'İyi Geceler';
+
+  @override
+  String get loadingText => 'Yükleniyor...';
+
+  @override
+  String get helloFallback => 'Merhaba';
+
+  @override
+  String get logoutButton => 'Çıkış Yap';
+
+  @override
+  String get studentFallbackName => 'Öğrenci';
+
+  @override
+  String get currentLessonTag => 'ŞU ANKİ DERS';
+
+  @override
+  String get nextLessonTag => 'SIRADAKİ DERS';
+
+  @override
+  String get viewScheduleCta => 'Programı Gör →';
+
+  @override
+  String get dailyMenuTitle => 'GÜNÜN MENÜSÜ';
+
+  @override
+  String calorieLabel(int calorie) {
+    return '$calorie Kalori';
+  }
+
+  @override
+  String get freeTimeTag => 'KEYFİNE BAK';
+
+  @override
+  String get classesOverTitle => 'Dersler Bitti! 🎉';
+
+  @override
+  String get freeTimeSubtitle =>
+      'Şimdilik yapacak bir şey yok. İyi dinlenmeler!';
+
+  @override
+  String get foodMenuTitle => 'Yemek Menüsü';
+
+  @override
+  String get noFoodService => 'Bugün yemek hizmeti yok';
+
+  @override
+  String get academicCalendarWidget => 'Akademik Takvim';
+
+  @override
+  String get toFinalsLabel => 'Finallere';
+
+  @override
+  String daysRemaining(String days) {
+    return '$days Gün';
+  }
+
+  @override
+  String get remainingLabel => 'kaldı';
+
+  @override
+  String get gradesWidgetTitle => 'Notlar';
+
+  @override
+  String get agnoLabel => 'AGNO';
+
+  @override
+  String get noAgnoInfo => 'AGNO Bilgisi Yok';
+
+  @override
+  String get allGradesCta => 'Tüm Notlar';
+
+  @override
+  String get otherModulesTitle => 'Diğer Modüller';
+
+  @override
+  String get transcriptLabel => 'Transkript';
+
+  @override
+  String get examCalendarLabel => 'Sınav\nTakvimi';
+
+  @override
+  String get departmentScheduleLabel => 'Bölüm\nProgramı';
+
+  @override
+  String get termAverageLabel => 'Dönem\nOrtalama';
+
+  @override
+  String get comingSoonMessage => 'Bu özellik yakında eklenecek ✨';
+
+  @override
+  String get scheduleTitle => 'Ders Programı';
+
+  @override
+  String get dayMon => 'PZT';
+
+  @override
+  String get dayTue => 'SAL';
+
+  @override
+  String get dayWed => 'ÇAR';
+
+  @override
+  String get dayThu => 'PER';
+
+  @override
+  String get dayFri => 'CUM';
+
+  @override
+  String get noClassToday => 'Bugün ders yok, keyfine bak!';
+
+  @override
+  String get nowBadge => 'ŞİMDİ';
+
+  @override
+  String get transcriptTitle => 'Transkript';
+
+  @override
+  String get transcriptNotFound => 'Transkript bulunamadı';
+
+  @override
+  String get transcriptRefreshFailed => 'Transkript yenilenemedi';
+
+  @override
+  String get transcriptLoading => 'Transkript yükleniyor...';
+
+  @override
+  String get refreshTooltip => 'Yenile';
+
+  @override
+  String get pdfNotFound => 'PDF dosyası bulunamadı';
+
+  @override
+  String get midtermAbbr => 'V';
+
+  @override
+  String get finalAbbr => 'F';
+
+  @override
+  String get makeupAbbr => 'B';
+
+  @override
+  String get monthJan => 'Oca';
+
+  @override
+  String get monthFeb => 'Şub';
+
+  @override
+  String get monthMar => 'Mar';
+
+  @override
+  String get monthApr => 'Nis';
+
+  @override
+  String get monthMay => 'May';
+
+  @override
+  String get monthJun => 'Haz';
+
+  @override
+  String get monthJul => 'Tem';
+
+  @override
+  String get monthAug => 'Ağu';
+
+  @override
+  String get monthSep => 'Eyl';
+
+  @override
+  String get monthOct => 'Ekim';
+
+  @override
+  String get monthNov => 'Kas';
+
+  @override
+  String get monthDec => 'Ara';
 }

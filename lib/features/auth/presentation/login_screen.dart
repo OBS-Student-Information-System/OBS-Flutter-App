@@ -128,9 +128,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             'DEBUG: Failed to update state. Mounted: $mounted, IsResultMap: ${result is Map}');
         if (mounted) {
           setState(() => _isLoadingCaptcha = false);
+          final l10n = AppLocalizations.of(context)!;
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-                content: Text('Captcha verisi hatalı formatta geldi')),
+            SnackBar(content: Text(l10n.captchaFormatError)),
           );
         }
       }
@@ -138,8 +138,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       print('DEBUG: Load Captcha Error: $e');
       if (mounted) {
         setState(() => _isLoadingCaptcha = false);
+        final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Captcha yüklenemedi: $e')),
+          SnackBar(content: Text(l10n.captchaLoadError(e.toString()))),
         );
       }
     }
@@ -147,8 +148,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _handleLogin() async {
     if (_viewState == null || _initCookies == null) {
+      final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Lütfen captcha yüklenmesini bekleyin')),
+        SnackBar(content: Text(l10n.captchaWaitMessage)),
       );
       return;
     }

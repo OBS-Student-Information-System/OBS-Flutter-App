@@ -59,5 +59,122 @@
         "type": "String"
       }
     }
-  }
+  },
+
+  "captchaFormatError": "Captcha verisi hatalı formatta geldi",
+  "captchaLoadError": "Captcha yüklenemedi: {error}",
+  "@captchaLoadError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "captchaWaitMessage": "Lütfen captcha yüklenmesini bekleyin",
+  "changeThemeTooltip": "Tema Değiştir",
+
+  "errorWithDetail": "Hata: {error}",
+  "@errorWithDetail": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "retryButton": "Tekrar Dene",
+  "retryLabel": "Tekrar",
+  "configError": "Yapılandırma Hatası: {error}",
+  "@configError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+
+  "networkFailureMessage": "İnternet bağlantınızı kontrol edin",
+  "authFailureMessage": "Oturum süresi doldu",
+  "cacheFailureMessage": "Veri okuma hatası",
+
+  "greetingMorning": "Günaydın",
+  "greetingAfternoon": "İyi Günler",
+  "greetingEvening": "İyi Akşamlar",
+  "greetingNight": "İyi Geceler",
+  "loadingText": "Yükleniyor...",
+  "helloFallback": "Merhaba",
+  "logoutButton": "Çıkış Yap",
+  "studentFallbackName": "Öğrenci",
+
+  "currentLessonTag": "ŞU ANKİ DERS",
+  "nextLessonTag": "SIRADAKİ DERS",
+  "viewScheduleCta": "Programı Gör →",
+  "dailyMenuTitle": "GÜNÜN MENÜSÜ",
+  "calorieLabel": "{calorie} Kalori",
+  "@calorieLabel": {
+    "placeholders": {
+      "calorie": {
+        "type": "int"
+      }
+    }
+  },
+  "freeTimeTag": "KEYFİNE BAK",
+  "classesOverTitle": "Dersler Bitti! 🎉",
+  "freeTimeSubtitle": "Şimdilik yapacak bir şey yok. İyi dinlenmeler!",
+
+  "foodMenuTitle": "Yemek Menüsü",
+  "noFoodService": "Bugün yemek hizmeti yok",
+  "academicCalendarWidget": "Akademik Takvim",
+  "toFinalsLabel": "Finallere",
+  "daysRemaining": "{days} Gün",
+  "@daysRemaining": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "remainingLabel": "kaldı",
+  "gradesWidgetTitle": "Notlar",
+  "agnoLabel": "AGNO",
+  "noAgnoInfo": "AGNO Bilgisi Yok",
+  "allGradesCta": "Tüm Notlar",
+  "otherModulesTitle": "Diğer Modüller",
+  "transcriptLabel": "Transkript",
+  "examCalendarLabel": "Sınav\nTakvimi",
+  "departmentScheduleLabel": "Bölüm\nProgramı",
+  "termAverageLabel": "Dönem\nOrtalama",
+  "comingSoonMessage": "Bu özellik yakında eklenecek ✨",
+
+  "scheduleTitle": "Ders Programı",
+  "dayMon": "PZT",
+  "dayTue": "SAL",
+  "dayWed": "ÇAR",
+  "dayThu": "PER",
+  "dayFri": "CUM",
+  "noClassToday": "Bugün ders yok, keyfine bak!",
+  "nowBadge": "ŞİMDİ",
+
+  "transcriptTitle": "Transkript",
+  "transcriptNotFound": "Transkript bulunamadı",
+  "transcriptRefreshFailed": "Transkript yenilenemedi",
+  "transcriptLoading": "Transkript yükleniyor...",
+  "refreshTooltip": "Yenile",
+  "pdfNotFound": "PDF dosyası bulunamadı",
+
+  "midtermAbbr": "V",
+  "finalAbbr": "F",
+  "makeupAbbr": "B",
+
+  "monthJan": "Oca",
+  "monthFeb": "Şub",
+  "monthMar": "Mar",
+  "monthApr": "Nis",
+  "monthMay": "May",
+  "monthJun": "Haz",
+  "monthJul": "Tem",
+  "monthAug": "Ağu",
+  "monthSep": "Eyl",
+  "monthOct": "Ekim",
+  "monthNov": "Kas",
+  "monthDec": "Ara"
 }
