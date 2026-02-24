@@ -2,8 +2,10 @@ import 'package:dio/dio.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../../core/network/network_service.dart';
+import '../../../../core/constants/api_constants.dart';
 import '../../../../core/constants/storage_constants.dart';
 import '../../../../core/utils/app_logger.dart';
+import '../../../../core/providers/session_provider.dart';
 import '../../auth/data/repositories/auth_repository.dart';
 import '../domain/schedule_model.dart';
 
@@ -22,13 +24,13 @@ ScheduleRepository scheduleRepository(ScheduleRepositoryRef ref) {
   // This avoids direct dependency on AuthRepository and handles async provider issues
   return ScheduleRepository(dio, box, onSessionExpired: () async {
     try {
-      // Read future to get the repository instance
-      // We use the generated provider from auth_repository.dart
       final authRepo = await ref.read(authRepositoryProvider.future);
       await authRepo.logout();
     } catch (e, st) {
       AppLogger.e(LogTag.auth, 'Auto-logout failed', error: e, stackTrace: st);
     }
+  }, getSessionCookies: () async {
+    return await ref.read(sessionProvider.future);
   });
 }
 
@@ -42,8 +44,14 @@ class ScheduleRepository {
   final Dio _dio;
   final Box _box;
   final Future<void> Function() onSessionExpired;
+  final Future<Map<String, dynamic>?> Function() getSessionCookies;
 
-  ScheduleRepository(this._dio, this._box, {required this.onSessionExpired});
+  ScheduleRepository(
+    this._dio,
+    this._box, {
+    required this.onSessionExpired,
+    required this.getSessionCookies,
+  });
 
   Future<WeeklySchedule> getSchedule() async {
     // 1. Try Cache
@@ -88,9 +96,8 @@ class ScheduleRepository {
   }
 
   Future<WeeklySchedule> _fetchAndCache() async {
-    // Auth Box is also opened in main, use sync access
-    final authBox = Hive.box(StorageConstants.boxAuth);
-    final cookies = authBox.get(StorageConstants.keyAuthCookies);
+    // Auth logic abstracted away
+    final cookies = await getSessionCookies();
 
     if (cookies == null) {
       // No session found — trigger logout and return empty
@@ -100,12 +107,12 @@ class ScheduleRepository {
 
     try {
       final response = await _dio.post('/', data: {
-        'action': 'get_schedule',
-        'cookies': cookies,
+        ApiConstants.action: ApiConstants.actionGetSchedule,
+        ApiConstants.cookies: cookies,
       });
 
-      if (response.data['status'] == 'success') {
-        final rawData = response.data['data'];
+      if (response.data[ApiConstants.status] == ApiConstants.statusSuccess) {
+        final rawData = response.data[ApiConstants.data];
         final data =
             (rawData is Map<String, dynamic>) ? rawData : <String, dynamic>{};
 
@@ -114,8 +121,8 @@ class ScheduleRepository {
 
         return parseSchedule(data);
       } else {
-        final message =
-            response.data['message'] as String? ?? 'Failed to load schedule';
+        final message = response.data[ApiConstants.message] as String? ??
+            'Failed to load schedule';
 
         // Check for session expiry keywords
         if (message.toLowerCase().contains('session expired') ||

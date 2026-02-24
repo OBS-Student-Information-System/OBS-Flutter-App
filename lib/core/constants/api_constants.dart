@@ -1,11 +1,14 @@
 class ApiConstants {
   // Actions
-  static const String baseUrl =
-      'http://10.0.2.2:8000/api'; // Emulator Localhost
+  // @deprecated — use TenantConfig.obsBaseUrl
+  // static const String baseUrl = 'http://10.0.2.2:8000/api'; // Emulator Localhost
   static const String actionInitLogin = 'init_login';
   static const String actionLogin = 'login';
   static const String actionGetGrades = 'get_grades';
   static const String actionGetTerms = 'get_available_terms';
+  static const String actionGetSchedule = 'get_schedule';
+  static const String actionGetCalendar = 'get_academic_calendar';
+  static const String actionGetTranscript = 'get_transcript';
 
   // Response Keys
   static const String status = 'status';
