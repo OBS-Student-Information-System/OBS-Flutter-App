@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../core/utils/app_logger.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:obs_app/features/auth/domain/entities/user_entity.dart';
 // Updated Import
 import '../data/repositories/auth_repository.dart';
 import 'controllers/auth_controller.dart';
@@ -32,6 +31,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Map<String, dynamic>? _viewState;
   Map<String, dynamic>? _initCookies;
   bool _isLoadingCaptcha = false;
+  bool _isLoggingInLocal = false;
+  String? _loginError;
 
   // Quick Login State
   bool _hashedCredentials = false; // Quick login mode
@@ -182,14 +183,39 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       password = _passController.text;
     }
 
-    // Call Controller
-    await ref.read(authControllerProvider.notifier).login(
-          username,
-          password,
-          _captchaController.text,
-          _viewState!,
-          _initCookies!,
+    setState(() {
+      _isLoggingInLocal = true;
+      _loginError = null;
+    });
+
+    try {
+      // Call Controller
+      await ref.read(authControllerProvider.notifier).login(
+            username,
+            password,
+            _captchaController.text,
+            _viewState!,
+            _initCookies!,
+          );
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _loginError = e.toString();
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(e.toString()),
+            backgroundColor: Colors.red,
+          ),
         );
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoggingInLocal = false;
+        });
+      }
+    }
   }
 
   void _switchToFullLogin() {
@@ -201,23 +227,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     // Screen size for responsive layout
     final colorScheme = Theme.of(context).colorScheme;
 
-    // Listen for Auth Errors
-    ref.listen(authControllerProvider, (previous, next) {
-      if (next is AsyncError) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(next.error.toString()),
-            backgroundColor: Colors.red,
-          ),
-        );
-      }
-    });
-
-    // Watch auth state for loading
-    final AsyncValue<UserEntity?> authState = ref.watch(authControllerProvider);
-    final isLoading = authState.isLoading;
-    final credentialError = authState.error?.toString();
-    const captchaError = null; // Can be improved
+    final isLoading = _isLoggingInLocal;
+    final credentialError = _loginError;
+    const String? captchaError = null; // Can be improved
 
     return Scaffold(
       body: Center(

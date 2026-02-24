@@ -89,8 +89,8 @@ class AuthLocalDataSource {
   Future<void> saveCredentials(String studentNo, String password) async {
     try {
       if (!_authBox.isOpen) return;
-      await _authBox.put('studentNo', studentNo);
-      await _authBox.put('password', password);
+      await _authBox.put(StorageConstants.keySavedStudentNo, studentNo);
+      await _authBox.put(StorageConstants.keySavedPassword, password);
     } catch (e, st) {
       AppLogger.e(LogTag.cache, 'Failed to save credentials',
           error: e, stackTrace: st);
@@ -102,8 +102,10 @@ class AuthLocalDataSource {
   Map<String, String>? getCredentials() {
     try {
       if (!_authBox.isOpen) return null;
-      final studentNo = _authBox.get('studentNo') as String?;
-      final password = _authBox.get('password') as String?;
+      final studentNo =
+          _authBox.get(StorageConstants.keySavedStudentNo) as String?;
+      final password =
+          _authBox.get(StorageConstants.keySavedPassword) as String?;
 
       if (studentNo != null && password != null) {
         return {'studentNo': studentNo, 'password': password};
@@ -120,8 +122,8 @@ class AuthLocalDataSource {
   Future<void> deleteCredentials() async {
     try {
       if (!_authBox.isOpen) return;
-      await _authBox.delete('studentNo');
-      await _authBox.delete('password');
+      await _authBox.delete(StorageConstants.keySavedStudentNo);
+      await _authBox.delete(StorageConstants.keySavedPassword);
     } catch (e, st) {
       AppLogger.w(LogTag.cache, 'Failed to delete credentials (non-critical)',
           error: e, stackTrace: st);

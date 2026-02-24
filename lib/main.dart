@@ -70,9 +70,6 @@ class MyApp extends ConsumerWidget {
     final themeMode = ref.watch(appThemeModeProvider);
     final locale = ref.watch(appLocaleProvider);
 
-    // Watch auth state (for side effects/redirection if needed)
-    ref.watch(authControllerProvider);
-
     // Handle config loading/error
     return tenantConfigAsync.when(
       loading: () => const MaterialApp(

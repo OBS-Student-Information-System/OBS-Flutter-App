@@ -59,8 +59,9 @@ class GradesScreen extends ConsumerWidget {
             data: (terms) {
               if (terms.isEmpty) return const SizedBox.shrink();
 
-              // Auto-select logic: If no term selected, default to first term
-              // We use Future.microtask to avoid modification during build
+              // TODO(P2): Anti-pattern — state mutation during build via Future.microtask.
+              // Ideally, SelectedTerm.build() should resolve the default term itself
+              // by watching availableTermsProvider, removing the need for this workaround.
               final currentTerm = selectedTerm ?? terms.first['term_id'];
 
               if (selectedTerm == null) {

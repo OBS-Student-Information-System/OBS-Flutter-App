@@ -37,7 +37,6 @@ class AuthController extends _$AuthController {
 
   Future<void> login(String username, String password, String captcha,
       Map<String, dynamic> viewState, Map<String, dynamic> cookies) async {
-    state = const AsyncValue.loading();
     try {
       final repository = await ref.read(authRepositoryProvider.future);
       await repository.login(username, password, captcha, viewState, cookies);
@@ -48,19 +47,18 @@ class AuthController extends _$AuthController {
       // Stream will update the state automatically via build()
     } catch (e, st) {
       AppLogger.e(LogTag.auth, 'Login action failed', error: e, stackTrace: st);
-      state = AsyncValue.error(e, st);
+      rethrow;
     }
   }
 
   Future<void> logout() async {
-    state = const AsyncValue.loading();
     try {
       final repository = await ref.read(authRepositoryProvider.future);
       await repository.logout();
     } catch (e, st) {
       AppLogger.e(LogTag.auth, 'Logout action failed',
           error: e, stackTrace: st);
-      state = AsyncValue.error(e, st);
+      rethrow;
     }
   }
 }
