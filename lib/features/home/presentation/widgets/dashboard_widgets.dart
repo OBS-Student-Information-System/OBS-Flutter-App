@@ -5,6 +5,7 @@ import '../../../food/domain/food_menu.dart';
 import '../../../grades/presentation/grades_screen.dart';
 import '../../../calendar/presentation/calendar_screen.dart';
 import '../../../transcript/presentation/transcript_screen.dart';
+import '../../../schedule/presentation/schedule_screen.dart';
 
 // --- Base Card ---
 class DashboardCard extends StatelessWidget {
@@ -342,6 +343,14 @@ class OtherModulesWidget extends StatelessWidget {
           Row(
             children: [
               _ModuleBtn(
+                icon: Icons.calendar_today_outlined,
+                label: l10n.scheduleTitle,
+                color: colorScheme.primary,
+                onTap: () => Navigator.push(context,
+                    MaterialPageRoute(builder: (_) => const ScheduleScreen())),
+              ),
+              const SizedBox(width: 12),
+              _ModuleBtn(
                 icon: Icons.description_outlined,
                 label: l10n.transcriptLabel,
                 color: colorScheme.secondary,
@@ -361,16 +370,23 @@ class OtherModulesWidget extends StatelessWidget {
               _ModuleBtn(
                 icon: Icons.table_chart_outlined,
                 label: l10n.departmentScheduleLabel,
-                color: colorScheme.primary,
-                onTap: () => _showComingSoon(context, l10n),
-              ),
-              const SizedBox(width: 12),
-              _ModuleBtn(
-                icon: Icons.bar_chart_rounded,
-                label: l10n.termAverageLabel,
                 color: appColors.special,
                 onTap: () => _showComingSoon(context, l10n),
               ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              _ModuleBtn(
+                icon: Icons.bar_chart_rounded,
+                label: l10n.termAverageLabel,
+                color: colorScheme.tertiary,
+                onTap: () => _showComingSoon(context, l10n),
+              ),
+              const Spacer(),
+              const Spacer(),
+              const Spacer(),
             ],
           ),
         ],
