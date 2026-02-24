@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -121,16 +122,26 @@ class ProfileHeader extends ConsumerWidget {
     );
   }
 
+  // Static cache to avoid re-decoding base64 on every build
+  static String? _cachedPhotoKey;
+  static Uint8List? _cachedPhotoBytes;
+
   Widget _buildAvatar(String? profilePhoto, ColorScheme colorScheme) {
     if (profilePhoto != null && profilePhoto.isNotEmpty) {
       try {
-        final bytes = base64Decode(profilePhoto);
+        // Only decode if photo data actually changed
+        if (_cachedPhotoKey != profilePhoto) {
+          _cachedPhotoBytes = base64Decode(profilePhoto);
+          _cachedPhotoKey = profilePhoto;
+        }
         return CircleAvatar(
           radius: 20,
-          backgroundImage: MemoryImage(bytes),
+          backgroundImage: MemoryImage(_cachedPhotoBytes!),
           backgroundColor: colorScheme.primary.withValues(alpha: 0.1),
         );
       } catch (e) {
+        _cachedPhotoKey = null;
+        _cachedPhotoBytes = null;
         AppLogger.w(LogTag.ui, 'Profile photo base64 decode failed', error: e);
       }
     }
