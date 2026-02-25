@@ -123,9 +123,14 @@ class StudentFileRepositoryImpl implements IStudentFileRepository {
   // -------------------------------------------------------------------------
 
   @override
-  StudentFileEntity? getCachedStudentFile() =>
-      _localDataSource.getStudentFile();
+  StudentFileEntity? getCachedStudentFile() {
+    return _localDataSource.getStudentFile();
+  }
 
+  @override
+  Future<void> clearCache() async {
+    await _localDataSource.clearStudentFile();
+  }
   // -------------------------------------------------------------------------
   // Error mapping
   // -------------------------------------------------------------------------

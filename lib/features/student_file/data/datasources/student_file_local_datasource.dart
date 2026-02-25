@@ -36,4 +36,9 @@ class StudentFileLocalDataSource {
   Future<void> saveStudentFile(Map<String, dynamic> rawJson) async {
     await _box.put(StorageConstants.keyStudentFile, jsonEncode(rawJson));
   }
+
+  /// Clears the cached student file completely.
+  Future<void> clearStudentFile() async {
+    await _box.delete(StorageConstants.keyStudentFile);
+  }
 }

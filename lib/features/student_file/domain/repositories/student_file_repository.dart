@@ -12,4 +12,7 @@ abstract interface class IStudentFileRepository {
 
   /// Synchronous cache read – returns null if nothing is cached yet.
   StudentFileEntity? getCachedStudentFile();
+
+  /// Clears the cached student file.
+  Future<void> clearCache();
 }

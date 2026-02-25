@@ -75,6 +75,14 @@ class StudentFileController extends _$StudentFileController {
     await future;
   }
 
+  /// Clears local Hive cache and performs a full network fetch.
+  /// Useful during development or if data gets corrupted.
+  Future<void> clearCacheAndRefresh() async {
+    final repo = ref.read(studentFileRepositoryProvider);
+    await repo.clearCache();
+    await refresh();
+  }
+
   // -------------------------------------------------------------------------
   // Entity → UI mapping (lives here, NOT in the Screen)
   // -------------------------------------------------------------------------

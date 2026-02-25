@@ -39,6 +39,17 @@ class StudentFileScreen extends ConsumerWidget {
         elevation: 0,
         backgroundColor: theme.colorScheme.surface,
         foregroundColor: theme.colorScheme.onSurface,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.refresh),
+            tooltip: 'Clear Cache & Refresh (Debug)',
+            onPressed: () {
+              ref
+                  .read(studentFileControllerProvider.notifier)
+                  .clearCacheAndRefresh();
+            },
+          ),
+        ],
       ),
       body: SafeArea(
         child: state.when(
