@@ -154,51 +154,57 @@ class GenelBilgilerEntity {
 
 @HiveType(typeId: 11)
 class EgitimBilgisiEntity {
+  // Actual OBS columns: Seviye, Eğitim Tipi, Okul Adı,
+  // Baş.Tar., Bit.Tar., Derece, Ort, Açıklama, Not Sistemi, Alanı, Diploma No
   @HiveField(0)
-  final String birim;
+  final String seviye;
   @HiveField(1)
-  final String altBirim;
+  final String egitimTipi;
   @HiveField(2)
-  final String program;
+  final String okulAdi;
   @HiveField(3)
-  final String kayitTarihi;
+  final String basTar;
   @HiveField(4)
-  final String ayrilmaTarihi;
+  final String bitTar;
   @HiveField(5)
-  final String durum;
+  final String derece;
   @HiveField(6)
-  final String okuduguDonemYil;
+  final String ort;
   @HiveField(7)
-  final String bursDurumu;
+  final String aciklama;
   @HiveField(8)
-  final String mezDerece;
+  final String notSistemi;
   @HiveField(9)
-  final String islem;
+  final String alani;
+  @HiveField(10)
+  final String diplomaNo;
 
   const EgitimBilgisiEntity({
-    required this.birim,
-    required this.altBirim,
-    required this.program,
-    required this.kayitTarihi,
-    required this.ayrilmaTarihi,
-    required this.durum,
-    required this.okuduguDonemYil,
-    required this.bursDurumu,
-    required this.mezDerece,
-    required this.islem,
+    this.seviye = '',
+    this.egitimTipi = '',
+    this.okulAdi = '',
+    this.basTar = '',
+    this.bitTar = '',
+    this.derece = '',
+    this.ort = '',
+    this.aciklama = '',
+    this.notSistemi = '',
+    this.alani = '',
+    this.diplomaNo = '',
   });
 
   Map<String, dynamic> toDisplayMap() => {
-        'Birim': birim,
-        'Alt Birim': altBirim,
-        'Program': program,
-        'Kayıt Tarihi': kayitTarihi,
-        'Ayrılma Tarihi': ayrilmaTarihi,
-        'Durum': durum,
-        'Okuduğu Dönem/Yıl': okuduguDonemYil,
-        'Burs Durumu': bursDurumu,
-        'Mez. Derece': mezDerece,
-        'İşlem': islem,
+        'Seviye': seviye,
+        'Eğitim Tipi': egitimTipi,
+        'Okul Adı': okulAdi,
+        'Başlangıç Tarihi': basTar,
+        'Bitiş Tarihi': bitTar,
+        'Derece': derece,
+        'Ortalama': ort,
+        'Açıklama': aciklama,
+        'Not Sistemi': notSistemi,
+        'Alanı': alani,
+        'Diploma No': diplomaNo,
       };
 }
 

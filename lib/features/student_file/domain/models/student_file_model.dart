@@ -79,16 +79,20 @@ class GenelBilgilerModel with _$GenelBilgilerModel {
 @freezed
 class EgitimBilgisiModel with _$EgitimBilgisiModel {
   const factory EgitimBilgisiModel({
-    @JsonKey(name: 'birim') required String birim,
-    @JsonKey(name: 'alt_birim') required String altBirim,
-    @JsonKey(name: 'program') required String program,
-    @JsonKey(name: 'kayit_tarihi') required String kayitTarihi,
-    @JsonKey(name: 'ayrilma_tarihi') required String ayrilmaTarihi,
-    @JsonKey(name: 'durum') required String durum,
-    @JsonKey(name: 'okudugu_donem_yil') required String okuduguDonemYil,
-    @JsonKey(name: 'burs_durumu') required String bursDurumu,
-    @JsonKey(name: 'mez_derece') required String mezDerece,
-    @JsonKey(name: 'islem') required String islem,
+    // Actual column names from OBS HTML, normalized by _parse_grid():
+    // Seviye, Eğitim Tipi, Okul Adı, Baş.Tar., Bit.Tar.,
+    // Derece, Ort, Açıklama, Not Sistemi, Alanı, Diploma No
+    @JsonKey(name: 'seviye') @Default('') String seviye,
+    @JsonKey(name: 'egitim_tipi') @Default('') String egitimTipi,
+    @JsonKey(name: 'okul_adi') @Default('') String okulAdi,
+    @JsonKey(name: 'bas_tar') @Default('') String basTar,
+    @JsonKey(name: 'bit_tar') @Default('') String bitTar,
+    @JsonKey(name: 'derece') @Default('') String derece,
+    @JsonKey(name: 'ort') @Default('') String ort,
+    @JsonKey(name: 'aciklama') @Default('') String aciklama,
+    @JsonKey(name: 'not_sistemi') @Default('') String notSistemi,
+    @JsonKey(name: 'alani') @Default('') String alani,
+    @JsonKey(name: 'diploma_no') @Default('') String diplomaNo,
   }) = _EgitimBilgisiModel;
 
   factory EgitimBilgisiModel.fromJson(Map<String, dynamic> json) =>
@@ -430,16 +434,17 @@ extension GenelBilgilerModelMapper on GenelBilgilerModel {
 
 extension EgitimBilgisiModelMapper on EgitimBilgisiModel {
   EgitimBilgisiEntity toEntity() => EgitimBilgisiEntity(
-        birim: birim,
-        altBirim: altBirim,
-        program: program,
-        kayitTarihi: kayitTarihi,
-        ayrilmaTarihi: ayrilmaTarihi,
-        durum: durum,
-        okuduguDonemYil: okuduguDonemYil,
-        bursDurumu: bursDurumu,
-        mezDerece: mezDerece,
-        islem: islem,
+        seviye: seviye,
+        egitimTipi: egitimTipi,
+        okulAdi: okulAdi,
+        basTar: basTar,
+        bitTar: bitTar,
+        derece: derece,
+        ort: ort,
+        aciklama: aciklama,
+        notSistemi: notSistemi,
+        alani: alani,
+        diplomaNo: diplomaNo,
       );
 }
 

@@ -125,31 +125,33 @@ Map<String, dynamic> _$$GenelBilgilerModelImplToJson(
 _$EgitimBilgisiModelImpl _$$EgitimBilgisiModelImplFromJson(
         Map<String, dynamic> json) =>
     _$EgitimBilgisiModelImpl(
-      birim: json['birim'] as String,
-      altBirim: json['alt_birim'] as String,
-      program: json['program'] as String,
-      kayitTarihi: json['kayit_tarihi'] as String,
-      ayrilmaTarihi: json['ayrilma_tarihi'] as String,
-      durum: json['durum'] as String,
-      okuduguDonemYil: json['okudugu_donem_yil'] as String,
-      bursDurumu: json['burs_durumu'] as String,
-      mezDerece: json['mez_derece'] as String,
-      islem: json['islem'] as String,
+      seviye: json['seviye'] as String? ?? '',
+      egitimTipi: json['egitim_tipi'] as String? ?? '',
+      okulAdi: json['okul_adi'] as String? ?? '',
+      basTar: json['bas_tar'] as String? ?? '',
+      bitTar: json['bit_tar'] as String? ?? '',
+      derece: json['derece'] as String? ?? '',
+      ort: json['ort'] as String? ?? '',
+      aciklama: json['aciklama'] as String? ?? '',
+      notSistemi: json['not_sistemi'] as String? ?? '',
+      alani: json['alani'] as String? ?? '',
+      diplomaNo: json['diploma_no'] as String? ?? '',
     );
 
 Map<String, dynamic> _$$EgitimBilgisiModelImplToJson(
         _$EgitimBilgisiModelImpl instance) =>
     <String, dynamic>{
-      'birim': instance.birim,
-      'alt_birim': instance.altBirim,
-      'program': instance.program,
-      'kayit_tarihi': instance.kayitTarihi,
-      'ayrilma_tarihi': instance.ayrilmaTarihi,
-      'durum': instance.durum,
-      'okudugu_donem_yil': instance.okuduguDonemYil,
-      'burs_durumu': instance.bursDurumu,
-      'mez_derece': instance.mezDerece,
-      'islem': instance.islem,
+      'seviye': instance.seviye,
+      'egitim_tipi': instance.egitimTipi,
+      'okul_adi': instance.okulAdi,
+      'bas_tar': instance.basTar,
+      'bit_tar': instance.bitTar,
+      'derece': instance.derece,
+      'ort': instance.ort,
+      'aciklama': instance.aciklama,
+      'not_sistemi': instance.notSistemi,
+      'alani': instance.alani,
+      'diploma_no': instance.diplomaNo,
     };
 
 _$CezaBilgisiModelImpl _$$CezaBilgisiModelImplFromJson(

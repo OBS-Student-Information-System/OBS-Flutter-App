@@ -169,43 +169,46 @@ class EgitimBilgisiEntityAdapter extends TypeAdapter<EgitimBilgisiEntity> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return EgitimBilgisiEntity(
-      birim: fields[0] as String,
-      altBirim: fields[1] as String,
-      program: fields[2] as String,
-      kayitTarihi: fields[3] as String,
-      ayrilmaTarihi: fields[4] as String,
-      durum: fields[5] as String,
-      okuduguDonemYil: fields[6] as String,
-      bursDurumu: fields[7] as String,
-      mezDerece: fields[8] as String,
-      islem: fields[9] as String,
+      seviye: fields[0] as String,
+      egitimTipi: fields[1] as String,
+      okulAdi: fields[2] as String,
+      basTar: fields[3] as String,
+      bitTar: fields[4] as String,
+      derece: fields[5] as String,
+      ort: fields[6] as String,
+      aciklama: fields[7] as String,
+      notSistemi: fields[8] as String,
+      alani: fields[9] as String,
+      diplomaNo: fields[10] as String,
     );
   }
 
   @override
   void write(BinaryWriter writer, EgitimBilgisiEntity obj) {
     writer
-      ..writeByte(10)
+      ..writeByte(11)
       ..writeByte(0)
-      ..write(obj.birim)
+      ..write(obj.seviye)
       ..writeByte(1)
-      ..write(obj.altBirim)
+      ..write(obj.egitimTipi)
       ..writeByte(2)
-      ..write(obj.program)
+      ..write(obj.okulAdi)
       ..writeByte(3)
-      ..write(obj.kayitTarihi)
+      ..write(obj.basTar)
       ..writeByte(4)
-      ..write(obj.ayrilmaTarihi)
+      ..write(obj.bitTar)
       ..writeByte(5)
-      ..write(obj.durum)
+      ..write(obj.derece)
       ..writeByte(6)
-      ..write(obj.okuduguDonemYil)
+      ..write(obj.ort)
       ..writeByte(7)
-      ..write(obj.bursDurumu)
+      ..write(obj.aciklama)
       ..writeByte(8)
-      ..write(obj.mezDerece)
+      ..write(obj.notSistemi)
       ..writeByte(9)
-      ..write(obj.islem);
+      ..write(obj.alani)
+      ..writeByte(10)
+      ..write(obj.diplomaNo);
   }
 
   @override

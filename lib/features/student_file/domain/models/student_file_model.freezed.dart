@@ -1235,26 +1235,31 @@ EgitimBilgisiModel _$EgitimBilgisiModelFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$EgitimBilgisiModel {
-  @JsonKey(name: 'birim')
-  String get birim => throw _privateConstructorUsedError;
-  @JsonKey(name: 'alt_birim')
-  String get altBirim => throw _privateConstructorUsedError;
-  @JsonKey(name: 'program')
-  String get program => throw _privateConstructorUsedError;
-  @JsonKey(name: 'kayit_tarihi')
-  String get kayitTarihi => throw _privateConstructorUsedError;
-  @JsonKey(name: 'ayrilma_tarihi')
-  String get ayrilmaTarihi => throw _privateConstructorUsedError;
-  @JsonKey(name: 'durum')
-  String get durum => throw _privateConstructorUsedError;
-  @JsonKey(name: 'okudugu_donem_yil')
-  String get okuduguDonemYil => throw _privateConstructorUsedError;
-  @JsonKey(name: 'burs_durumu')
-  String get bursDurumu => throw _privateConstructorUsedError;
-  @JsonKey(name: 'mez_derece')
-  String get mezDerece => throw _privateConstructorUsedError;
-  @JsonKey(name: 'islem')
-  String get islem => throw _privateConstructorUsedError;
+// Actual column names from OBS HTML, normalized by _parse_grid():
+// Seviye, Eğitim Tipi, Okul Adı, Baş.Tar., Bit.Tar.,
+// Derece, Ort, Açıklama, Not Sistemi, Alanı, Diploma No
+  @JsonKey(name: 'seviye')
+  String get seviye => throw _privateConstructorUsedError;
+  @JsonKey(name: 'egitim_tipi')
+  String get egitimTipi => throw _privateConstructorUsedError;
+  @JsonKey(name: 'okul_adi')
+  String get okulAdi => throw _privateConstructorUsedError;
+  @JsonKey(name: 'bas_tar')
+  String get basTar => throw _privateConstructorUsedError;
+  @JsonKey(name: 'bit_tar')
+  String get bitTar => throw _privateConstructorUsedError;
+  @JsonKey(name: 'derece')
+  String get derece => throw _privateConstructorUsedError;
+  @JsonKey(name: 'ort')
+  String get ort => throw _privateConstructorUsedError;
+  @JsonKey(name: 'aciklama')
+  String get aciklama => throw _privateConstructorUsedError;
+  @JsonKey(name: 'not_sistemi')
+  String get notSistemi => throw _privateConstructorUsedError;
+  @JsonKey(name: 'alani')
+  String get alani => throw _privateConstructorUsedError;
+  @JsonKey(name: 'diploma_no')
+  String get diplomaNo => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -1269,16 +1274,17 @@ abstract class $EgitimBilgisiModelCopyWith<$Res> {
       _$EgitimBilgisiModelCopyWithImpl<$Res, EgitimBilgisiModel>;
   @useResult
   $Res call(
-      {@JsonKey(name: 'birim') String birim,
-      @JsonKey(name: 'alt_birim') String altBirim,
-      @JsonKey(name: 'program') String program,
-      @JsonKey(name: 'kayit_tarihi') String kayitTarihi,
-      @JsonKey(name: 'ayrilma_tarihi') String ayrilmaTarihi,
-      @JsonKey(name: 'durum') String durum,
-      @JsonKey(name: 'okudugu_donem_yil') String okuduguDonemYil,
-      @JsonKey(name: 'burs_durumu') String bursDurumu,
-      @JsonKey(name: 'mez_derece') String mezDerece,
-      @JsonKey(name: 'islem') String islem});
+      {@JsonKey(name: 'seviye') String seviye,
+      @JsonKey(name: 'egitim_tipi') String egitimTipi,
+      @JsonKey(name: 'okul_adi') String okulAdi,
+      @JsonKey(name: 'bas_tar') String basTar,
+      @JsonKey(name: 'bit_tar') String bitTar,
+      @JsonKey(name: 'derece') String derece,
+      @JsonKey(name: 'ort') String ort,
+      @JsonKey(name: 'aciklama') String aciklama,
+      @JsonKey(name: 'not_sistemi') String notSistemi,
+      @JsonKey(name: 'alani') String alani,
+      @JsonKey(name: 'diploma_no') String diplomaNo});
 }
 
 /// @nodoc
@@ -1294,57 +1300,62 @@ class _$EgitimBilgisiModelCopyWithImpl<$Res, $Val extends EgitimBilgisiModel>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? birim = null,
-    Object? altBirim = null,
-    Object? program = null,
-    Object? kayitTarihi = null,
-    Object? ayrilmaTarihi = null,
-    Object? durum = null,
-    Object? okuduguDonemYil = null,
-    Object? bursDurumu = null,
-    Object? mezDerece = null,
-    Object? islem = null,
+    Object? seviye = null,
+    Object? egitimTipi = null,
+    Object? okulAdi = null,
+    Object? basTar = null,
+    Object? bitTar = null,
+    Object? derece = null,
+    Object? ort = null,
+    Object? aciklama = null,
+    Object? notSistemi = null,
+    Object? alani = null,
+    Object? diplomaNo = null,
   }) {
     return _then(_value.copyWith(
-      birim: null == birim
-          ? _value.birim
-          : birim // ignore: cast_nullable_to_non_nullable
+      seviye: null == seviye
+          ? _value.seviye
+          : seviye // ignore: cast_nullable_to_non_nullable
               as String,
-      altBirim: null == altBirim
-          ? _value.altBirim
-          : altBirim // ignore: cast_nullable_to_non_nullable
+      egitimTipi: null == egitimTipi
+          ? _value.egitimTipi
+          : egitimTipi // ignore: cast_nullable_to_non_nullable
               as String,
-      program: null == program
-          ? _value.program
-          : program // ignore: cast_nullable_to_non_nullable
+      okulAdi: null == okulAdi
+          ? _value.okulAdi
+          : okulAdi // ignore: cast_nullable_to_non_nullable
               as String,
-      kayitTarihi: null == kayitTarihi
-          ? _value.kayitTarihi
-          : kayitTarihi // ignore: cast_nullable_to_non_nullable
+      basTar: null == basTar
+          ? _value.basTar
+          : basTar // ignore: cast_nullable_to_non_nullable
               as String,
-      ayrilmaTarihi: null == ayrilmaTarihi
-          ? _value.ayrilmaTarihi
-          : ayrilmaTarihi // ignore: cast_nullable_to_non_nullable
+      bitTar: null == bitTar
+          ? _value.bitTar
+          : bitTar // ignore: cast_nullable_to_non_nullable
               as String,
-      durum: null == durum
-          ? _value.durum
-          : durum // ignore: cast_nullable_to_non_nullable
+      derece: null == derece
+          ? _value.derece
+          : derece // ignore: cast_nullable_to_non_nullable
               as String,
-      okuduguDonemYil: null == okuduguDonemYil
-          ? _value.okuduguDonemYil
-          : okuduguDonemYil // ignore: cast_nullable_to_non_nullable
+      ort: null == ort
+          ? _value.ort
+          : ort // ignore: cast_nullable_to_non_nullable
               as String,
-      bursDurumu: null == bursDurumu
-          ? _value.bursDurumu
-          : bursDurumu // ignore: cast_nullable_to_non_nullable
+      aciklama: null == aciklama
+          ? _value.aciklama
+          : aciklama // ignore: cast_nullable_to_non_nullable
               as String,
-      mezDerece: null == mezDerece
-          ? _value.mezDerece
-          : mezDerece // ignore: cast_nullable_to_non_nullable
+      notSistemi: null == notSistemi
+          ? _value.notSistemi
+          : notSistemi // ignore: cast_nullable_to_non_nullable
               as String,
-      islem: null == islem
-          ? _value.islem
-          : islem // ignore: cast_nullable_to_non_nullable
+      alani: null == alani
+          ? _value.alani
+          : alani // ignore: cast_nullable_to_non_nullable
+              as String,
+      diplomaNo: null == diplomaNo
+          ? _value.diplomaNo
+          : diplomaNo // ignore: cast_nullable_to_non_nullable
               as String,
     ) as $Val);
   }
@@ -1359,16 +1370,17 @@ abstract class _$$EgitimBilgisiModelImplCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {@JsonKey(name: 'birim') String birim,
-      @JsonKey(name: 'alt_birim') String altBirim,
-      @JsonKey(name: 'program') String program,
-      @JsonKey(name: 'kayit_tarihi') String kayitTarihi,
-      @JsonKey(name: 'ayrilma_tarihi') String ayrilmaTarihi,
-      @JsonKey(name: 'durum') String durum,
-      @JsonKey(name: 'okudugu_donem_yil') String okuduguDonemYil,
-      @JsonKey(name: 'burs_durumu') String bursDurumu,
-      @JsonKey(name: 'mez_derece') String mezDerece,
-      @JsonKey(name: 'islem') String islem});
+      {@JsonKey(name: 'seviye') String seviye,
+      @JsonKey(name: 'egitim_tipi') String egitimTipi,
+      @JsonKey(name: 'okul_adi') String okulAdi,
+      @JsonKey(name: 'bas_tar') String basTar,
+      @JsonKey(name: 'bit_tar') String bitTar,
+      @JsonKey(name: 'derece') String derece,
+      @JsonKey(name: 'ort') String ort,
+      @JsonKey(name: 'aciklama') String aciklama,
+      @JsonKey(name: 'not_sistemi') String notSistemi,
+      @JsonKey(name: 'alani') String alani,
+      @JsonKey(name: 'diploma_no') String diplomaNo});
 }
 
 /// @nodoc
@@ -1382,57 +1394,62 @@ class __$$EgitimBilgisiModelImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? birim = null,
-    Object? altBirim = null,
-    Object? program = null,
-    Object? kayitTarihi = null,
-    Object? ayrilmaTarihi = null,
-    Object? durum = null,
-    Object? okuduguDonemYil = null,
-    Object? bursDurumu = null,
-    Object? mezDerece = null,
-    Object? islem = null,
+    Object? seviye = null,
+    Object? egitimTipi = null,
+    Object? okulAdi = null,
+    Object? basTar = null,
+    Object? bitTar = null,
+    Object? derece = null,
+    Object? ort = null,
+    Object? aciklama = null,
+    Object? notSistemi = null,
+    Object? alani = null,
+    Object? diplomaNo = null,
   }) {
     return _then(_$EgitimBilgisiModelImpl(
-      birim: null == birim
-          ? _value.birim
-          : birim // ignore: cast_nullable_to_non_nullable
+      seviye: null == seviye
+          ? _value.seviye
+          : seviye // ignore: cast_nullable_to_non_nullable
               as String,
-      altBirim: null == altBirim
-          ? _value.altBirim
-          : altBirim // ignore: cast_nullable_to_non_nullable
+      egitimTipi: null == egitimTipi
+          ? _value.egitimTipi
+          : egitimTipi // ignore: cast_nullable_to_non_nullable
               as String,
-      program: null == program
-          ? _value.program
-          : program // ignore: cast_nullable_to_non_nullable
+      okulAdi: null == okulAdi
+          ? _value.okulAdi
+          : okulAdi // ignore: cast_nullable_to_non_nullable
               as String,
-      kayitTarihi: null == kayitTarihi
-          ? _value.kayitTarihi
-          : kayitTarihi // ignore: cast_nullable_to_non_nullable
+      basTar: null == basTar
+          ? _value.basTar
+          : basTar // ignore: cast_nullable_to_non_nullable
               as String,
-      ayrilmaTarihi: null == ayrilmaTarihi
-          ? _value.ayrilmaTarihi
-          : ayrilmaTarihi // ignore: cast_nullable_to_non_nullable
+      bitTar: null == bitTar
+          ? _value.bitTar
+          : bitTar // ignore: cast_nullable_to_non_nullable
               as String,
-      durum: null == durum
-          ? _value.durum
-          : durum // ignore: cast_nullable_to_non_nullable
+      derece: null == derece
+          ? _value.derece
+          : derece // ignore: cast_nullable_to_non_nullable
               as String,
-      okuduguDonemYil: null == okuduguDonemYil
-          ? _value.okuduguDonemYil
-          : okuduguDonemYil // ignore: cast_nullable_to_non_nullable
+      ort: null == ort
+          ? _value.ort
+          : ort // ignore: cast_nullable_to_non_nullable
               as String,
-      bursDurumu: null == bursDurumu
-          ? _value.bursDurumu
-          : bursDurumu // ignore: cast_nullable_to_non_nullable
+      aciklama: null == aciklama
+          ? _value.aciklama
+          : aciklama // ignore: cast_nullable_to_non_nullable
               as String,
-      mezDerece: null == mezDerece
-          ? _value.mezDerece
-          : mezDerece // ignore: cast_nullable_to_non_nullable
+      notSistemi: null == notSistemi
+          ? _value.notSistemi
+          : notSistemi // ignore: cast_nullable_to_non_nullable
               as String,
-      islem: null == islem
-          ? _value.islem
-          : islem // ignore: cast_nullable_to_non_nullable
+      alani: null == alani
+          ? _value.alani
+          : alani // ignore: cast_nullable_to_non_nullable
+              as String,
+      diplomaNo: null == diplomaNo
+          ? _value.diplomaNo
+          : diplomaNo // ignore: cast_nullable_to_non_nullable
               as String,
     ));
   }
@@ -1442,54 +1459,61 @@ class __$$EgitimBilgisiModelImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$EgitimBilgisiModelImpl implements _EgitimBilgisiModel {
   const _$EgitimBilgisiModelImpl(
-      {@JsonKey(name: 'birim') required this.birim,
-      @JsonKey(name: 'alt_birim') required this.altBirim,
-      @JsonKey(name: 'program') required this.program,
-      @JsonKey(name: 'kayit_tarihi') required this.kayitTarihi,
-      @JsonKey(name: 'ayrilma_tarihi') required this.ayrilmaTarihi,
-      @JsonKey(name: 'durum') required this.durum,
-      @JsonKey(name: 'okudugu_donem_yil') required this.okuduguDonemYil,
-      @JsonKey(name: 'burs_durumu') required this.bursDurumu,
-      @JsonKey(name: 'mez_derece') required this.mezDerece,
-      @JsonKey(name: 'islem') required this.islem});
+      {@JsonKey(name: 'seviye') this.seviye = '',
+      @JsonKey(name: 'egitim_tipi') this.egitimTipi = '',
+      @JsonKey(name: 'okul_adi') this.okulAdi = '',
+      @JsonKey(name: 'bas_tar') this.basTar = '',
+      @JsonKey(name: 'bit_tar') this.bitTar = '',
+      @JsonKey(name: 'derece') this.derece = '',
+      @JsonKey(name: 'ort') this.ort = '',
+      @JsonKey(name: 'aciklama') this.aciklama = '',
+      @JsonKey(name: 'not_sistemi') this.notSistemi = '',
+      @JsonKey(name: 'alani') this.alani = '',
+      @JsonKey(name: 'diploma_no') this.diplomaNo = ''});
 
   factory _$EgitimBilgisiModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$EgitimBilgisiModelImplFromJson(json);
 
+// Actual column names from OBS HTML, normalized by _parse_grid():
+// Seviye, Eğitim Tipi, Okul Adı, Baş.Tar., Bit.Tar.,
+// Derece, Ort, Açıklama, Not Sistemi, Alanı, Diploma No
   @override
-  @JsonKey(name: 'birim')
-  final String birim;
+  @JsonKey(name: 'seviye')
+  final String seviye;
   @override
-  @JsonKey(name: 'alt_birim')
-  final String altBirim;
+  @JsonKey(name: 'egitim_tipi')
+  final String egitimTipi;
   @override
-  @JsonKey(name: 'program')
-  final String program;
+  @JsonKey(name: 'okul_adi')
+  final String okulAdi;
   @override
-  @JsonKey(name: 'kayit_tarihi')
-  final String kayitTarihi;
+  @JsonKey(name: 'bas_tar')
+  final String basTar;
   @override
-  @JsonKey(name: 'ayrilma_tarihi')
-  final String ayrilmaTarihi;
+  @JsonKey(name: 'bit_tar')
+  final String bitTar;
   @override
-  @JsonKey(name: 'durum')
-  final String durum;
+  @JsonKey(name: 'derece')
+  final String derece;
   @override
-  @JsonKey(name: 'okudugu_donem_yil')
-  final String okuduguDonemYil;
+  @JsonKey(name: 'ort')
+  final String ort;
   @override
-  @JsonKey(name: 'burs_durumu')
-  final String bursDurumu;
+  @JsonKey(name: 'aciklama')
+  final String aciklama;
   @override
-  @JsonKey(name: 'mez_derece')
-  final String mezDerece;
+  @JsonKey(name: 'not_sistemi')
+  final String notSistemi;
   @override
-  @JsonKey(name: 'islem')
-  final String islem;
+  @JsonKey(name: 'alani')
+  final String alani;
+  @override
+  @JsonKey(name: 'diploma_no')
+  final String diplomaNo;
 
   @override
   String toString() {
-    return 'EgitimBilgisiModel(birim: $birim, altBirim: $altBirim, program: $program, kayitTarihi: $kayitTarihi, ayrilmaTarihi: $ayrilmaTarihi, durum: $durum, okuduguDonemYil: $okuduguDonemYil, bursDurumu: $bursDurumu, mezDerece: $mezDerece, islem: $islem)';
+    return 'EgitimBilgisiModel(seviye: $seviye, egitimTipi: $egitimTipi, okulAdi: $okulAdi, basTar: $basTar, bitTar: $bitTar, derece: $derece, ort: $ort, aciklama: $aciklama, notSistemi: $notSistemi, alani: $alani, diplomaNo: $diplomaNo)';
   }
 
   @override
@@ -1497,38 +1521,27 @@ class _$EgitimBilgisiModelImpl implements _EgitimBilgisiModel {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$EgitimBilgisiModelImpl &&
-            (identical(other.birim, birim) || other.birim == birim) &&
-            (identical(other.altBirim, altBirim) ||
-                other.altBirim == altBirim) &&
-            (identical(other.program, program) || other.program == program) &&
-            (identical(other.kayitTarihi, kayitTarihi) ||
-                other.kayitTarihi == kayitTarihi) &&
-            (identical(other.ayrilmaTarihi, ayrilmaTarihi) ||
-                other.ayrilmaTarihi == ayrilmaTarihi) &&
-            (identical(other.durum, durum) || other.durum == durum) &&
-            (identical(other.okuduguDonemYil, okuduguDonemYil) ||
-                other.okuduguDonemYil == okuduguDonemYil) &&
-            (identical(other.bursDurumu, bursDurumu) ||
-                other.bursDurumu == bursDurumu) &&
-            (identical(other.mezDerece, mezDerece) ||
-                other.mezDerece == mezDerece) &&
-            (identical(other.islem, islem) || other.islem == islem));
+            (identical(other.seviye, seviye) || other.seviye == seviye) &&
+            (identical(other.egitimTipi, egitimTipi) ||
+                other.egitimTipi == egitimTipi) &&
+            (identical(other.okulAdi, okulAdi) || other.okulAdi == okulAdi) &&
+            (identical(other.basTar, basTar) || other.basTar == basTar) &&
+            (identical(other.bitTar, bitTar) || other.bitTar == bitTar) &&
+            (identical(other.derece, derece) || other.derece == derece) &&
+            (identical(other.ort, ort) || other.ort == ort) &&
+            (identical(other.aciklama, aciklama) ||
+                other.aciklama == aciklama) &&
+            (identical(other.notSistemi, notSistemi) ||
+                other.notSistemi == notSistemi) &&
+            (identical(other.alani, alani) || other.alani == alani) &&
+            (identical(other.diplomaNo, diplomaNo) ||
+                other.diplomaNo == diplomaNo));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      birim,
-      altBirim,
-      program,
-      kayitTarihi,
-      ayrilmaTarihi,
-      durum,
-      okuduguDonemYil,
-      bursDurumu,
-      mezDerece,
-      islem);
+  int get hashCode => Object.hash(runtimeType, seviye, egitimTipi, okulAdi,
+      basTar, bitTar, derece, ort, aciklama, notSistemi, alani, diplomaNo);
 
   @JsonKey(ignore: true)
   @override
@@ -1547,51 +1560,57 @@ class _$EgitimBilgisiModelImpl implements _EgitimBilgisiModel {
 
 abstract class _EgitimBilgisiModel implements EgitimBilgisiModel {
   const factory _EgitimBilgisiModel(
-      {@JsonKey(name: 'birim') required final String birim,
-      @JsonKey(name: 'alt_birim') required final String altBirim,
-      @JsonKey(name: 'program') required final String program,
-      @JsonKey(name: 'kayit_tarihi') required final String kayitTarihi,
-      @JsonKey(name: 'ayrilma_tarihi') required final String ayrilmaTarihi,
-      @JsonKey(name: 'durum') required final String durum,
-      @JsonKey(name: 'okudugu_donem_yil') required final String okuduguDonemYil,
-      @JsonKey(name: 'burs_durumu') required final String bursDurumu,
-      @JsonKey(name: 'mez_derece') required final String mezDerece,
-      @JsonKey(name: 'islem')
-      required final String islem}) = _$EgitimBilgisiModelImpl;
+          {@JsonKey(name: 'seviye') final String seviye,
+          @JsonKey(name: 'egitim_tipi') final String egitimTipi,
+          @JsonKey(name: 'okul_adi') final String okulAdi,
+          @JsonKey(name: 'bas_tar') final String basTar,
+          @JsonKey(name: 'bit_tar') final String bitTar,
+          @JsonKey(name: 'derece') final String derece,
+          @JsonKey(name: 'ort') final String ort,
+          @JsonKey(name: 'aciklama') final String aciklama,
+          @JsonKey(name: 'not_sistemi') final String notSistemi,
+          @JsonKey(name: 'alani') final String alani,
+          @JsonKey(name: 'diploma_no') final String diplomaNo}) =
+      _$EgitimBilgisiModelImpl;
 
   factory _EgitimBilgisiModel.fromJson(Map<String, dynamic> json) =
       _$EgitimBilgisiModelImpl.fromJson;
 
+  @override // Actual column names from OBS HTML, normalized by _parse_grid():
+// Seviye, Eğitim Tipi, Okul Adı, Baş.Tar., Bit.Tar.,
+// Derece, Ort, Açıklama, Not Sistemi, Alanı, Diploma No
+  @JsonKey(name: 'seviye')
+  String get seviye;
   @override
-  @JsonKey(name: 'birim')
-  String get birim;
+  @JsonKey(name: 'egitim_tipi')
+  String get egitimTipi;
   @override
-  @JsonKey(name: 'alt_birim')
-  String get altBirim;
+  @JsonKey(name: 'okul_adi')
+  String get okulAdi;
   @override
-  @JsonKey(name: 'program')
-  String get program;
+  @JsonKey(name: 'bas_tar')
+  String get basTar;
   @override
-  @JsonKey(name: 'kayit_tarihi')
-  String get kayitTarihi;
+  @JsonKey(name: 'bit_tar')
+  String get bitTar;
   @override
-  @JsonKey(name: 'ayrilma_tarihi')
-  String get ayrilmaTarihi;
+  @JsonKey(name: 'derece')
+  String get derece;
   @override
-  @JsonKey(name: 'durum')
-  String get durum;
+  @JsonKey(name: 'ort')
+  String get ort;
   @override
-  @JsonKey(name: 'okudugu_donem_yil')
-  String get okuduguDonemYil;
+  @JsonKey(name: 'aciklama')
+  String get aciklama;
   @override
-  @JsonKey(name: 'burs_durumu')
-  String get bursDurumu;
+  @JsonKey(name: 'not_sistemi')
+  String get notSistemi;
   @override
-  @JsonKey(name: 'mez_derece')
-  String get mezDerece;
+  @JsonKey(name: 'alani')
+  String get alani;
   @override
-  @JsonKey(name: 'islem')
-  String get islem;
+  @JsonKey(name: 'diploma_no')
+  String get diplomaNo;
   @override
   @JsonKey(ignore: true)
   _$$EgitimBilgisiModelImplCopyWith<_$EgitimBilgisiModelImpl> get copyWith =>
