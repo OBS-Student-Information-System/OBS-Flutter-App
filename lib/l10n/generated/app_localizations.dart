@@ -889,6 +889,132 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Ara'**
   String get monthDec;
+
+  /// No description provided for @studentFileTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenci Dosyası'**
+  String get studentFileTitle;
+
+  /// No description provided for @studentFileNotFound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenci Dosyası bulunamadı'**
+  String get studentFileNotFound;
+
+  /// No description provided for @studentFileRefreshFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenci Dosyası yenilenemedi'**
+  String get studentFileRefreshFailed;
+
+  /// No description provided for @studentFileLoading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenci Dosyası yükleniyor...'**
+  String get studentFileLoading;
+
+  /// No description provided for @sfGenelBilgiler.
+  ///
+  /// In tr, this message translates to:
+  /// **'Genel Bilgiler'**
+  String get sfGenelBilgiler;
+
+  /// No description provided for @sfEgitimBilgileri.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eğitim Bilgileri'**
+  String get sfEgitimBilgileri;
+
+  /// No description provided for @sfCezaBilgileri.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ceza Bilgileri'**
+  String get sfCezaBilgileri;
+
+  /// No description provided for @sfHazirlikDurumu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazırlık Durumu'**
+  String get sfHazirlikDurumu;
+
+  /// No description provided for @sfBursVeBelgeler.
+  ///
+  /// In tr, this message translates to:
+  /// **'Burs ve Belgeler'**
+  String get sfBursVeBelgeler;
+
+  /// No description provided for @sfKulupToplulukEtk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kulüp / Topluluk Etkinlikleri'**
+  String get sfKulupToplulukEtk;
+
+  /// No description provided for @sfDigerBilgilerEtk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Diğer Bilgiler / Etkinlikler'**
+  String get sfDigerBilgilerEtk;
+
+  /// No description provided for @sfKayitDondurma.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt Dondurma'**
+  String get sfKayitDondurma;
+
+  /// No description provided for @sfOnurYuksekOnur.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onur / Yüksek Onur'**
+  String get sfOnurYuksekOnur;
+
+  /// No description provided for @sfYonetimKuruluKarar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yönetim Kurulu Kararları'**
+  String get sfYonetimKuruluKarar;
+
+  /// No description provided for @sfSeminerBilgileri.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seminer Bilgileri'**
+  String get sfSeminerBilgileri;
+
+  /// No description provided for @sfYeterlilikBilgileri.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeterlilik Bilgileri'**
+  String get sfYeterlilikBilgileri;
+
+  /// No description provided for @sfProjeBilgileri.
+  ///
+  /// In tr, this message translates to:
+  /// **'Proje Bilgileri'**
+  String get sfProjeBilgileri;
+
+  /// No description provided for @sfTezBilgileri.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tez Bilgileri'**
+  String get sfTezBilgileri;
+
+  /// No description provided for @sfArastirmaRaporlari.
+  ///
+  /// In tr, this message translates to:
+  /// **'Araştırma / Raporları'**
+  String get sfArastirmaRaporlari;
+
+  /// No description provided for @sfTezIzlemeSinavlari.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tez İzleme Sınavları'**
+  String get sfTezIzlemeSinavlari;
+
+  /// No description provided for @sfTezSavunmaSinavlari.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tez Savunma Sınavları'**
+  String get sfTezSavunmaSinavlari;
 }
 
 class _AppLocalizationsDelegate

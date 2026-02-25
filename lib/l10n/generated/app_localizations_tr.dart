@@ -424,4 +424,67 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get monthDec => 'Ara';
+
+  @override
+  String get studentFileTitle => 'Öğrenci Dosyası';
+
+  @override
+  String get studentFileNotFound => 'Öğrenci Dosyası bulunamadı';
+
+  @override
+  String get studentFileRefreshFailed => 'Öğrenci Dosyası yenilenemedi';
+
+  @override
+  String get studentFileLoading => 'Öğrenci Dosyası yükleniyor...';
+
+  @override
+  String get sfGenelBilgiler => 'Genel Bilgiler';
+
+  @override
+  String get sfEgitimBilgileri => 'Eğitim Bilgileri';
+
+  @override
+  String get sfCezaBilgileri => 'Ceza Bilgileri';
+
+  @override
+  String get sfHazirlikDurumu => 'Hazırlık Durumu';
+
+  @override
+  String get sfBursVeBelgeler => 'Burs ve Belgeler';
+
+  @override
+  String get sfKulupToplulukEtk => 'Kulüp / Topluluk Etkinlikleri';
+
+  @override
+  String get sfDigerBilgilerEtk => 'Diğer Bilgiler / Etkinlikler';
+
+  @override
+  String get sfKayitDondurma => 'Kayıt Dondurma';
+
+  @override
+  String get sfOnurYuksekOnur => 'Onur / Yüksek Onur';
+
+  @override
+  String get sfYonetimKuruluKarar => 'Yönetim Kurulu Kararları';
+
+  @override
+  String get sfSeminerBilgileri => 'Seminer Bilgileri';
+
+  @override
+  String get sfYeterlilikBilgileri => 'Yeterlilik Bilgileri';
+
+  @override
+  String get sfProjeBilgileri => 'Proje Bilgileri';
+
+  @override
+  String get sfTezBilgileri => 'Tez Bilgileri';
+
+  @override
+  String get sfArastirmaRaporlari => 'Araştırma / Raporları';
+
+  @override
+  String get sfTezIzlemeSinavlari => 'Tez İzleme Sınavları';
+
+  @override
+  String get sfTezSavunmaSinavlari => 'Tez Savunma Sınavları';
 }

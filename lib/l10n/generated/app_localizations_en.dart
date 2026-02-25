@@ -424,4 +424,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get monthDec => 'Dec';
+
+  @override
+  String get studentFileTitle => 'Student File';
+
+  @override
+  String get studentFileNotFound => 'Student File not found';
+
+  @override
+  String get studentFileRefreshFailed => 'Failed to refresh Student File';
+
+  @override
+  String get studentFileLoading => 'Loading Student File...';
+
+  @override
+  String get sfGenelBilgiler => 'General Information';
+
+  @override
+  String get sfEgitimBilgileri => 'Education Information';
+
+  @override
+  String get sfCezaBilgileri => 'Disciplinary Information';
+
+  @override
+  String get sfHazirlikDurumu => 'Prep School Status';
+
+  @override
+  String get sfBursVeBelgeler => 'Scholarships & Documents';
+
+  @override
+  String get sfKulupToplulukEtk => 'Club / Community Activities';
+
+  @override
+  String get sfDigerBilgilerEtk => 'Other Info / Activities';
+
+  @override
+  String get sfKayitDondurma => 'Registration Freeze';
+
+  @override
+  String get sfOnurYuksekOnur => 'Honor / High Honor';
+
+  @override
+  String get sfYonetimKuruluKarar => 'Board of Directors Decisions';
+
+  @override
+  String get sfSeminerBilgileri => 'Seminar Information';
+
+  @override
+  String get sfYeterlilikBilgileri => 'Proficiency Information';
+
+  @override
+  String get sfProjeBilgileri => 'Project Information';
+
+  @override
+  String get sfTezBilgileri => 'Thesis Information';
+
+  @override
+  String get sfArastirmaRaporlari => 'Research / Reports';
+
+  @override
+  String get sfTezIzlemeSinavlari => 'Thesis Monitoring Exams';
+
+  @override
+  String get sfTezSavunmaSinavlari => 'Thesis Defense Exams';
 }

@@ -6,8 +6,9 @@ class StorageConstants {
   static const String boxSchedule = 'schedule_cache';
   static const String boxSettings = 'settingsBox';
   static const String boxCalendar = 'calendarBox';
-  static const String boxUserManual = 'userManualBox';
   static const String boxPersonalInfo = 'personalInfoBox';
+  static const String boxUserManual = 'userManualBox';
+  static const String boxStudentFile = 'studentFileBox';
 
   // Auth Box Keys
   static const String keyAuthCookies = 'auth_cookies';
@@ -31,4 +32,7 @@ class StorageConstants {
 
   // Schedule Box Keys
   static const String keyWeeklySchedule = 'weekly_schedule';
+
+  // Student File Box Keys
+  static const String keyStudentFile = 'student_file';
 }

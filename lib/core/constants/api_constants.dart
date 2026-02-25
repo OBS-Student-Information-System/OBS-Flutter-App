@@ -10,6 +10,7 @@ class ApiConstants {
   static const String actionGetUserManual = 'get_user_manual';
   static const String actionGetPersonalInfo = 'get_personal_info';
   static const String actionUpdatePersonalInfo = 'update_personal_info';
+  static const String actionGetStudentFile = 'get_student_file';
 
   // Response Keys
   static const String status = 'status';

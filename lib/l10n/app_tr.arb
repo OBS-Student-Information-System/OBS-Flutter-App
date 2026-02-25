@@ -205,5 +205,27 @@
   "monthSep": "Eyl",
   "monthOct": "Ekim",
   "monthNov": "Kas",
-  "monthDec": "Ara"
+  "monthDec": "Ara",
+
+  "studentFileTitle": "Öğrenci Dosyası",
+  "studentFileNotFound": "Öğrenci Dosyası bulunamadı",
+  "studentFileRefreshFailed": "Öğrenci Dosyası yenilenemedi",
+  "studentFileLoading": "Öğrenci Dosyası yükleniyor...",
+  "sfGenelBilgiler": "Genel Bilgiler",
+  "sfEgitimBilgileri": "Eğitim Bilgileri",
+  "sfCezaBilgileri": "Ceza Bilgileri",
+  "sfHazirlikDurumu": "Hazırlık Durumu",
+  "sfBursVeBelgeler": "Burs ve Belgeler",
+  "sfKulupToplulukEtk": "Kulüp / Topluluk Etkinlikleri",
+  "sfDigerBilgilerEtk": "Diğer Bilgiler / Etkinlikler",
+  "sfKayitDondurma": "Kayıt Dondurma",
+  "sfOnurYuksekOnur": "Onur / Yüksek Onur",
+  "sfYonetimKuruluKarar": "Yönetim Kurulu Kararları",
+  "sfSeminerBilgileri": "Seminer Bilgileri",
+  "sfYeterlilikBilgileri": "Yeterlilik Bilgileri",
+  "sfProjeBilgileri": "Proje Bilgileri",
+  "sfTezBilgileri": "Tez Bilgileri",
+  "sfArastirmaRaporlari": "Araştırma / Raporları",
+  "sfTezIzlemeSinavlari": "Tez İzleme Sınavları",
+  "sfTezSavunmaSinavlari": "Tez Savunma Sınavları"
 }

@@ -142,5 +142,27 @@
   "monthSep": "Sep",
   "monthOct": "Oct",
   "monthNov": "Nov",
-  "monthDec": "Dec"
+  "monthDec": "Dec",
+
+  "studentFileTitle": "Student File",
+  "studentFileNotFound": "Student File not found",
+  "studentFileRefreshFailed": "Failed to refresh Student File",
+  "studentFileLoading": "Loading Student File...",
+  "sfGenelBilgiler": "General Information",
+  "sfEgitimBilgileri": "Education Information",
+  "sfCezaBilgileri": "Disciplinary Information",
+  "sfHazirlikDurumu": "Prep School Status",
+  "sfBursVeBelgeler": "Scholarships & Documents",
+  "sfKulupToplulukEtk": "Club / Community Activities",
+  "sfDigerBilgilerEtk": "Other Info / Activities",
+  "sfKayitDondurma": "Registration Freeze",
+  "sfOnurYuksekOnur": "Honor / High Honor",
+  "sfYonetimKuruluKarar": "Board of Directors Decisions",
+  "sfSeminerBilgileri": "Seminar Information",
+  "sfYeterlilikBilgileri": "Proficiency Information",
+  "sfProjeBilgileri": "Project Information",
+  "sfTezBilgileri": "Thesis Information",
+  "sfArastirmaRaporlari": "Research / Reports",
+  "sfTezIzlemeSinavlari": "Thesis Monitoring Exams",
+  "sfTezSavunmaSinavlari": "Thesis Defense Exams"
 }

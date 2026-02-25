@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/theme/theme_generator.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../application/personal_info_provider.dart';
 import '../domain/personal_info_model.dart';
