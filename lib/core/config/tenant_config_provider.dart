@@ -134,6 +134,7 @@ Future<TenantConfig> tenantConfig(TenantConfigRef ref) async {
     final json = jsonDecode(jsonString) as Map<String, dynamic>;
     return TenantConfig.fromJson(json);
   } catch (e) {
+    print('CRITICAL: Failed to load tenant.json from assets! Error: $e');
     // Fallback Config (Turgut Ozal)
     // TODO: remove fallback
     return TenantConfig(
@@ -142,7 +143,7 @@ Future<TenantConfig> tenantConfig(TenantConfigRef ref) async {
       institution: const InstitutionInfo(
         nameFull: 'Malatya Turgut Özal Üniversitesi',
         nameShort: 'MTÜ',
-        obsBaseUrl: 'https://obs.ozal.edu.tr/oibs/std/',
+        obsBaseUrl: 'https://mtu-obs-backend.vercel.app/api',
       ),
       branding: const BrandingAssets(assets: {}),
       themeConfig: const ThemeConfig(

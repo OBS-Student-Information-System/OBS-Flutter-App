@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../../core/network/network_service.dart';
@@ -53,16 +54,29 @@ class AuthRepository implements IAuthRepository {
         throw ServerFailure('Sunucu Hatası', response.statusCode);
       }
 
-      final data = response.data as Map<String, dynamic>;
-      if (data[ApiConstants.status] == ApiConstants.statusSuccess) {
-        final responseData = data[ApiConstants.data] as Map<String, dynamic>;
+      Map<String, dynamic> responseDataRaw;
+      try {
+        responseDataRaw = response.data is String
+            ? jsonDecode(response.data) as Map<String, dynamic>
+            : response.data as Map<String, dynamic>;
+      } catch (e) {
+        AppLogger.e(LogTag.network,
+            'Failed to parse JSON. Raw response: ${response.data}');
+        throw ServerFailure('Geçersiz Sunucu Yanıtı (Beklenmeyen Format)',
+            response.statusCode ?? 502);
+      }
+
+      if (responseDataRaw[ApiConstants.status] == ApiConstants.statusSuccess) {
+        final responseData =
+            responseDataRaw[ApiConstants.data] as Map<String, dynamic>;
         return {
           'captcha_image': responseData['captcha_image'],
           'view_state': responseData[ApiConstants.viewStateData],
           'cookies': responseData[ApiConstants.cookies],
         };
       } else {
-        throw ServerFailure(data[ApiConstants.message] ?? 'Captcha alınamadı');
+        throw ServerFailure(
+            responseDataRaw[ApiConstants.message] ?? 'Captcha alınamadı');
       }
     } catch (e, st) {
       if (e is Failure) rethrow;
@@ -91,9 +105,19 @@ class AuthRepository implements IAuthRepository {
         throw ServerFailure('Giriş başarısız', response.statusCode);
       }
 
-      final data = response.data as Map<String, dynamic>;
-      if (data[ApiConstants.status] == ApiConstants.statusSuccess) {
-        final resultData = data[ApiConstants.data] as Map<String, dynamic>;
+      Map<String, dynamic> responseDataRaw;
+      try {
+        responseDataRaw = response.data is String
+            ? jsonDecode(response.data) as Map<String, dynamic>
+            : response.data as Map<String, dynamic>;
+      } catch (e) {
+        throw ServerFailure('Geçersiz Sunucu Yanıtı (Beklenmeyen Format)',
+            response.statusCode ?? 502);
+      }
+
+      if (responseDataRaw[ApiConstants.status] == ApiConstants.statusSuccess) {
+        final resultData =
+            responseDataRaw[ApiConstants.data] as Map<String, dynamic>;
 
         // Map DTO
         final dto = LoginResponseDto.fromJson({
@@ -117,7 +141,8 @@ class AuthRepository implements IAuthRepository {
         // Notify App
         _authStateController.add(user);
       } else {
-        throw AuthFailure(data[ApiConstants.message] ?? 'Giriş yapılamadı');
+        throw AuthFailure(
+            responseDataRaw[ApiConstants.message] ?? 'Giriş yapılamadı');
       }
     } catch (e, st) {
       if (e is Failure) rethrow;

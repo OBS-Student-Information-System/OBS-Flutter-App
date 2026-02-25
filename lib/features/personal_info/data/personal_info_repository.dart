@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -49,11 +50,15 @@ class PersonalInfoRepository {
         ApiConstants.cookies: authCookies,
       };
 
-      final response = await _dio.post('/', data: requestData);
+      final response = await _dio.post('', data: requestData);
+
+      final responseDataRaw = response.data is String
+          ? jsonDecode(response.data) as Map<String, dynamic>
+          : response.data as Map<String, dynamic>;
 
       if (response.statusCode == 200 &&
-          response.data[ApiConstants.status] == ApiConstants.statusSuccess) {
-        final personalInfoData = response.data[ApiConstants.data];
+          responseDataRaw[ApiConstants.status] == ApiConstants.statusSuccess) {
+        final personalInfoData = responseDataRaw[ApiConstants.data];
 
         // Parse into Freezed Model
         final personalInfoModel = PersonalInfoModel.fromJson(personalInfoData);
@@ -94,18 +99,21 @@ class PersonalInfoRepository {
         ApiConstants.data: data,
       };
 
-      final response = await _dio.post('/', data: requestData);
+      final response = await _dio.post('', data: requestData);
 
-      if (response.data != null &&
-          response.data[ApiConstants.status] == ApiConstants.statusSuccess) {
+      final responseDataRaw = response.data is String
+          ? jsonDecode(response.data) as Map<String, dynamic>
+          : response.data as Map<String, dynamic>;
+
+      if (responseDataRaw[ApiConstants.status] == ApiConstants.statusSuccess) {
         AppLogger.i(LogTag.network, 'Successfully updated Personal Info');
       } else {
-        AppLogger.e(LogTag.network, 'API Error: ${response.data}');
-        final errorCode = response.data[ApiConstants.errorCode];
+        AppLogger.e(LogTag.network, 'API Error: $responseDataRaw');
+        final errorCode = responseDataRaw[ApiConstants.errorCode];
         if (errorCode == 'NO_SESSION' || errorCode == 'SESSION_EXPIRED') {
           throw Exception('session_expired');
         }
-        throw Exception(response.data[ApiConstants.message] ?? 'api_error');
+        throw Exception(responseDataRaw[ApiConstants.message] ?? 'api_error');
       }
     } catch (e) {
       AppLogger.e(LogTag.network, 'Error updating Personal Info: $e');
