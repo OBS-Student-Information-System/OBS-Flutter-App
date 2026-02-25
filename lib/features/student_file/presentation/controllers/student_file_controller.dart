@@ -170,6 +170,19 @@ class StudentFileController extends _$StudentFileController {
     ];
   }
 
+  /// Converts [GenelBilgilerEntity] to a display-ready map via its own
+  /// toDisplayMap() method. Keeps controller decoupled from field knowledge.
+  Map<String, dynamic> _genelBilgilerToMap(GenelBilgilerEntity e) =>
+      e.toDisplayMap();
+
+  /// Converts any entity that exposes toDisplayMap() to a renderable map.
+  /// All StudentFile entity types implement toDisplayMap() — safe to call
+  /// via dynamic dispatch here since the detail screen only needs Strings.
+  Map<String, dynamic> _entityToMap(dynamic entity) {
+    // ignore: avoid_dynamic_calls
+    return entity.toDisplayMap() as Map<String, dynamic>;
+  }
+
   StudentFileMenuUiItem _single({
     required IconData icon,
     required String title,
@@ -181,7 +194,7 @@ class StudentFileController extends _$StudentFileController {
       title: title,
       isList: false,
       isEmpty: false,
-      data: data,
+      data: _genelBilgilerToMap(data),
     );
   }
 
@@ -190,12 +203,15 @@ class StudentFileController extends _$StudentFileController {
     required String title,
     required List<dynamic> items,
   }) {
+    // Convert each entity to Map<String, dynamic> so the detail screen can
+    // render key-value rows without knowing the concrete entity type.
+    final mappedItems = items.map(_entityToMap).toList();
     return StudentFileMenuUiItem(
       icon: icon,
       title: title,
       isList: true,
       isEmpty: items.isEmpty,
-      data: items,
+      data: mappedItems,
     );
   }
 }

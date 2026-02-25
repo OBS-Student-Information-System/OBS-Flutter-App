@@ -131,6 +131,21 @@ class GenelBilgilerEntity {
     required this.tezSeminerSayisi,
     required this.degisimProgramiKs,
   });
+
+  Map<String, dynamic> toDisplayMap() => {
+        'Program Normal/Azami Süre': programNormalAzamiSure,
+        'ÇAP Kaydı': capKaydi,
+        'Kayıt Tarihi / Öğrenci Sınıfı': kayitTarihiOgrenciSinif,
+        'Yan Dal Kaydı': yanDalKaydi,
+        'Okuduğu Yıl': okuduguYil,
+        'Ceza Durumu': cezaDurumu,
+        'Yeni Kanuna Göre': yeniKanunaGore,
+        'Kayıt Dondurma': kayitDondurma,
+        'Aktif Dönem Ders Kayıt Sayısı': aktifDonemDersKayitSayisi,
+        'Katkı/Öğrenim Ücreti': katkiOgrenimUcreti,
+        'Tez/Seminer Sayısı': tezSeminerSayisi,
+        'Değişim Programı (KS)': degisimProgramiKs,
+      };
 }
 
 // ---------------------------------------------------------------------------
@@ -172,6 +187,19 @@ class EgitimBilgisiEntity {
     required this.mezDerece,
     required this.islem,
   });
+
+  Map<String, dynamic> toDisplayMap() => {
+        'Birim': birim,
+        'Alt Birim': altBirim,
+        'Program': program,
+        'Kayıt Tarihi': kayitTarihi,
+        'Ayrılma Tarihi': ayrilmaTarihi,
+        'Durum': durum,
+        'Okuduğu Dönem/Yıl': okuduguDonemYil,
+        'Burs Durumu': bursDurumu,
+        'Mez. Derece': mezDerece,
+        'İşlem': islem,
+      };
 }
 
 // ---------------------------------------------------------------------------
@@ -210,6 +238,18 @@ class CezaBilgisiEntity {
     this.affedilmeNedeni = '',
     this.affedilmeTarihi = '',
   });
+
+  Map<String, dynamic> toDisplayMap() => {
+        'Ceza Nedeni': cezaNedeni,
+        'Karar Sayısı': kararSayisi,
+        'Karar Tarihi': kararTarihi,
+        'Öğretim Yılı': ogretimYili,
+        'Dönemi': donemi,
+        'Verilen Ceza': verilenCeza,
+        'Açıklama': aciklama,
+        'Affedilme Nedeni': affedilmeNedeni,
+        'Affedilme Tarihi': affedilmeTarihi,
+      };
 }
 
 // ---------------------------------------------------------------------------
@@ -251,6 +291,19 @@ class HazirlikDurumuEntity {
     this.kur = '',
     this.harfKodu = '',
   });
+
+  Map<String, dynamic> toDisplayMap() => {
+        'Öğretim Yılı': ogretimYili,
+        'Dönemi': donemi,
+        'Dil': dil,
+        'Sınav Tarihi': sinavTarihi,
+        'Not 1': not1,
+        'Not 2': not2,
+        'Durum': durum,
+        'Seviye': seviye,
+        'Kur': kur,
+        'Harf Kodu': harfKodu,
+      };
 }
 
 // ---------------------------------------------------------------------------
@@ -283,6 +336,16 @@ class BursVeBelgeEntity {
     this.miktar = '',
     this.aciklama = '',
   });
+
+  Map<String, dynamic> toDisplayMap() => {
+        'Burs Türü / Belge Türü': bursTuruBelgeTuru,
+        'Bursu Veren / Belge Türü': bursuVerenBelgeTuru,
+        'Başlangıç Tarihi': baslangicTarihi,
+        'Bitiş Tarihi': bitisTarihi,
+        'Süre (Ay)': sureAy,
+        'Miktar': miktar,
+        'Açıklama': aciklama,
+      };
 }
 
 // ---------------------------------------------------------------------------
@@ -309,6 +372,14 @@ class KulupToplulukEtkEntity {
     this.gorev = '',
     this.aciklama = '',
   });
+
+  Map<String, dynamic> toDisplayMap() => {
+        'Kulüp Adı': kulupAdi,
+        'Üye Tarihi': uyeTarihi,
+        'Ayrılma Tarihi': ayrilmaTarihi,
+        'Görev': gorev,
+        'Açıklama': aciklama,
+      };
 }
 
 // ---------------------------------------------------------------------------
@@ -344,6 +415,17 @@ class DigerBilgilerEtkEntity {
     this.kurum = '',
     this.aciklama = '',
   });
+
+  Map<String, dynamic> toDisplayMap() => {
+        'Türü': turu,
+        'Bilgi': bilgi,
+        'Seviyesi': seviyesi,
+        'Tarih': tarih,
+        'Belge': belge,
+        'Belge Veriliş Tarihi': belgeVerilisTarihi,
+        'Kurum': kurum,
+        'Açıklama': aciklama,
+      };
 }
 
 // ---------------------------------------------------------------------------
@@ -376,6 +458,16 @@ class KayitDondurmaEntity {
     this.kararSayisi = '',
     this.aciklama = '',
   });
+
+  Map<String, dynamic> toDisplayMap() => {
+        'Nedeni': nedeni,
+        'Öğretim Yılı': ogretimYili,
+        'Dönemi': donemi,
+        'Süre': sure,
+        'Karar Tarihi': kararTarihi,
+        'Karar Sayısı': kararSayisi,
+        'Açıklama': aciklama,
+      };
 }
 
 // ---------------------------------------------------------------------------
@@ -402,6 +494,14 @@ class OnurYuksekOnurEntity {
     this.kararTarih = '',
     this.kararSayi = '',
   });
+
+  Map<String, dynamic> toDisplayMap() => {
+        'Öğretim Yılı': ogretimYili,
+        'Dönemi': donemi,
+        'Onur Durumu': onurDurumu,
+        'Karar Tarih': kararTarih,
+        'Karar Sayı': kararSayi,
+      };
 }
 
 // ---------------------------------------------------------------------------
@@ -431,6 +531,15 @@ class YonetimKuruluKararEntity {
     this.ilgiliMakamOrgAd = '',
     this.konusuVeOzeti = '',
   });
+
+  Map<String, dynamic> toDisplayMap() => {
+        'Karar Tarihi': kararTarihi,
+        'Karar Sayısı': kararSayisi,
+        'Kararı Veren Kurum': karariVerenKurum,
+        'Türü': turu,
+        'İlgili Makam/Org. Adı': ilgiliMakamOrgAd,
+        'Konusu ve Özeti': konusuVeOzeti,
+      };
 }
 
 // ---------------------------------------------------------------------------
@@ -460,6 +569,15 @@ class SeminerBilgisiEntity {
     this.durumu = '',
     this.aciklama = '',
   });
+
+  Map<String, dynamic> toDisplayMap() => {
+        'Seminer Konusu': seminerKonusu,
+        'Tarih': tarih,
+        'Öğretim Yılı': ogretimYili,
+        'Dönem': donem,
+        'Durumu': durumu,
+        'Açıklama': aciklama,
+      };
 }
 
 // ---------------------------------------------------------------------------
@@ -489,6 +607,15 @@ class YeterlilikBilgisiEntity {
     this.genelNotOrt = '',
     this.harfKodu = '',
   });
+
+  Map<String, dynamic> toDisplayMap() => {
+        'Sınav Tarihi': sinavTarihi,
+        'Sonuç': sonuc,
+        'Yazılı Not Ort.': yaziliNotuOrt,
+        'Sözlü Not Ort.': sozluNotuOrt,
+        'Genel Not Ort.': genelNotOrt,
+        'Harf Kodu': harfKodu,
+      };
 }
 
 // ---------------------------------------------------------------------------
@@ -518,6 +645,15 @@ class ProjeBilgisiEntity {
     this.bitirmeTarihi = '',
     this.aciklama = '',
   });
+
+  Map<String, dynamic> toDisplayMap() => {
+        'Öğretim Yılı': ogretimYili,
+        'Dönemi': donemi,
+        'Konu': konu,
+        'Başlama Tarihi': baslamaTarihi,
+        'Bitirme Tarihi': bitirmeTarihi,
+        'Açıklama': aciklama,
+      };
 }
 
 // ---------------------------------------------------------------------------
@@ -544,6 +680,14 @@ class TezBilgisiEntity {
     this.tarih = '',
     this.aciklama = '',
   });
+
+  Map<String, dynamic> toDisplayMap() => {
+        'Tez Konusu': tezKonusu,
+        'Öğretim Yılı': ogretimYili,
+        'Dönemi': donemi,
+        'Tarih': tarih,
+        'Açıklama': aciklama,
+      };
 }
 
 // ---------------------------------------------------------------------------
@@ -570,6 +714,14 @@ class ArastirmaRaporuEntity {
     this.basariNotu = '',
     this.sonuc = '',
   });
+
+  Map<String, dynamic> toDisplayMap() => {
+        'Konusu': konusu,
+        'Dönemi': donemi,
+        'Tarih': tarih,
+        'Başarı Notu': basariNotu,
+        'Sonuç': sonuc,
+      };
 }
 
 // ---------------------------------------------------------------------------
@@ -596,6 +748,14 @@ class TezIzlemeSinaviEntity {
     this.donemi = '',
     this.aciklama = '',
   });
+
+  Map<String, dynamic> toDisplayMap() => {
+        'Sınav Tarihi': sinavTarihi,
+        'Sonuç': sonuc,
+        'Öğretim Yılı': ogretimYili,
+        'Dönemi': donemi,
+        'Açıklama': aciklama,
+      };
 }
 
 // ---------------------------------------------------------------------------
@@ -625,4 +785,13 @@ class TezSavunmaSinaviEntity {
     this.mezuniyetTarihi = '',
     this.tezinAdi = '',
   });
+
+  Map<String, dynamic> toDisplayMap() => {
+        'Sınav Tarihi': sinavTarihi,
+        'Öğretim Yılı': ogretimYili,
+        'Dönemi': donemi,
+        'Durumu': durumu,
+        'Mezuniyet Tarihi': mezuniyetTarihi,
+        'Tezin Adı': tezinAdi,
+      };
 }
