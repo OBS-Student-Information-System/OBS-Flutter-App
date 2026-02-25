@@ -164,5 +164,6 @@
   "sfTezBilgileri": "Thesis Information",
   "sfArastirmaRaporlari": "Research / Reports",
   "sfTezIzlemeSinavlari": "Thesis Monitoring Exams",
-  "sfTezSavunmaSinavlari": "Thesis Defense Exams"
+  "sfTezSavunmaSinavlari": "Thesis Defense Exams",
+  "noRecords": "No records"
 }

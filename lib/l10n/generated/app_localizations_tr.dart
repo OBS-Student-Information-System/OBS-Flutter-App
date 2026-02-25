@@ -487,4 +487,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sfTezSavunmaSinavlari => 'Tez Savunma Sınavları';
+
+  @override
+  String get noRecords => 'Kayıt yok';
 }

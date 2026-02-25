@@ -487,4 +487,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sfTezSavunmaSinavlari => 'Thesis Defense Exams';
+
+  @override
+  String get noRecords => 'No records';
 }

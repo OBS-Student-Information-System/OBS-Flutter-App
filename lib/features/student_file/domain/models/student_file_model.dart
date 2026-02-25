@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import '../entities/student_file_entity.dart';
 
 part 'student_file_model.freezed.dart';
 part 'student_file_model.g.dart';
@@ -374,4 +375,241 @@ class TezSavunmaSinaviModel with _$TezSavunmaSinaviModel {
 
   factory TezSavunmaSinaviModel.fromJson(Map<String, dynamic> json) =>
       _$TezSavunmaSinaviModelFromJson(json);
+}
+
+// ===========================================================================
+// DTO → Entity Mapper Extensions
+// The Repository calls .toEntity() on every DTO before handing data to the
+// Domain / UI layers. The UI must never import these DTOs directly.
+// ===========================================================================
+
+extension StudentFileResponseMapper on StudentFileResponse {
+  StudentFileEntity toEntity() => StudentFileEntity(
+        genelBilgiler: genelBilgiler.toEntity(),
+        egitimBilgileri: egitimBilgileri.map((e) => e.toEntity()).toList(),
+        cezaBilgileri: cezaBilgileri.map((e) => e.toEntity()).toList(),
+        hazirlikDurumu: hazirlikDurumu.map((e) => e.toEntity()).toList(),
+        bursVeBelgeler: bursVeBelgeler.map((e) => e.toEntity()).toList(),
+        kulupToplulukEtk: kulupToplulukEtk.map((e) => e.toEntity()).toList(),
+        digerBilgilerEtk: digerBilgilerEtk.map((e) => e.toEntity()).toList(),
+        kayitDondurma: kayitDondurma.map((e) => e.toEntity()).toList(),
+        onurYuksekOnur: onurYuksekOnur.map((e) => e.toEntity()).toList(),
+        yonetimKuruluKarar:
+            yonetimKuruluKarar.map((e) => e.toEntity()).toList(),
+        seminerBilgileri: seminerBilgileri.map((e) => e.toEntity()).toList(),
+        yeterlilikBilgileri:
+            yeterlilikBilgileri.map((e) => e.toEntity()).toList(),
+        projeBilgileri: projeBilgileri.map((e) => e.toEntity()).toList(),
+        tezBilgileri: tezBilgileri.map((e) => e.toEntity()).toList(),
+        arastirmaRaporlari:
+            arastirmaRaporlari.map((e) => e.toEntity()).toList(),
+        tezIzlemeSinavlari:
+            tezIzlemeSinavlari.map((e) => e.toEntity()).toList(),
+        tezSavunmaSinavlari:
+            tezSavunmaSinavlari.map((e) => e.toEntity()).toList(),
+        fetchedAt: fetchedAt != null ? DateTime.tryParse(fetchedAt!) : null,
+      );
+}
+
+extension GenelBilgilerModelMapper on GenelBilgilerModel {
+  GenelBilgilerEntity toEntity() => GenelBilgilerEntity(
+        programNormalAzamiSure: programNormalAzamiSure,
+        capKaydi: capKaydi,
+        kayitTarihiOgrenciSinif: kayitTarihiOgrenciSinif,
+        yanDalKaydi: yanDalKaydi,
+        okuduguYil: okuduguYil,
+        cezaDurumu: cezaDurumu,
+        yeniKanunaGore: yeniKanunaGore,
+        kayitDondurma: kayitDondurma,
+        aktifDonemDersKayitSayisi: aktifDonemDersKayitSayisi,
+        katkiOgrenimUcreti: katkiOgrenimUcreti,
+        tezSeminerSayisi: tezSeminerSayisi,
+        degisimProgramiKs: degisimProgramiKs,
+      );
+}
+
+extension EgitimBilgisiModelMapper on EgitimBilgisiModel {
+  EgitimBilgisiEntity toEntity() => EgitimBilgisiEntity(
+        birim: birim,
+        altBirim: altBirim,
+        program: program,
+        kayitTarihi: kayitTarihi,
+        ayrilmaTarihi: ayrilmaTarihi,
+        durum: durum,
+        okuduguDonemYil: okuduguDonemYil,
+        bursDurumu: bursDurumu,
+        mezDerece: mezDerece,
+        islem: islem,
+      );
+}
+
+extension CezaBilgisiModelMapper on CezaBilgisiModel {
+  CezaBilgisiEntity toEntity() => CezaBilgisiEntity(
+        cezaNedeni: cezaNedeni,
+        kararSayisi: kararSayisi,
+        kararTarihi: kararTarihi,
+        ogretimYili: ogretimYili,
+        donemi: donemi,
+        verilenCeza: verilenCeza,
+        aciklama: aciklama,
+        affedilmeNedeni: affedilmeNedeni,
+        affedilmeTarihi: affedilmeTarihi,
+      );
+}
+
+extension HazirlikDurumuModelMapper on HazirlikDurumuModel {
+  HazirlikDurumuEntity toEntity() => HazirlikDurumuEntity(
+        ogretimYili: ogretimYili,
+        donemi: donemi,
+        dil: dil,
+        sinavTarihi: sinavTarihi,
+        not1: not1,
+        not2: not2,
+        durum: durum,
+        seviye: seviye,
+        kur: kur,
+        harfKodu: harfKodu,
+      );
+}
+
+extension BursVeBelgeModelMapper on BursVeBelgeModel {
+  BursVeBelgeEntity toEntity() => BursVeBelgeEntity(
+        bursTuruBelgeTuru: bursTuruBelgeTuru,
+        bursuVerenBelgeTuru: bursuVerenBelgeTuru,
+        baslangicTarihi: baslangicTarihi,
+        bitisTarihi: bitisTarihi,
+        sureAy: sureAy,
+        miktar: miktar,
+        aciklama: aciklama,
+      );
+}
+
+extension KulupToplulukEtkModelMapper on KulupToplulukEtkModel {
+  KulupToplulukEtkEntity toEntity() => KulupToplulukEtkEntity(
+        kulupAdi: kulupAdi,
+        uyeTarihi: uyeTarihi,
+        ayrilmaTarihi: ayrilmaTarihi,
+        gorev: gorev,
+        aciklama: aciklama,
+      );
+}
+
+extension DigerBilgilerEtkModelMapper on DigerBilgilerEtkModel {
+  DigerBilgilerEtkEntity toEntity() => DigerBilgilerEtkEntity(
+        turu: turu,
+        bilgi: bilgi,
+        seviyesi: seviyesi,
+        tarih: tarih,
+        belge: belge,
+        belgeVerilisTarihi: belgeVerilisTarihi,
+        kurum: kurum,
+        aciklama: aciklama,
+      );
+}
+
+extension KayitDondurmaModelMapper on KayitDondurmaModel {
+  KayitDondurmaEntity toEntity() => KayitDondurmaEntity(
+        nedeni: nedeni,
+        ogretimYili: ogretimYili,
+        donemi: donemi,
+        sure: sure,
+        kararTarihi: kararTarihi,
+        kararSayisi: kararSayisi,
+        aciklama: aciklama,
+      );
+}
+
+extension OnurYuksekOnurModelMapper on OnurYuksekOnurModel {
+  OnurYuksekOnurEntity toEntity() => OnurYuksekOnurEntity(
+        ogretimYili: ogretimYili,
+        donemi: donemi,
+        onurDurumu: onurDurumu,
+        kararTarih: kararTarih,
+        kararSayi: kararSayi,
+      );
+}
+
+extension YonetimKuruluKararModelMapper on YonetimKuruluKararModel {
+  YonetimKuruluKararEntity toEntity() => YonetimKuruluKararEntity(
+        kararTarihi: kararTarihi,
+        kararSayisi: kararSayisi,
+        karariVerenKurum: karariVerenKurum,
+        turu: turu,
+        ilgiliMakamOrgAd: ilgiliMakamOrgAd,
+        konusuVeOzeti: konusuVeOzeti,
+      );
+}
+
+extension SeminerBilgisiModelMapper on SeminerBilgisiModel {
+  SeminerBilgisiEntity toEntity() => SeminerBilgisiEntity(
+        seminerKonusu: seminerKonusu,
+        tarih: tarih,
+        ogretimYili: ogretimYili,
+        donem: donem,
+        durumu: durumu,
+        aciklama: aciklama,
+      );
+}
+
+extension YeterlilikBilgisiModelMapper on YeterlilikBilgisiModel {
+  YeterlilikBilgisiEntity toEntity() => YeterlilikBilgisiEntity(
+        sinavTarihi: sinavTarihi,
+        sonuc: sonuc,
+        yaziliNotuOrt: yaziliNotuOrt,
+        sozluNotuOrt: sozluNotuOrt,
+        genelNotOrt: genelNotOrt,
+        harfKodu: harfKodu,
+      );
+}
+
+extension ProjeBilgisiModelMapper on ProjeBilgisiModel {
+  ProjeBilgisiEntity toEntity() => ProjeBilgisiEntity(
+        ogretimYili: ogretimYili,
+        donemi: donemi,
+        konu: konu,
+        baslamaTarihi: baslamaTarihi,
+        bitirmeTarihi: bitirmeTarihi,
+        aciklama: aciklama,
+      );
+}
+
+extension TezBilgisiModelMapper on TezBilgisiModel {
+  TezBilgisiEntity toEntity() => TezBilgisiEntity(
+        tezKonusu: tezKonusu,
+        ogretimYili: ogretimYili,
+        donemi: donemi,
+        tarih: tarih,
+        aciklama: aciklama,
+      );
+}
+
+extension ArastirmaRaporuModelMapper on ArastirmaRaporuModel {
+  ArastirmaRaporuEntity toEntity() => ArastirmaRaporuEntity(
+        konusu: konusu,
+        donemi: donemi,
+        tarih: tarih,
+        basariNotu: basariNotu,
+        sonuc: sonuc,
+      );
+}
+
+extension TezIzlemeSinaviModelMapper on TezIzlemeSinaviModel {
+  TezIzlemeSinaviEntity toEntity() => TezIzlemeSinaviEntity(
+        sinavTarihi: sinavTarihi,
+        sonuc: sonuc,
+        ogretimYili: ogretimYili,
+        donemi: donemi,
+        aciklama: aciklama,
+      );
+}
+
+extension TezSavunmaSinaviModelMapper on TezSavunmaSinaviModel {
+  TezSavunmaSinaviEntity toEntity() => TezSavunmaSinaviEntity(
+        sinavTarihi: sinavTarihi,
+        ogretimYili: ogretimYili,
+        donemi: donemi,
+        durumu: durumu,
+        mezuniyetTarihi: mezuniyetTarihi,
+        tezinAdi: tezinAdi,
+      );
 }

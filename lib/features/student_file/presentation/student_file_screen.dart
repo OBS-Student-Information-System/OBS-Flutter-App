@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../../../l10n/generated/app_localizations.dart';
-import '../domain/models/student_file_model.dart';
-import '../presentation/controllers/student_file_controller.dart';
+import 'controllers/student_file_controller.dart';
 import 'student_file_detail_screen.dart';
 
+/// Hub screen for the Student File module.
+///
+/// This is a deliberately "Dumb" UI – it renders whatever
+/// [StudentFileController] provides via [StudentFileMenuUiItem] without
+/// knowing anything about the underlying data structure, icons, or business
+/// logic. All mapping decisions live in the Controller.
 class StudentFileScreen extends ConsumerWidget {
   const StudentFileScreen({super.key});
 
@@ -12,7 +18,19 @@ class StudentFileScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final studentFileAsync = ref.watch(studentFileControllerProvider);
+    final state = ref.watch(studentFileControllerProvider);
+
+    // Background refresh failure → SnackBar (preserves existing data in state)
+    ref.listen(studentFileControllerProvider, (_, next) {
+      if (next is AsyncError && next.hasValue) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(l10n.errorWithDetail(next.error.toString())),
+            backgroundColor: theme.colorScheme.error,
+          ),
+        );
+      }
+    });
 
     return Scaffold(
       backgroundColor: theme.colorScheme.surface,
@@ -23,13 +41,8 @@ class StudentFileScreen extends ConsumerWidget {
         foregroundColor: theme.colorScheme.onSurface,
       ),
       body: SafeArea(
-        child: studentFileAsync.when(
-          data: (data) {
-            if (data == null) {
-              return Center(child: Text(l10n.studentFileNotFound));
-            }
-            return _buildContent(context, ref, data, l10n, theme);
-          },
+        child: state.when(
+          data: (items) => _buildMenuList(context, ref, items, theme, l10n),
           loading: () => Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -40,7 +53,7 @@ class StudentFileScreen extends ConsumerWidget {
               ],
             ),
           ),
-          error: (error, stack) => Center(
+          error: (error, _) => Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -58,7 +71,7 @@ class StudentFileScreen extends ConsumerWidget {
                 ElevatedButton.icon(
                   onPressed: () => ref
                       .read(studentFileControllerProvider.notifier)
-                      .refreshStudentFile(),
+                      .refresh(),
                   icon: const Icon(Icons.refresh),
                   label: Text(l10n.retryButton),
                   style: ElevatedButton.styleFrom(
@@ -74,174 +87,84 @@ class StudentFileScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildContent(BuildContext context, WidgetRef ref,
-      StudentFileResponse data, AppLocalizations l10n, ThemeData theme) {
-    // We define a list of tiles representing the 16 menus.
-    final List<Map<String, dynamic>> menus = [
-      {
-        "title": l10n.sfGenelBilgiler,
-        "icon": Icons.person_outline,
-        "data": data.genelBilgiler.toJson(),
-        "isList": false
-      },
-      {
-        "title": l10n.sfEgitimBilgileri,
-        "icon": Icons.school_outlined,
-        "data": data.egitimBilgileri.map((e) => e.toJson()).toList(),
-        "isList": true
-      },
-      {
-        "title": l10n.sfCezaBilgileri,
-        "icon": Icons.gavel_outlined,
-        "data": data.cezaBilgileri.map((e) => e.toJson()).toList(),
-        "isList": true
-      },
-      {
-        "title": l10n.sfHazirlikDurumu,
-        "icon": Icons.language_outlined,
-        "data": data.hazirlikDurumu.map((e) => e.toJson()).toList(),
-        "isList": true
-      },
-      {
-        "title": l10n.sfBursVeBelgeler,
-        "icon": Icons.receipt_long_outlined,
-        "data": data.bursVeBelgeler.map((e) => e.toJson()).toList(),
-        "isList": true
-      },
-      {
-        "title": l10n.sfKulupToplulukEtk,
-        "icon": Icons.groups_outlined,
-        "data": data.kulupToplulukEtk.map((e) => e.toJson()).toList(),
-        "isList": true
-      },
-      {
-        "title": l10n.sfDigerBilgilerEtk,
-        "icon": Icons.star_border_outlined,
-        "data": data.digerBilgilerEtk.map((e) => e.toJson()).toList(),
-        "isList": true
-      },
-      {
-        "title": l10n.sfKayitDondurma,
-        "icon": Icons.pause_circle_outline,
-        "data": data.kayitDondurma.map((e) => e.toJson()).toList(),
-        "isList": true
-      },
-      {
-        "title": l10n.sfOnurYuksekOnur,
-        "icon": Icons.emoji_events_outlined,
-        "data": data.onurYuksekOnur.map((e) => e.toJson()).toList(),
-        "isList": true
-      },
-      {
-        "title": l10n.sfYonetimKuruluKarar,
-        "icon": Icons.domain_verification_outlined,
-        "data": data.yonetimKuruluKarar.map((e) => e.toJson()).toList(),
-        "isList": true
-      },
-      {
-        "title": l10n.sfSeminerBilgileri,
-        "icon": Icons.co_present_outlined,
-        "data": data.seminerBilgileri.map((e) => e.toJson()).toList(),
-        "isList": true
-      },
-      {
-        "title": l10n.sfYeterlilikBilgileri,
-        "icon": Icons.fact_check_outlined,
-        "data": data.yeterlilikBilgileri.map((e) => e.toJson()).toList(),
-        "isList": true
-      },
-      {
-        "title": l10n.sfProjeBilgileri,
-        "icon": Icons.lightbulb_outline,
-        "data": data.projeBilgileri.map((e) => e.toJson()).toList(),
-        "isList": true
-      },
-      {
-        "title": l10n.sfTezBilgileri,
-        "icon": Icons.menu_book_outlined,
-        "data": data.tezBilgileri.map((e) => e.toJson()).toList(),
-        "isList": true
-      },
-      {
-        "title": l10n.sfArastirmaRaporlari,
-        "icon": Icons.find_in_page_outlined,
-        "data": data.arastirmaRaporlari.map((e) => e.toJson()).toList(),
-        "isList": true
-      },
-      {
-        "title": l10n.sfTezIzlemeSinavlari,
-        "icon": Icons.plagiarism_outlined,
-        "data": data.tezIzlemeSinavlari.map((e) => e.toJson()).toList(),
-        "isList": true
-      },
-      {
-        "title": l10n.sfTezSavunmaSinavlari,
-        "icon": Icons.gavel_outlined,
-        "data": data.tezSavunmaSinavlari.map((e) => e.toJson()).toList(),
-        "isList": true
-      },
-    ];
-
+  Widget _buildMenuList(
+    BuildContext context,
+    WidgetRef ref,
+    List<StudentFileMenuUiItem> items,
+    ThemeData theme,
+    AppLocalizations l10n,
+  ) {
     return RefreshIndicator(
-      onRefresh: () async {
-        await ref
-            .read(studentFileControllerProvider.notifier)
-            .refreshStudentFile();
-      },
+      onRefresh: () =>
+          ref.read(studentFileControllerProvider.notifier).refresh(),
       child: ListView.builder(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.all(16),
-        itemCount: menus.length,
+        itemCount: items.length,
         itemBuilder: (context, index) {
-          final menu = menus[index];
-          final rawData = menu["data"];
+          final item = items[index];
+          return _StudentFileMenuTile(item: item, theme: theme, l10n: l10n);
+        },
+      ),
+    );
+  }
+}
 
-          // Progressive disclosure: Let's indicate if the list is empty
-          bool isEmpty = false;
-          if (menu["isList"] == true) {
-            isEmpty = (rawData as List).isEmpty;
-          }
+// ---------------------------------------------------------------------------
+// Private tile widget – extracted to keep build methods lean
+// ---------------------------------------------------------------------------
 
-          return Card(
-            elevation: 0,
-            margin: const EdgeInsets.only(bottom: 12),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-              side: BorderSide(
-                color: theme.colorScheme.outlineVariant.withOpacity(0.5),
+class _StudentFileMenuTile extends StatelessWidget {
+  const _StudentFileMenuTile({
+    required this.item,
+    required this.theme,
+    required this.l10n,
+  });
+
+  final StudentFileMenuUiItem item;
+  final ThemeData theme;
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      elevation: 0,
+      margin: const EdgeInsets.only(bottom: 12),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(
+          color: theme.colorScheme.outlineVariant.withOpacity(0.5),
+        ),
+      ),
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+        leading: Icon(
+          item.icon,
+          color: theme.colorScheme.primary,
+          size: 28,
+        ),
+        title: Text(
+          item.title,
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w600,
+            color: theme.colorScheme.onSurface,
+          ),
+        ),
+        subtitle: item.isEmpty
+            ? Text(
+                l10n.noRecords,
+                style: TextStyle(color: theme.colorScheme.outline),
+              )
+            : null,
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => StudentFileDetailScreen(
+                title: item.title,
+                data: item.data,
+                isList: item.isList,
               ),
-            ),
-            child: ListTile(
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-              leading: Icon(
-                menu["icon"] as IconData,
-                color: theme.colorScheme.primary,
-                size: 28,
-              ),
-              title: Text(
-                menu["title"] as String,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: theme.colorScheme.onSurface,
-                ),
-              ),
-              subtitle: isEmpty
-                  ? Text("Kayıt yok",
-                      style: TextStyle(color: theme.colorScheme.outline))
-                  : null,
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (context) => StudentFileDetailScreen(
-                      title: menu["title"] as String,
-                      data: menu["data"],
-                      isList: menu["isList"] as bool,
-                    ),
-                  ),
-                );
-              },
             ),
           );
         },

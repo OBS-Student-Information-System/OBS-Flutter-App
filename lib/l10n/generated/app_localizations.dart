@@ -1015,6 +1015,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Tez Savunma Sınavları'**
   String get sfTezSavunmaSinavlari;
+
+  /// No description provided for @noRecords.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt yok'**
+  String get noRecords;
 }
 
 class _AppLocalizationsDelegate

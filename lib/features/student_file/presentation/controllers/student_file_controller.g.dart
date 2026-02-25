@@ -7,12 +7,12 @@ part of 'student_file_controller.dart';
 // **************************************************************************
 
 String _$studentFileControllerHash() =>
-    r'84f24dbe060b4d58e0577e1cc6659ce7586e387e';
+    r'f6a5829206afa2e941e545bf0d52d3810f490339';
 
 /// See also [StudentFileController].
 @ProviderFor(StudentFileController)
 final studentFileControllerProvider = AutoDisposeAsyncNotifierProvider<
-    StudentFileController, StudentFileResponse?>.internal(
+    StudentFileController, List<StudentFileMenuUiItem>>.internal(
   StudentFileController.new,
   name: r'studentFileControllerProvider',
   debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
@@ -23,6 +23,6 @@ final studentFileControllerProvider = AutoDisposeAsyncNotifierProvider<
 );
 
 typedef _$StudentFileController
-    = AutoDisposeAsyncNotifier<StudentFileResponse?>;
+    = AutoDisposeAsyncNotifier<List<StudentFileMenuUiItem>>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member
