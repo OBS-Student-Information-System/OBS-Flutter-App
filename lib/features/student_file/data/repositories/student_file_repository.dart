@@ -34,7 +34,19 @@ class StudentFileRepositoryImpl implements IStudentFileRepository {
       }
 
       // 2. Prepare API Request
-      final cookies = _authBox.get(StorageConstants.keyAuthCookies) as String?;
+      final Object? cookiesRaw = _authBox.get(StorageConstants.keyAuthCookies);
+      Map<String, dynamic>? cookies;
+
+      if (cookiesRaw is Map) {
+        cookies = Map<String, dynamic>.from(cookiesRaw);
+      } else if (cookiesRaw is String) {
+        try {
+          cookies = jsonDecode(cookiesRaw) as Map<String, dynamic>;
+        } catch (e) {
+          AppLogger.w(LogTag.auth, 'Failed to decode auth cookies string: $e');
+        }
+      }
+
       if (cookies == null || cookies.isEmpty) {
         AppLogger.w(
             LogTag.auth, 'No auth cookies found for Student File request');
@@ -52,8 +64,12 @@ class StudentFileRepositoryImpl implements IStudentFileRepository {
       );
 
       // 3. Process Response
-      if (response.data[ApiConstants.status] == ApiConstants.statusSuccess) {
-        final data = response.data[ApiConstants.data] as Map<String, dynamic>;
+      final responseData = response.data is String
+          ? jsonDecode(response.data) as Map<String, dynamic>
+          : response.data as Map<String, dynamic>;
+
+      if (responseData[ApiConstants.status] == ApiConstants.statusSuccess) {
+        final data = responseData[ApiConstants.data] as Map<String, dynamic>;
 
         // Cache the raw JSON string
         await _studentFileBox.put(
@@ -62,8 +78,8 @@ class StudentFileRepositoryImpl implements IStudentFileRepository {
         return StudentFileResponse.fromJson(data);
       } else {
         final message =
-            response.data[ApiConstants.message] ?? 'Öğrenci dosyası alınamadı';
-        final errorCode = response.data[ApiConstants.errorCode];
+            responseData[ApiConstants.message] ?? 'Öğrenci dosyası alınamadı';
+        final errorCode = responseData[ApiConstants.errorCode];
 
         if (errorCode == 'SESSION_EXPIRED' || errorCode == 'NO_SESSION') {
           throw AuthFailure(message);

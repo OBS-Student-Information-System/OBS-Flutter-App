@@ -28,7 +28,7 @@ class StudentFileScreen extends ConsumerWidget {
             if (data == null) {
               return Center(child: Text(l10n.studentFileNotFound));
             }
-            return _buildContent(context, data, l10n, theme);
+            return _buildContent(context, ref, data, l10n, theme);
           },
           loading: () => Center(
             child: Column(
@@ -74,8 +74,8 @@ class StudentFileScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildContent(BuildContext context, StudentFileResponse data,
-      AppLocalizations l10n, ThemeData theme) {
+  Widget _buildContent(BuildContext context, WidgetRef ref,
+      StudentFileResponse data, AppLocalizations l10n, ThemeData theme) {
     // We define a list of tiles representing the 16 menus.
     final List<Map<String, dynamic>> menus = [
       {
@@ -184,7 +184,9 @@ class StudentFileScreen extends ConsumerWidget {
 
     return RefreshIndicator(
       onRefresh: () async {
-        // ... handled by riverpod
+        await ref
+            .read(studentFileControllerProvider.notifier)
+            .refreshStudentFile();
       },
       child: ListView.builder(
         physics: const AlwaysScrollableScrollPhysics(),
