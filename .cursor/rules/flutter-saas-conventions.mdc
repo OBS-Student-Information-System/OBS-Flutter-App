@@ -1,0 +1,82 @@
+---
+description: Flutter/Dart conventions for the OBS multi-tenant SaaS app - Clean Architecture, Riverpod patterns, tenant config, and strict error handling
+globs: "**/*.dart"
+alwaysApply: false
+---
+
+# Flutter SaaS Conventions
+
+## Architecture (Clean Architecture per Feature)
+```
+lib/features/<module>/
+├── data/           # DTOs, repositories, datasources
+├── domain/         # Entities, repository interfaces
+└── presentation/   # Screens, controllers, widgets
+```
+Note: This structure may be refactored. Think modularly, don't hard-bind to current paths.
+
+## State Management (Riverpod)
+- Use `@riverpod` code generation for all providers/controllers
+- Repositories: `@Riverpod(keepAlive: true)`
+- Controllers: `@riverpod` (auto-dispose)
+- NEVER use `setState()` — use `AsyncValue` pattern
+- Pull-to-refresh via `ref.invalidateSelf()`
+- Background errors → SnackBar via `ref.listen`, NOT state destruction
+
+## Data Flow
+- **SWR Stream pattern** for data-heavy modules (grades): Cache → Network → Fresh yield
+- **SWR Future pattern** for simple modules (schedule): Return cache, fetch in background
+- UI NEVER sees DTOs — always map to Entity via `toEntity()`
+- All network/cache errors mapped to `Failure` hierarchy, never raw exceptions
+
+## Tenant Config
+- Access via `ref.watch(tenantConfigProvider)` — NEVER hardcode tenant values
+- Colors from Theme Engine (`Theme.of(context)`) — NEVER `Colors.red` or `0xFF...`
+- Feature flags from `config.modules.<module>.enabled`
+- Institution info from `config.institution`
+- User-visible text from `AppLocalizations.of(context)!` — NEVER literal strings
+
+## Strict Error Handling & Logging (ZERO SILENT FAILURES)
+Empty catch blocks are **strictly forbidden**. Every catch MUST:
+1. Log the error with `AppLogger` including context (module, operation, parameters)
+2. Map to a `Failure` subclass for upstream consumption
+3. Either re-throw as `Failure` or report to the user via UI (SnackBar/error state)
+
+```dart
+// FORBIDDEN — silent swallow
+try { await fetchData(); } catch (_) {}
+
+// FORBIDDEN — catch with only a log, no upstream notification
+try { await fetchData(); } catch (e) { log(e); }
+
+// REQUIRED — log + map + propagate
+try {
+  await fetchData();
+} catch (e, st) {
+  AppLogger.e(LogTag.grades, 'Failed to fetch grades', error: e, stackTrace: st);
+  throw _mapToFailure(e);
+}
+```
+
+The ONLY exception: SWR pattern where cache exists — a network failure may be silently logged BUT only if stale cached data was already yielded to the UI. Even then, the error MUST be logged with `AppLogger.w()`.
+
+## Error Mapping
+```dart
+Failure _mapToFailure(Object e) {
+  if (e is DioException) → NetworkFailure / ServerFailure
+  if (e is HiveError) → CacheFailure
+  else → UnknownFailure
+}
+```
+
+## Performance Rules
+- Never use `Opacity` widget on complex subtrees — use color alpha
+- Avoid `IntrinsicHeight` — use fixed `SizedBox`
+- Prefer `Hive.box()` over `Hive.openBox()` when box is already open
+- Capture `ref.read` results before async gaps
+- Use `HashMap` lookups instead of `list.firstWhere` in loops
+
+## Logging
+- Use `AppLogger` (static API) — NEVER `print()` or `debugPrint()`
+- Tags: `LogTag.auth`, `LogTag.network`, `LogTag.cache`, `LogTag.grades`, etc.
+- Every catch block MUST include an `AppLogger` call with error + stackTrace

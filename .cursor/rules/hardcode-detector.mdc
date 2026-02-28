@@ -1,0 +1,51 @@
+---
+description: Hardcode Hunter (Zero Tolerance) - Detects hardcoded values, theme violations, and l10n violations in the SaaS architecture
+alwaysApply: true
+---
+
+# Hardcode Detection Protocol (Zero Tolerance)
+
+## Rule
+When reviewing or writing code, if you detect ANY of the violations below — **STOP the current task immediately**.
+
+## Action
+Report to the user:
+> "HARDCODE/İHLAL TESPİTİ: `[file:line]` — `[the violation]`. Bunu SaaS yapısına uygun olarak düzeltelim mi?"
+
+## Violation Category 1: Hardcoded Values
+
+### Flutter Side
+- URLs: `"https://obs.ozal.edu.tr"` → must come from tenant config
+- Institution names: `"MTÜ"`, `"Malatya Turgut Özal"` → `config.institution.nameShort`
+- Feature flags: `if (true)` → `config.modules.<module>.enabled`
+- API endpoints or base URLs embedded in code
+
+### Backend Side
+- Domain URLs outside `core/config.py`
+- CSS selectors outside `SELECTORS` dict in `core/config.py`
+- Error messages containing institution-specific names
+- Endpoint paths not defined in config constants
+
+## Violation Category 2: Theme Engine Bypass (FLUTTER — FORBIDDEN)
+The project has a Theme Engine that generates all visual tokens from tenant config. Direct color usage in UI code is **strictly forbidden**:
+- `Colors.red`, `Colors.blue`, `Colors.grey` → FORBIDDEN
+- `Color(0xFF...)`, `Color.fromARGB(...)` → FORBIDDEN
+- Any HEX literal in UI widgets → FORBIDDEN
+
+All colors MUST be read from the theme via `Theme.of(context)` or the tenant config provider. The ONLY exception is `Colors.transparent` and explicit opacity modifiers on theme-derived colors.
+
+## Violation Category 3: Localization (l10n) Bypass (FLUTTER — FORBIDDEN)
+The project uses Flutter l10n (`app_tr.arb`, `app_en.arb`). Writing user-visible strings directly in Dart code is **strictly forbidden**:
+- `"Giriş Yap"`, `"Hata oluştu"`, `"Yükleniyor..."` → FORBIDDEN
+- `Text("any Turkish string")` → FORBIDDEN
+- `Text("any English string")` → FORBIDDEN
+- `SnackBar(content: Text("..."))` with literal text → FORBIDDEN
+
+All user-visible text MUST come from `AppLocalizations.of(context)!.keyName` (or the `context.l10n` extension if defined). If a key doesn't exist, ADD it to both `.arb` files first.
+
+## Exceptions (ONLY these are acceptable)
+- **Universal UI constants** in `core/constants/` that apply to ALL tenants equally (e.g., layout paddings, animation durations, Hive type IDs). School-specific data (colors, URLs, names) can NEVER be a constant.
+- Test fixtures and mock data
+- `Colors.transparent` and opacity modifiers on theme colors
+- Logging/debug strings (not shown to users)
+- Framework-required values (Hive type adapters, route names)
