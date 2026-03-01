@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../../core/widgets/module_guard.dart';
 import 'controller/grades_controller.dart';
 import 'widgets/grade_card.dart';
 
@@ -44,156 +45,159 @@ class GradesScreen extends ConsumerWidget {
       }
     });
 
-    return Scaffold(
-      backgroundColor: colorScheme.surfaceContainerLow, // P2-3
-      appBar: AppBar(
-        title: Text(l10n.gradesTitle),
-        backgroundColor: colorScheme.primary,
-        foregroundColor: colorScheme.onPrimary,
-        elevation: 0,
-      ),
-      body: Column(
-        children: [
-          // Semester Filter
-          termsAsync.when(
-            data: (terms) {
-              if (terms.isEmpty) return const SizedBox.shrink();
+    return ModuleGuard(
+      moduleKey: 'grades',
+      child: Scaffold(
+        backgroundColor: colorScheme.surfaceContainerLow, // P2-3
+        appBar: AppBar(
+          title: Text(l10n.gradesTitle),
+          backgroundColor: colorScheme.primary,
+          foregroundColor: colorScheme.onPrimary,
+          elevation: 0,
+        ),
+        body: Column(
+          children: [
+            // Semester Filter
+            termsAsync.when(
+              data: (terms) {
+                if (terms.isEmpty) return const SizedBox.shrink();
 
-              // TODO(P2): Anti-pattern — state mutation during build via Future.microtask.
-              // Ideally, SelectedTerm.build() should resolve the default term itself
-              // by watching availableTermsProvider, removing the need for this workaround.
-              final currentTerm = selectedTerm ?? terms.first['term_id'];
+                // TODO(P2): Anti-pattern — state mutation during build via Future.microtask.
+                // Ideally, SelectedTerm.build() should resolve the default term itself
+                // by watching availableTermsProvider, removing the need for this workaround.
+                final currentTerm = selectedTerm ?? terms.first['term_id'];
 
-              if (selectedTerm == null) {
-                Future.microtask(() {
-                  ref
-                      .read(selectedTermProvider.notifier)
-                      .setTerm(terms.first['term_id']);
-                });
-              }
-
-              return Container(
-                padding: const EdgeInsets.all(16),
-                color: Colors.white,
-                child: Row(
-                  children: [
-                    Text(
-                      l10n.termLabel,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: colorScheme.onSurface,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        decoration: BoxDecoration(
-                          color: colorScheme.surface,
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(
-                            color: colorScheme.primary.withValues(alpha: 0.2),
-                          ),
-                        ),
-                        child: DropdownButtonHideUnderline(
-                          child: DropdownButton<String>(
-                            value: currentTerm,
-                            isExpanded: true,
-                            icon: Icon(Icons.arrow_drop_down,
-                                color: colorScheme.primary),
-                            items: terms.map((term) {
-                              return DropdownMenuItem(
-                                value: term['term_id'],
-                                child: Text(
-                                  term['term_name']!,
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: colorScheme.onSurface,
-                                  ),
-                                ),
-                              );
-                            }).toList(),
-                            onChanged: (value) {
-                              if (value != null) {
-                                ref
-                                    .read(selectedTermProvider.notifier)
-                                    .setTerm(value);
-                              }
-                            },
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            },
-            loading: () => const LinearProgressIndicator(minHeight: 2),
-            error: (_, __) => const SizedBox.shrink(),
-          ),
-
-          // Grades List
-          Expanded(
-            child: gradesState.when(
-              // Data State (Success or Cached)
-              data: (allGrades) {
-                if (allGrades.isEmpty) {
-                  return _buildEmptyState(colorScheme, l10n);
+                if (selectedTerm == null) {
+                  Future.microtask(() {
+                    ref
+                        .read(selectedTermProvider.notifier)
+                        .setTerm(terms.first['term_id']);
+                  });
                 }
 
-                return RefreshIndicator(
-                  onRefresh: () => ref
-                      .read(gradesControllerProvider.notifier)
-                      .refreshGrades(),
-                  child: ListView.builder(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    itemCount: allGrades.length,
-                    itemBuilder: (context, index) {
-                      final grade = allGrades[index];
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: GradeCard(
-                          grade: grade,
-                          onTap: () {
-                            ref
-                                .read(gradesControllerProvider.notifier)
-                                .markGradeAsSeen(
-                                    grade.courseCode, grade.termId);
-                          },
+                return Container(
+                  padding: const EdgeInsets.all(16),
+                  color: Colors.white,
+                  child: Row(
+                    children: [
+                      Text(
+                        l10n.termLabel,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: colorScheme.onSurface,
                         ),
-                      );
-                    },
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          decoration: BoxDecoration(
+                            color: colorScheme.surface,
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(
+                              color: colorScheme.primary.withValues(alpha: 0.2),
+                            ),
+                          ),
+                          child: DropdownButtonHideUnderline(
+                            child: DropdownButton<String>(
+                              value: currentTerm,
+                              isExpanded: true,
+                              icon: Icon(Icons.arrow_drop_down,
+                                  color: colorScheme.primary),
+                              items: terms.map((term) {
+                                return DropdownMenuItem(
+                                  value: term['term_id'],
+                                  child: Text(
+                                    term['term_name']!,
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      color: colorScheme.onSurface,
+                                    ),
+                                  ),
+                                );
+                              }).toList(),
+                              onChanged: (value) {
+                                if (value != null) {
+                                  ref
+                                      .read(selectedTermProvider.notifier)
+                                      .setTerm(value);
+                                }
+                              },
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 );
               },
+              loading: () => const LinearProgressIndicator(minHeight: 2),
+              error: (_, __) => const SizedBox.shrink(),
+            ),
 
-              // Loading State (Initial Fetch)
-              loading: () => const Center(child: CircularProgressIndicator()),
+            // Grades List
+            Expanded(
+              child: gradesState.when(
+                // Data State (Success or Cached)
+                data: (allGrades) {
+                  if (allGrades.isEmpty) {
+                    return _buildEmptyState(colorScheme, l10n);
+                  }
 
-              // Error State
-              error: (error, stack) => Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(Icons.error_outline,
-                        size: 48, color: Colors.red),
-                    const SizedBox(height: 16),
-                    Text(l10n.errorWithDetail(error.toString())),
-                    const SizedBox(height: 16),
-                    ElevatedButton(
-                      onPressed: () => ref
-                          .read(gradesControllerProvider.notifier)
-                          .refreshGrades(),
-                      child: Text(l10n.retryButton),
+                  return RefreshIndicator(
+                    onRefresh: () => ref
+                        .read(gradesControllerProvider.notifier)
+                        .refreshGrades(),
+                    child: ListView.builder(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 8),
+                      itemCount: allGrades.length,
+                      itemBuilder: (context, index) {
+                        final grade = allGrades[index];
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: GradeCard(
+                            grade: grade,
+                            onTap: () {
+                              ref
+                                  .read(gradesControllerProvider.notifier)
+                                  .markGradeAsSeen(
+                                      grade.courseCode, grade.termId);
+                            },
+                          ),
+                        );
+                      },
                     ),
-                  ],
+                  );
+                },
+
+                // Loading State (Initial Fetch)
+                loading: () => const Center(child: CircularProgressIndicator()),
+
+                // Error State
+                error: (error, stack) => Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.error_outline,
+                          size: 48, color: Colors.red),
+                      const SizedBox(height: 16),
+                      Text(l10n.errorWithDetail(error.toString())),
+                      const SizedBox(height: 16),
+                      ElevatedButton(
+                        onPressed: () => ref
+                            .read(gradesControllerProvider.notifier)
+                            .refreshGrades(),
+                        child: Text(l10n.retryButton),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

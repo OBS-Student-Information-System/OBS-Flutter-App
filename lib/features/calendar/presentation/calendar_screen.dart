@@ -3,6 +3,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../core/theme/theme_generator.dart';
+import '../../../../core/widgets/module_guard.dart';
 import '../data/calendar_repository.dart';
 import '../domain/entities/calendar_entity.dart';
 
@@ -49,7 +50,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     final calendarAsync = ref.watch(academicCalendarProvider);
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
+    return ModuleGuard(
+      moduleKey: 'calendar',
+      child: Scaffold(
       appBar: AppBar(
         title: Text(l10n.academicCalendarTitle),
       ),
@@ -79,7 +82,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
           );
         },
       ),
-    );
+    ));
   }
 }
 

@@ -11,6 +11,7 @@ import 'models/calendar_hive_model.dart';
 import '../domain/repositories/i_calendar_repository.dart';
 import '../../../../core/constants/api_constants.dart';
 import '../../../../core/constants/storage_constants.dart';
+import '../../../../core/error/failure.dart';
 
 import '../../../../core/providers/session_provider.dart';
 
@@ -71,6 +72,13 @@ class CalendarRepository implements ICalendarRepository {
         ApiConstants.action: ApiConstants.actionGetCalendar,
         ApiConstants.cookies: cookies,
       });
+
+      final errorCode = response.data[ApiConstants.errorCode] as String?;
+      if (response.statusCode == 401 ||
+          errorCode == ApiConstants.errorCodeSessionExpired ||
+          errorCode == ApiConstants.errorCodeNoSession) {
+        throw const AuthFailure('Oturum süresi doldu');
+      }
 
       if (response.data[ApiConstants.status] == ApiConstants.statusSuccess) {
         final List<dynamic> data = response.data[ApiConstants.data];

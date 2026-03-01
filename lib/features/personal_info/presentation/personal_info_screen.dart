@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../application/personal_info_provider.dart';
 import '../domain/personal_info_model.dart';
+import '../../../../core/widgets/module_guard.dart';
 import 'widgets/yoksis_banner.dart';
 import 'widgets/personal_info_cards.dart';
 
@@ -15,7 +16,9 @@ class PersonalInfoScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final personalInfoAsync = ref.watch(personalInfoProvider);
 
-    return Scaffold(
+    return ModuleGuard(
+      moduleKey: 'personal_info',
+      child: Scaffold(
       backgroundColor: theme.colorScheme.surface,
       appBar: AppBar(
         title: Text(l10n.personalInfoTitle),
@@ -56,7 +59,7 @@ class PersonalInfoScreen extends ConsumerWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 
   Widget _buildContent(

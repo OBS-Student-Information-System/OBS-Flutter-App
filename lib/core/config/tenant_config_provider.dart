@@ -121,46 +121,15 @@ class ModuleConfig {
   }
 }
 
-/// Riverpod provider for tenant configuration
-/// Loads config from bundled asset (build-time configuration)
+/// Riverpod provider for tenant configuration.
+/// Loads config from bundled asset (build-time configuration).
+/// Fails fast if config cannot be loaded — no silent fallback.
 @Riverpod(keepAlive: true)
 Future<TenantConfig> tenantConfig(TenantConfigRef ref) async {
-  try {
-    // Read tenant.json from assets (copied during build) with timeout
-    final jsonString = await rootBundle
-        .loadString('assets/config/tenant.json')
-        .timeout(const Duration(seconds: 2));
+  final jsonString = await rootBundle
+      .loadString('assets/config/tenant.json')
+      .timeout(const Duration(seconds: 5));
 
-    final json = jsonDecode(jsonString) as Map<String, dynamic>;
-    return TenantConfig.fromJson(json);
-  } catch (e) {
-    print('CRITICAL: Failed to load tenant.json from assets! Error: $e');
-    // Fallback Config (Turgut Ozal)
-    // TODO: remove fallback
-    return TenantConfig(
-      tenantId: 'ozal',
-      version: '1.0',
-      institution: const InstitutionInfo(
-        nameFull: 'Malatya Turgut Özal Üniversitesi',
-        nameShort: 'MTÜ',
-        obsBaseUrl: 'https://mtu-obs-backend.vercel.app/api',
-      ),
-      branding: const BrandingAssets(assets: {}),
-      themeConfig: const ThemeConfig(
-        mode: 'light',
-        palette: ColorPalette(
-          primary: '#D32F2F', // MTU Red
-        ),
-        shapes: ShapeConfig(radiusBase: 8),
-      ),
-      modules: {
-        'grades': const ModuleConfig(enabled: true),
-        'schedule': const ModuleConfig(enabled: true),
-        'food': const ModuleConfig(
-          enabled: true,
-          settings: {'menu_url': 'https://sksdb.ozal.edu.tr/yemek_listesi'},
-        ),
-      },
-    );
-  }
+  final json = jsonDecode(jsonString) as Map<String, dynamic>;
+  return TenantConfig.fromJson(json);
 }

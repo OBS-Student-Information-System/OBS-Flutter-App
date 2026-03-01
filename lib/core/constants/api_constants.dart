@@ -22,6 +22,10 @@ class ApiConstants {
   static const String statusSuccess = 'success';
   static const String statusError = 'error';
 
+  // Error Codes
+  static const String errorCodeSessionExpired = 'SESSION_EXPIRED';
+  static const String errorCodeNoSession = 'NO_SESSION';
+
   // Request Keys
   static const String action = 'action';
   static const String username = 'username';

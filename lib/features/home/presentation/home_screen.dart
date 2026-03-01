@@ -42,9 +42,9 @@ class HomeScreen extends ConsumerWidget {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          // Left Column: Dining (Tall)
+                          // Left Column: Food Menu (Tall)
                           Expanded(
-                            child: DiningMiniWidget(menu: metrics.dailyMenu),
+                            child: FoodMenuWidget(menu: metrics.dailyMenu),
                           ),
                           const SizedBox(width: 16),
                           // Right Column: Notlar + Countdown (Stacked)

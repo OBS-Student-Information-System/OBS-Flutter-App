@@ -52,10 +52,10 @@ class DashboardCard extends StatelessWidget {
   }
 }
 
-// --- Dining Mini Widget (Shows all 4 meals) ---
-class DiningMiniWidget extends StatelessWidget {
+// --- Food Menu Mini Widget (Shows all 4 meals) ---
+class FoodMenuWidget extends StatelessWidget {
   final FoodMenu? menu;
-  const DiningMiniWidget({super.key, this.menu});
+  const FoodMenuWidget({super.key, this.menu});
 
   @override
   Widget build(BuildContext context) {

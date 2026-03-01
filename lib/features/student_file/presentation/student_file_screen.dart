@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/widgets/module_guard.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import 'controllers/student_file_controller.dart';
 import 'student_file_detail_screen.dart';
@@ -32,7 +33,9 @@ class StudentFileScreen extends ConsumerWidget {
       }
     });
 
-    return Scaffold(
+    return ModuleGuard(
+      moduleKey: 'student_file',
+      child: Scaffold(
       backgroundColor: theme.colorScheme.surface,
       appBar: AppBar(
         title: Text(l10n.studentFileTitle),
@@ -95,7 +98,7 @@ class StudentFileScreen extends ConsumerWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 
   Widget _buildMenuList(

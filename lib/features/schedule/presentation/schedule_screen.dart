@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../data/schedule_repository.dart';
 import '../../../../core/theme/theme_generator.dart';
+import '../../../../core/widgets/module_guard.dart';
 import '../domain/schedule_model.dart';
 
 class ScheduleScreen extends ConsumerStatefulWidget {
@@ -46,7 +47,9 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen>
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
+    return ModuleGuard(
+      moduleKey: 'schedule',
+      child: Scaffold(
       appBar: AppBar(
         title: Text(l10n.scheduleTitle),
         bottom: TabBar(
@@ -89,7 +92,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen>
           );
         },
       ),
-    );
+    ));
   }
 
   Widget _buildEmptyState(ThemeData theme, AppLocalizations l10n) {

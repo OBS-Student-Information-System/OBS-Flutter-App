@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:printing/printing.dart';
 import '../../../../l10n/generated/app_localizations.dart';
+import '../../../../core/widgets/module_guard.dart';
 import '../data/transcript_repository.dart';
 
 class TranscriptScreen extends ConsumerStatefulWidget {
@@ -99,7 +100,9 @@ class _TranscriptScreenState extends ConsumerState<TranscriptScreen> {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
+    return ModuleGuard(
+      moduleKey: 'transcript',
+      child: Scaffold(
       backgroundColor: theme.colorScheme.surface,
       appBar: AppBar(
         title: Text(l10n.transcriptTitle),
@@ -116,7 +119,7 @@ class _TranscriptScreenState extends ConsumerState<TranscriptScreen> {
         ],
       ),
       body: _buildBody(theme, l10n),
-    );
+    ));
   }
 
   Widget _buildBody(ThemeData theme, AppLocalizations l10n) {

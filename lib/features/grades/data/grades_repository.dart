@@ -86,6 +86,12 @@ class GradesRepository implements IGradesRepository {
       if (response.data is Map<String, dynamic>) {
         final data = response.data as Map<String, dynamic>;
 
+        final errorCode = data[ApiConstants.errorCode] as String?;
+        if (errorCode == ApiConstants.errorCodeSessionExpired ||
+            errorCode == ApiConstants.errorCodeNoSession) {
+          throw const AuthFailure('Oturum süresi doldu');
+        }
+
         if (data[ApiConstants.status] == ApiConstants.statusSuccess) {
           final gradesData = data[ApiConstants.data] as List;
 
@@ -125,7 +131,11 @@ class GradesRepository implements IGradesRepository {
   }
 
   Failure _mapToFailure(Object e) {
+    if (e is Failure) return e;
     if (e is DioException) {
+      if (e.response?.statusCode == 401) {
+        return const AuthFailure('Oturum süresi doldu');
+      }
       switch (e.type) {
         case DioExceptionType.connectionTimeout:
         case DioExceptionType.sendTimeout:
