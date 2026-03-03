@@ -44,7 +44,6 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen>
   @override
   Widget build(BuildContext context) {
     final scheduleAsync = ref.watch(scheduleProvider);
-    final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
 
     return ModuleGuard(
@@ -69,30 +68,54 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen>
             controller: _tabController,
             children: _days.map((dayKey) {
               final lessons = schedule[dayKey] ?? [];
-              if (lessons.isEmpty) {
-                return _buildEmptyState(theme, l10n);
-              }
-              return ListView.builder(
-                padding: const EdgeInsets.all(16),
-                itemCount: lessons.length,
-                itemBuilder: (context, index) {
-                  // Check if this is today's tab
-                  final now = DateTime.now();
-                  final todayIndex = now.weekday - 1;
-                  final isToday = (todayIndex >= 0 && todayIndex <= 4) &&
-                      (int.tryParse(dayKey) == now.weekday);
+              // Check if this is today's tab
+              final now = DateTime.now();
+              final todayIndex = now.weekday - 1;
+              final isToday = (todayIndex >= 0 && todayIndex <= 4) &&
+                  (int.tryParse(dayKey) == now.weekday);
 
-                  return _LessonCard(
-                    lesson: lessons[index],
-                    isToday: isToday,
-                  );
-                },
+              return ScheduleDayList(
+                lessons: lessons,
+                isToday: isToday,
               );
             }).toList(),
           );
         },
       ),
     ));
+  }
+}
+
+class ScheduleDayList extends StatelessWidget {
+  final List<ScheduleLesson> lessons;
+  final bool isToday;
+
+  const ScheduleDayList({
+    super.key,
+    required this.lessons,
+    this.isToday = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
+
+    if (lessons.isEmpty) {
+      return _buildEmptyState(theme, l10n);
+    }
+
+    return ListView.builder(
+      padding: const EdgeInsets.all(16),
+      itemCount: lessons.length,
+      itemBuilder: (context, index) {
+        final lesson = lessons[index];
+        return _LessonCard(
+          lesson: lesson,
+          isToday: isToday,
+        );
+      },
+    );
   }
 
   Widget _buildEmptyState(ThemeData theme, AppLocalizations l10n) {

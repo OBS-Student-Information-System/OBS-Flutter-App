@@ -33,6 +33,7 @@ dependencies:
   cupertino_icons: ^1.0.6
   printing: ^5.14.2
   pdf: ^3.11.3
+  url_launcher: ^6.3.0
   
   # --- Code Generation Annotations ---
   freezed_annotation: ^2.4.4
