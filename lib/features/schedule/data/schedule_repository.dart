@@ -41,10 +41,6 @@ final scheduleProvider = FutureProvider<WeeklySchedule>((ref) async {
   return repository.getSchedule();
 });
 
-/// Alias provider for advisor schedule (uses the same backend action and
-/// SWR strategy as the main schedule provider).
-final advisorScheduleProvider = scheduleProvider;
-
 /// Repository for class schedule with stale-while-revalidate caching strategy.
 class ScheduleRepository implements IScheduleRepository {
   final Dio _dio;
