@@ -7,7 +7,7 @@ part of 'student_file_controller.dart';
 // **************************************************************************
 
 String _$studentFileControllerHash() =>
-    r'876ca87fca4835f7baa1981adaba163bc98a67d7';
+    r'683b2bdb53fb80de6348b1b08d75469b9ab6ab3a';
 
 /// See also [StudentFileController].
 @ProviderFor(StudentFileController)

@@ -9,6 +9,7 @@ import '../../../schedule/presentation/schedule_screen.dart';
 import '../../../user_manual/presentation/user_manual_screen.dart';
 import '../../../personal_info/presentation/personal_info_screen.dart';
 import '../../../student_file/presentation/student_file_screen.dart';
+import '../../../advisor_info/presentation/advisor_info_screen.dart';
 
 // --- Base Card ---
 class DashboardCard extends StatelessWidget {
@@ -437,19 +438,11 @@ class OtherModulesWidget extends StatelessWidget {
                 label: l10n.userManualTitle,
                 color: colorScheme.primary,
                 onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (_) => const UserManualScreen())),
-              ),
-              const SizedBox(width: 12),
-              _ModuleBtn(
-                icon: Icons.person_outline,
-                label: l10n.personalInfoTitle,
-                color: colorScheme.secondary,
-                onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (_) => const PersonalInfoScreen())),
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const UserManualScreen(),
+                  ),
+                ),
               ),
               const Spacer(),
             ],
@@ -458,16 +451,40 @@ class OtherModulesWidget extends StatelessWidget {
           Row(
             children: [
               _ModuleBtn(
+                icon: Icons.person_outline,
+                label: l10n.personalInfoTitle,
+                color: colorScheme.secondary,
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const PersonalInfoScreen(),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              _ModuleBtn(
                 icon: Icons.folder_shared_outlined,
                 label: l10n.studentFileTitle,
                 color: appColors.special,
                 onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (_) => const StudentFileScreen())),
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const StudentFileScreen(),
+                  ),
+                ),
               ),
-              const Spacer(),
-              const Spacer(),
+              const SizedBox(width: 12),
+              _ModuleBtn(
+                icon: Icons.badge_outlined,
+                label: 'Danışman',
+                color: colorScheme.tertiary,
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const AdvisorInfoScreen(),
+                  ),
+                ),
+              ),
               const Spacer(),
             ],
           ),
