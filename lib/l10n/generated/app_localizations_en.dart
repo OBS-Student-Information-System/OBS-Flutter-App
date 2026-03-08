@@ -490,4 +490,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noRecords => 'No records';
+
+  @override
+  String get gpaHistoryTitle => 'GPA History';
+
+  @override
+  String get gpaHistoryEmpty =>
+      'Your academic history has not been created yet.';
+
+  @override
+  String get gpaHistorySyncing => 'Updating...';
+
+  @override
+  String get gpaHistoryAgnoLabel => 'Cumulative GPA';
+
+  @override
+  String get gpaHistoryYanoLabel => 'Term GPA';
+
+  @override
+  String gpaHistoryTrendUp(String delta) {
+    return '+$delta';
+  }
+
+  @override
+  String gpaHistoryTrendDown(String delta) {
+    return '$delta';
+  }
+
+  @override
+  String get gpaHistoryCreditsLabel => 'Total Credits';
+
+  @override
+  String get gpaHistoryEctsLabel => 'Total ECTS';
+
+  @override
+  String get gpaHistoryCoursesLabel => 'Courses Taken';
 }

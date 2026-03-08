@@ -13,6 +13,7 @@ class ApiConstants {
   static const String actionGetStudentFile = 'get_student_file';
   static const String actionGetAdvisorInfo = 'get_advisor_info';
   static const String actionGetAdvisorSchedule = 'get_advisor_schedule';
+  static const String actionGetGpaHistory = 'get_gpa_history';
 
   // Response Keys
   static const String status = 'status';

@@ -165,5 +165,18 @@
   "sfArastirmaRaporlari": "Research / Reports",
   "sfTezIzlemeSinavlari": "Thesis Monitoring Exams",
   "sfTezSavunmaSinavlari": "Thesis Defense Exams",
-  "noRecords": "No records"
+  "noRecords": "No records",
+
+  "gpaHistoryTitle": "GPA History",
+  "gpaHistoryEmpty": "Your academic history has not been created yet.",
+  "gpaHistorySyncing": "Updating...",
+  "gpaHistoryAgnoLabel": "Cumulative GPA",
+  "gpaHistoryYanoLabel": "Term GPA",
+  "gpaHistoryTrendUp": "+{delta}",
+  "@gpaHistoryTrendUp": { "placeholders": { "delta": { "type": "String" } } },
+  "gpaHistoryTrendDown": "{delta}",
+  "@gpaHistoryTrendDown": { "placeholders": { "delta": { "type": "String" } } },
+  "gpaHistoryCreditsLabel": "Total Credits",
+  "gpaHistoryEctsLabel": "Total ECTS",
+  "gpaHistoryCoursesLabel": "Courses Taken"
 }

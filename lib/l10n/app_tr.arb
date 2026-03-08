@@ -228,5 +228,18 @@
   "sfArastirmaRaporlari": "Araştırma / Raporları",
   "sfTezIzlemeSinavlari": "Tez İzleme Sınavları",
   "sfTezSavunmaSinavlari": "Tez Savunma Sınavları",
-  "noRecords": "Kayıt yok"
+  "noRecords": "Kayıt yok",
+
+  "gpaHistoryTitle": "Dönem Ortalamaları",
+  "gpaHistoryEmpty": "Henüz akademik geçmişin oluşmamış.",
+  "gpaHistorySyncing": "Güncelleniyor...",
+  "gpaHistoryAgnoLabel": "Genel Not Ort.",
+  "gpaHistoryYanoLabel": "Dönem Ort.",
+  "gpaHistoryTrendUp": "+{delta}",
+  "@gpaHistoryTrendUp": { "placeholders": { "delta": { "type": "String" } } },
+  "gpaHistoryTrendDown": "{delta}",
+  "@gpaHistoryTrendDown": { "placeholders": { "delta": { "type": "String" } } },
+  "gpaHistoryCreditsLabel": "Toplam Kredi",
+  "gpaHistoryEctsLabel": "Toplam AKTS",
+  "gpaHistoryCoursesLabel": "Alınan Ders Sayısı"
 }

@@ -490,4 +490,38 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get noRecords => 'Kayıt yok';
+
+  @override
+  String get gpaHistoryTitle => 'Dönem Ortalamaları';
+
+  @override
+  String get gpaHistoryEmpty => 'Henüz akademik geçmişin oluşmamış.';
+
+  @override
+  String get gpaHistorySyncing => 'Güncelleniyor...';
+
+  @override
+  String get gpaHistoryAgnoLabel => 'Genel Not Ort.';
+
+  @override
+  String get gpaHistoryYanoLabel => 'Dönem Ort.';
+
+  @override
+  String gpaHistoryTrendUp(String delta) {
+    return '+$delta';
+  }
+
+  @override
+  String gpaHistoryTrendDown(String delta) {
+    return '$delta';
+  }
+
+  @override
+  String get gpaHistoryCreditsLabel => 'Toplam Kredi';
+
+  @override
+  String get gpaHistoryEctsLabel => 'Toplam AKTS';
+
+  @override
+  String get gpaHistoryCoursesLabel => 'Alınan Ders Sayısı';
 }

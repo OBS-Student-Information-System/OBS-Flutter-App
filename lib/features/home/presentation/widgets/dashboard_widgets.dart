@@ -10,6 +10,7 @@ import '../../../user_manual/presentation/user_manual_screen.dart';
 import '../../../personal_info/presentation/personal_info_screen.dart';
 import '../../../student_file/presentation/student_file_screen.dart';
 import '../../../advisor_info/presentation/advisor_info_screen.dart';
+import '../../../gpa_history/presentation/gpa_history_screen.dart';
 
 // --- Base Card ---
 class DashboardCard extends StatelessWidget {
@@ -430,7 +431,12 @@ class OtherModulesWidget extends StatelessWidget {
                 icon: Icons.bar_chart_rounded,
                 label: l10n.termAverageLabel,
                 color: colorScheme.tertiary,
-                onTap: () => _showComingSoon(context, l10n),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const GpaHistoryScreen(),
+                  ),
+                ),
               ),
               const SizedBox(width: 12),
               _ModuleBtn(

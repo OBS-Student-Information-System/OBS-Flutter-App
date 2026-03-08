@@ -9,6 +9,7 @@ class StorageConstants {
   static const String boxPersonalInfo = 'personalInfoBox';
   static const String boxUserManual = 'userManualBox';
   static const String boxStudentFile = 'studentFileBox';
+  static const String boxGpaHistory = 'gpaHistoryBox';
 
   // Auth Box Keys
   static const String keyAuthCookies = 'auth_cookies';
@@ -35,4 +36,7 @@ class StorageConstants {
 
   // Student File Box Keys
   static const String keyStudentFile = 'student_file';
+
+  // GPA History Box Keys
+  static const String keyGpaHistory = 'gpa_history';
 }

@@ -1021,6 +1021,66 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Kayıt yok'**
   String get noRecords;
+
+  /// No description provided for @gpaHistoryTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dönem Ortalamaları'**
+  String get gpaHistoryTitle;
+
+  /// No description provided for @gpaHistoryEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz akademik geçmişin oluşmamış.'**
+  String get gpaHistoryEmpty;
+
+  /// No description provided for @gpaHistorySyncing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güncelleniyor...'**
+  String get gpaHistorySyncing;
+
+  /// No description provided for @gpaHistoryAgnoLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Genel Not Ort.'**
+  String get gpaHistoryAgnoLabel;
+
+  /// No description provided for @gpaHistoryYanoLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dönem Ort.'**
+  String get gpaHistoryYanoLabel;
+
+  /// No description provided for @gpaHistoryTrendUp.
+  ///
+  /// In tr, this message translates to:
+  /// **'+{delta}'**
+  String gpaHistoryTrendUp(String delta);
+
+  /// No description provided for @gpaHistoryTrendDown.
+  ///
+  /// In tr, this message translates to:
+  /// **'{delta}'**
+  String gpaHistoryTrendDown(String delta);
+
+  /// No description provided for @gpaHistoryCreditsLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam Kredi'**
+  String get gpaHistoryCreditsLabel;
+
+  /// No description provided for @gpaHistoryEctsLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam AKTS'**
+  String get gpaHistoryEctsLabel;
+
+  /// No description provided for @gpaHistoryCoursesLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alınan Ders Sayısı'**
+  String get gpaHistoryCoursesLabel;
 }
 
 class _AppLocalizationsDelegate
