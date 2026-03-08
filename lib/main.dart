@@ -63,6 +63,7 @@ void main() async {
     Hive.openBox<PersonalInfoHiveModel>(StorageConstants.boxPersonalInfo),
     Hive.openBox(StorageConstants.boxStudentFile),
     Hive.openBox(StorageConstants.boxGpaHistory),
+    Hive.openBox(StorageConstants.boxDepartmentSchedule),
   ]);
 
   runApp(const ProviderScope(child: MyApp()));

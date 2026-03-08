@@ -252,6 +252,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get departmentScheduleLabel => 'Department\nSchedule';
 
   @override
+  String get departmentScheduleTitle => 'Department Schedule';
+
+  @override
   String get termAverageLabel => 'Term\nAverage';
 
   @override

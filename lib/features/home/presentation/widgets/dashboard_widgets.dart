@@ -11,6 +11,7 @@ import '../../../personal_info/presentation/personal_info_screen.dart';
 import '../../../student_file/presentation/student_file_screen.dart';
 import '../../../advisor_info/presentation/advisor_info_screen.dart';
 import '../../../gpa_history/presentation/gpa_history_screen.dart';
+import '../../../department_schedule/presentation/department_schedule_screen.dart';
 
 // --- Base Card ---
 class DashboardCard extends StatelessWidget {
@@ -424,7 +425,12 @@ class OtherModulesWidget extends StatelessWidget {
                 icon: Icons.table_chart_outlined,
                 label: l10n.departmentScheduleLabel,
                 color: appColors.special,
-                onTap: () => _showComingSoon(context, l10n),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const DepartmentScheduleScreen(),
+                  ),
+                ),
               ),
               const SizedBox(width: 12),
               _ModuleBtn(
@@ -495,15 +501,6 @@ class OtherModulesWidget extends StatelessWidget {
             ],
           ),
         ],
-      ),
-    );
-  }
-
-  void _showComingSoon(BuildContext context, AppLocalizations l10n) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(l10n.comingSoonMessage),
-        duration: const Duration(seconds: 2),
       ),
     );
   }

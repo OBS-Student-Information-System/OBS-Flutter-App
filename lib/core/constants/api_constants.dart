@@ -14,6 +14,7 @@ class ApiConstants {
   static const String actionGetAdvisorInfo = 'get_advisor_info';
   static const String actionGetAdvisorSchedule = 'get_advisor_schedule';
   static const String actionGetGpaHistory = 'get_gpa_history';
+  static const String actionGetDepartmentSchedule = 'get_department_schedule';
 
   // Response Keys
   static const String status = 'status';

@@ -548,6 +548,12 @@ abstract class AppLocalizations {
   /// **'Bölüm\nProgramı'**
   String get departmentScheduleLabel;
 
+  /// No description provided for @departmentScheduleTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bölüm Programı'**
+  String get departmentScheduleTitle;
+
   /// No description provided for @termAverageLabel.
   ///
   /// In tr, this message translates to:

@@ -143,6 +143,7 @@
   "transcriptLabel": "Transkript",
   "examCalendarLabel": "Sınav\nTakvimi",
   "departmentScheduleLabel": "Bölüm\nProgramı",
+  "departmentScheduleTitle": "Bölüm Programı",
   "termAverageLabel": "Dönem\nOrtalama",
   "comingSoonMessage": "Bu özellik yakında eklenecek ✨",
 

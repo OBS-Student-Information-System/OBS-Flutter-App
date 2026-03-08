@@ -253,6 +253,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get departmentScheduleLabel => 'Bölüm\nProgramı';
 
   @override
+  String get departmentScheduleTitle => 'Bölüm Programı';
+
+  @override
   String get termAverageLabel => 'Dönem\nOrtalama';
 
   @override

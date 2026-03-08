@@ -80,6 +80,7 @@
   "transcriptLabel": "Transcript",
   "examCalendarLabel": "Exam\nCalendar",
   "departmentScheduleLabel": "Department\nSchedule",
+  "departmentScheduleTitle": "Department Schedule",
   "termAverageLabel": "Term\nAverage",
   "comingSoonMessage": "This feature is coming soon ✨",
 
