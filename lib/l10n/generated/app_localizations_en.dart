@@ -528,4 +528,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gpaHistoryCoursesLabel => 'Courses Taken';
+
+  @override
+  String get enrolledCoursesTitle => 'Enrolled Courses';
+
+  @override
+  String get enrolledCoursesLabel => 'Enrolled\\nCourses';
+
+  @override
+  String get enrolledCoursesEmpty => 'No enrolled courses found for this term';
+
+  @override
+  String get enrolledCoursesTotalCourses => 'Courses';
+
+  @override
+  String get enrolledCoursesTotalCredits => 'Total Credits';
+
+  @override
+  String get enrolledCoursesTotalEcts => 'Total ECTS';
+
+  @override
+  String get enrolledCoursesMandatoryLabel => 'Mandatory';
+
+  @override
+  String get enrolledCoursesElectiveLabel => 'Elective';
+
+  @override
+  String get enrolledCoursesGradeNotEntered => 'Grade has not been entered yet';
+
+  @override
+  String get enrolledCoursesLegendTitle => 'Grading & Status';
+
+  @override
+  String get enrolledCoursesLegendBody =>
+      'The left border color shows the course status: green = passed, orange = in progress, red = failed. The Z/S badge indicates whether the course is mandatory (Z) or elective (S). If the grade field is empty or \'-\', the letter grade has not been entered yet.';
 }

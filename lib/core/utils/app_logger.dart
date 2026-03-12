@@ -46,6 +46,7 @@ enum LogTag {
   config,
   gpaHistory,
   departmentSchedule,
+  enrolledCourses,
 }
 
 // ---------------------------------------------------------------------------

@@ -527,4 +527,38 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get gpaHistoryCoursesLabel => 'Alınan Ders Sayısı';
+
+  @override
+  String get enrolledCoursesTitle => 'Alınan Dersler';
+
+  @override
+  String get enrolledCoursesLabel => 'Alınan\\nDersler';
+
+  @override
+  String get enrolledCoursesEmpty => 'Bu dönem için alınan ders bulunamadı';
+
+  @override
+  String get enrolledCoursesTotalCourses => 'Ders Sayısı';
+
+  @override
+  String get enrolledCoursesTotalCredits => 'Toplam Kredi';
+
+  @override
+  String get enrolledCoursesTotalEcts => 'Toplam AKTS';
+
+  @override
+  String get enrolledCoursesMandatoryLabel => 'Zorunlu';
+
+  @override
+  String get enrolledCoursesElectiveLabel => 'Seçmeli';
+
+  @override
+  String get enrolledCoursesGradeNotEntered => 'Not henüz girilmedi';
+
+  @override
+  String get enrolledCoursesLegendTitle => 'Notlandırma ve Durumlar';
+
+  @override
+  String get enrolledCoursesLegendBody =>
+      'Sol kenardaki renkler ders durumunu gösterir: yeşil = başarılı, turuncu = devam ediyor, kırmızı = başarısız. Z/S rozeti dersin zorunlu (Z) veya seçmeli (S) olduğunu gösterir. Not alanı boş veya \'-\' ise henüz harf notu girilmemiştir.';
 }

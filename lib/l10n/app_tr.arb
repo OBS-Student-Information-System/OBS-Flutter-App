@@ -242,5 +242,17 @@
   "@gpaHistoryTrendDown": { "placeholders": { "delta": { "type": "String" } } },
   "gpaHistoryCreditsLabel": "Toplam Kredi",
   "gpaHistoryEctsLabel": "Toplam AKTS",
-  "gpaHistoryCoursesLabel": "Alınan Ders Sayısı"
+  "gpaHistoryCoursesLabel": "Alınan Ders Sayısı",
+
+  "enrolledCoursesTitle": "Alınan Dersler",
+  "enrolledCoursesLabel": "Alınan\\nDersler",
+  "enrolledCoursesEmpty": "Bu dönem için alınan ders bulunamadı",
+  "enrolledCoursesTotalCourses": "Ders Sayısı",
+  "enrolledCoursesTotalCredits": "Toplam Kredi",
+  "enrolledCoursesTotalEcts": "Toplam AKTS",
+  "enrolledCoursesMandatoryLabel": "Zorunlu",
+  "enrolledCoursesElectiveLabel": "Seçmeli",
+  "enrolledCoursesGradeNotEntered": "Not henüz girilmedi",
+  "enrolledCoursesLegendTitle": "Notlandırma ve Durumlar",
+  "enrolledCoursesLegendBody": "Sol kenardaki renkler ders durumunu gösterir: yeşil = başarılı, turuncu = devam ediyor, kırmızı = başarısız. Z/S rozeti dersin zorunlu (Z) veya seçmeli (S) olduğunu gösterir. Not alanı boş veya '-' ise henüz harf notu girilmemiştir."
 }

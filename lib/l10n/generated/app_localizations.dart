@@ -1087,6 +1087,72 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Alınan Ders Sayısı'**
   String get gpaHistoryCoursesLabel;
+
+  /// No description provided for @enrolledCoursesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alınan Dersler'**
+  String get enrolledCoursesTitle;
+
+  /// No description provided for @enrolledCoursesLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alınan\\nDersler'**
+  String get enrolledCoursesLabel;
+
+  /// No description provided for @enrolledCoursesEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu dönem için alınan ders bulunamadı'**
+  String get enrolledCoursesEmpty;
+
+  /// No description provided for @enrolledCoursesTotalCourses.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders Sayısı'**
+  String get enrolledCoursesTotalCourses;
+
+  /// No description provided for @enrolledCoursesTotalCredits.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam Kredi'**
+  String get enrolledCoursesTotalCredits;
+
+  /// No description provided for @enrolledCoursesTotalEcts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam AKTS'**
+  String get enrolledCoursesTotalEcts;
+
+  /// No description provided for @enrolledCoursesMandatoryLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zorunlu'**
+  String get enrolledCoursesMandatoryLabel;
+
+  /// No description provided for @enrolledCoursesElectiveLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçmeli'**
+  String get enrolledCoursesElectiveLabel;
+
+  /// No description provided for @enrolledCoursesGradeNotEntered.
+  ///
+  /// In tr, this message translates to:
+  /// **'Not henüz girilmedi'**
+  String get enrolledCoursesGradeNotEntered;
+
+  /// No description provided for @enrolledCoursesLegendTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Notlandırma ve Durumlar'**
+  String get enrolledCoursesLegendTitle;
+
+  /// No description provided for @enrolledCoursesLegendBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sol kenardaki renkler ders durumunu gösterir: yeşil = başarılı, turuncu = devam ediyor, kırmızı = başarısız. Z/S rozeti dersin zorunlu (Z) veya seçmeli (S) olduğunu gösterir. Not alanı boş veya \'-\' ise henüz harf notu girilmemiştir.'**
+  String get enrolledCoursesLegendBody;
 }
 
 class _AppLocalizationsDelegate

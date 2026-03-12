@@ -179,5 +179,17 @@
   "@gpaHistoryTrendDown": { "placeholders": { "delta": { "type": "String" } } },
   "gpaHistoryCreditsLabel": "Total Credits",
   "gpaHistoryEctsLabel": "Total ECTS",
-  "gpaHistoryCoursesLabel": "Courses Taken"
+  "gpaHistoryCoursesLabel": "Courses Taken",
+
+  "enrolledCoursesTitle": "Enrolled Courses",
+  "enrolledCoursesLabel": "Enrolled\\nCourses",
+  "enrolledCoursesEmpty": "No enrolled courses found for this term",
+  "enrolledCoursesTotalCourses": "Courses",
+  "enrolledCoursesTotalCredits": "Total Credits",
+  "enrolledCoursesTotalEcts": "Total ECTS",
+  "enrolledCoursesMandatoryLabel": "Mandatory",
+  "enrolledCoursesElectiveLabel": "Elective",
+  "enrolledCoursesGradeNotEntered": "Grade has not been entered yet",
+  "enrolledCoursesLegendTitle": "Grading & Status",
+  "enrolledCoursesLegendBody": "The left border color shows the course status: green = passed, orange = in progress, red = failed. The Z/S badge indicates whether the course is mandatory (Z) or elective (S). If the grade field is empty or '-', the letter grade has not been entered yet."
 }
