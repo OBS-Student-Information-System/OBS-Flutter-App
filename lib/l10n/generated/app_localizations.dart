@@ -524,6 +524,24 @@ abstract class AppLocalizations {
   /// **'Favoriler'**
   String get favoritesTitle;
 
+  /// No description provided for @favoritesAddButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekle'**
+  String get favoritesAddButton;
+
+  /// No description provided for @favoritesEditTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Favorileri Düzenle'**
+  String get favoritesEditTitle;
+
+  /// No description provided for @favoritesSaveButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get favoritesSaveButton;
+
   /// No description provided for @otherModulesTitle.
   ///
   /// In tr, this message translates to:

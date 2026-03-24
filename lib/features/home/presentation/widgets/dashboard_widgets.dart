@@ -4,8 +4,6 @@ import '../../../../core/theme/theme_generator.dart';
 import '../../../food/domain/food_menu.dart';
 import '../../../grades/presentation/grades_screen.dart';
 import '../../../calendar/presentation/calendar_screen.dart';
-import '../../../transcript/presentation/transcript_screen.dart';
-import '../../../schedule/presentation/schedule_screen.dart';
 import '../../../user_manual/presentation/user_manual_screen.dart';
 import '../../../personal_info/presentation/personal_info_screen.dart';
 import '../../../student_file/presentation/student_file_screen.dart';
@@ -15,6 +13,7 @@ import '../../../enrolled_courses/presentation/enrolled_courses_screen.dart';
 import '../../../offered_courses/presentation/offered_courses_screen.dart';
 import '../../../department_schedule/presentation/department_schedule_screen.dart';
 import '../../../tuition_fees/presentation/tuition_screen.dart';
+import 'favorites/favorite_grid_widget.dart';
 
 // --- Base Card ---
 class DashboardCard extends StatelessWidget {
@@ -328,7 +327,6 @@ class FavoritesWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final appColors = theme.appColors;
-    final colorScheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
 
     return DashboardCard(
@@ -349,45 +347,8 @@ class FavoritesWidget extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          Row(
-            children: [
-              _ModuleBtn(
-                icon: Icons.calendar_today_outlined,
-                label: l10n.scheduleTitle,
-                color: colorScheme.primary,
-                onTap: () => Navigator.push(context,
-                    MaterialPageRoute(builder: (_) => const ScheduleScreen())),
-              ),
-              const SizedBox(width: 12),
-              _ModuleBtn(
-                icon: Icons.description_outlined,
-                label: l10n.transcriptLabel,
-                color: colorScheme.secondary,
-                onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (_) => const TranscriptScreen())),
-              ),
-              const SizedBox(width: 12),
-              _ModuleBtn(
-                icon: Icons.event_note_outlined,
-                label: l10n.examCalendarLabel,
-                color: colorScheme.tertiary,
-                onTap: () => _showComingSoon(context, l10n),
-              ),
-              const Spacer(),
-            ],
-          ),
+          const FavoriteGridWidget(),
         ],
-      ),
-    );
-  }
-
-  void _showComingSoon(BuildContext context, AppLocalizations l10n) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(l10n.comingSoonMessage),
-        duration: const Duration(seconds: 2),
       ),
     );
   }

@@ -55,4 +55,7 @@ class StorageConstants {
 
   // Tuition Box Key
   static const String keyTuition = 'tuition_data';
+
+  // Dashboard favorites key
+  static const String keyFavoriteModules = 'favorite_modules';
 }

@@ -240,6 +240,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get favoritesTitle => 'Favorites';
 
   @override
+  String get favoritesAddButton => 'Add';
+
+  @override
+  String get favoritesEditTitle => 'Edit Favorites';
+
+  @override
+  String get favoritesSaveButton => 'Save';
+
+  @override
   String get otherModulesTitle => 'Other Modules';
 
   @override

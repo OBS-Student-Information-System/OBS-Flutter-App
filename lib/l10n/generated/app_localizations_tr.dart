@@ -241,6 +241,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get favoritesTitle => 'Favoriler';
 
   @override
+  String get favoritesAddButton => 'Ekle';
+
+  @override
+  String get favoritesEditTitle => 'Favorileri Düzenle';
+
+  @override
+  String get favoritesSaveButton => 'Kaydet';
+
+  @override
   String get otherModulesTitle => 'Diğer Modüller';
 
   @override
