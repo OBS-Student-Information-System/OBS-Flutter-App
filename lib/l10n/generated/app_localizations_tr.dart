@@ -685,4 +685,68 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get tuitionEmptySubtitle =>
       'Şu anda görüntülenecek bir harç hareketi bulunamadı.';
+
+  @override
+  String get courseRegistrationTitle => 'Ders Kayıt Özeti';
+
+  @override
+  String get courseRegistrationLabel => 'Ders Kayıt\nÖzeti';
+
+  @override
+  String get courseRegistrationStudentApproval => 'Öğrenci';
+
+  @override
+  String get courseRegistrationAdvisorApproval => 'Danışman';
+
+  @override
+  String get courseRegistrationInfoTitle => 'Kayıt ve Harç Bilgileri';
+
+  @override
+  String get courseRegistrationTotalCourses => 'Toplam Seçilen';
+
+  @override
+  String get courseRegistrationTotalCredits => 'Kredi';
+
+  @override
+  String get courseRegistrationTotalEcts => 'AKTS';
+
+  @override
+  String get courseRegistrationMandatory => 'Zorunlu';
+
+  @override
+  String get courseRegistrationElective => 'Seçmeli';
+
+  @override
+  String get courseRegistrationClassYear => 'Sınıf';
+
+  @override
+  String get courseRegistrationTu => 'T+U';
+
+  @override
+  String get courseRegistrationCredit => 'Kredi';
+
+  @override
+  String get courseRegistrationEcts => 'AKTS';
+
+  @override
+  String get courseRegistrationNoCourses => 'Seçili ders bulunamadı.';
+
+  @override
+  String get courseRegistrationInfoGpa => 'Genel Ortalama';
+
+  @override
+  String get courseRegistrationInfoGeneralBalance => 'Genel Bakiye';
+
+  @override
+  String get courseRegistrationInfoPreviousBalance => 'Önceki Dönem Bakiye';
+
+  @override
+  String get courseRegistrationInfoTermFee => 'Dönemlik Ücret';
+
+  @override
+  String get courseRegistrationInfoTotalPayable =>
+      'Ödenmesi Gereken Toplam Ücret';
+
+  @override
+  String get courseRegistrationInfoTotalPaid => 'Ödenen Toplam Ücret';
 }

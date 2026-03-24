@@ -328,5 +328,27 @@
   "tuitionNoPayment": "Ödeme Yapılmadı",
   "tuitionRefundLabel": "İade",
   "tuitionEmptyTitle": "Harç Kaydınız Bulunmuyor",
-  "tuitionEmptySubtitle": "Şu anda görüntülenecek bir harç hareketi bulunamadı."
+  "tuitionEmptySubtitle": "Şu anda görüntülenecek bir harç hareketi bulunamadı.",
+
+  "courseRegistrationTitle": "Ders Kayıt Özeti",
+  "courseRegistrationLabel": "Ders Kayıt\nÖzeti",
+  "courseRegistrationStudentApproval": "Öğrenci",
+  "courseRegistrationAdvisorApproval": "Danışman",
+  "courseRegistrationInfoTitle": "Kayıt ve Harç Bilgileri",
+  "courseRegistrationTotalCourses": "Toplam Seçilen",
+  "courseRegistrationTotalCredits": "Kredi",
+  "courseRegistrationTotalEcts": "AKTS",
+  "courseRegistrationMandatory": "Zorunlu",
+  "courseRegistrationElective": "Seçmeli",
+  "courseRegistrationClassYear": "Sınıf",
+  "courseRegistrationTu": "T+U",
+  "courseRegistrationCredit": "Kredi",
+  "courseRegistrationEcts": "AKTS",
+  "courseRegistrationNoCourses": "Seçili ders bulunamadı.",
+  "courseRegistrationInfoGpa": "Genel Ortalama",
+  "courseRegistrationInfoGeneralBalance": "Genel Bakiye",
+  "courseRegistrationInfoPreviousBalance": "Önceki Dönem Bakiye",
+  "courseRegistrationInfoTermFee": "Dönemlik Ücret",
+  "courseRegistrationInfoTotalPayable": "Ödenmesi Gereken Toplam Ücret",
+  "courseRegistrationInfoTotalPaid": "Ödenen Toplam Ücret"
 }

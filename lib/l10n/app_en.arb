@@ -265,5 +265,27 @@
   "tuitionNoPayment": "Not Paid",
   "tuitionRefundLabel": "Refund",
   "tuitionEmptyTitle": "No Tuition Records",
-  "tuitionEmptySubtitle": "There are no tuition transactions to display right now."
+  "tuitionEmptySubtitle": "There are no tuition transactions to display right now.",
+
+  "courseRegistrationTitle": "Course Registration Summary",
+  "courseRegistrationLabel": "Course\nSummary",
+  "courseRegistrationStudentApproval": "Student",
+  "courseRegistrationAdvisorApproval": "Advisor",
+  "courseRegistrationInfoTitle": "Registration & Tuition Information",
+  "courseRegistrationTotalCourses": "Total Selected",
+  "courseRegistrationTotalCredits": "Credit",
+  "courseRegistrationTotalEcts": "ECTS",
+  "courseRegistrationMandatory": "Mandatory",
+  "courseRegistrationElective": "Elective",
+  "courseRegistrationClassYear": "Class",
+  "courseRegistrationTu": "T+U",
+  "courseRegistrationCredit": "Credit",
+  "courseRegistrationEcts": "ECTS",
+  "courseRegistrationNoCourses": "No selected courses found.",
+  "courseRegistrationInfoGpa": "GPA",
+  "courseRegistrationInfoGeneralBalance": "General Balance",
+  "courseRegistrationInfoPreviousBalance": "Previous Term Balance",
+  "courseRegistrationInfoTermFee": "Term Fee",
+  "courseRegistrationInfoTotalPayable": "Total Payable",
+  "courseRegistrationInfoTotalPaid": "Total Paid"
 }

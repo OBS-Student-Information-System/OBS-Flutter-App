@@ -686,4 +686,68 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tuitionEmptySubtitle =>
       'There are no tuition transactions to display right now.';
+
+  @override
+  String get courseRegistrationTitle => 'Course Registration Summary';
+
+  @override
+  String get courseRegistrationLabel => 'Course\nSummary';
+
+  @override
+  String get courseRegistrationStudentApproval => 'Student';
+
+  @override
+  String get courseRegistrationAdvisorApproval => 'Advisor';
+
+  @override
+  String get courseRegistrationInfoTitle =>
+      'Registration & Tuition Information';
+
+  @override
+  String get courseRegistrationTotalCourses => 'Total Selected';
+
+  @override
+  String get courseRegistrationTotalCredits => 'Credit';
+
+  @override
+  String get courseRegistrationTotalEcts => 'ECTS';
+
+  @override
+  String get courseRegistrationMandatory => 'Mandatory';
+
+  @override
+  String get courseRegistrationElective => 'Elective';
+
+  @override
+  String get courseRegistrationClassYear => 'Class';
+
+  @override
+  String get courseRegistrationTu => 'T+U';
+
+  @override
+  String get courseRegistrationCredit => 'Credit';
+
+  @override
+  String get courseRegistrationEcts => 'ECTS';
+
+  @override
+  String get courseRegistrationNoCourses => 'No selected courses found.';
+
+  @override
+  String get courseRegistrationInfoGpa => 'GPA';
+
+  @override
+  String get courseRegistrationInfoGeneralBalance => 'General Balance';
+
+  @override
+  String get courseRegistrationInfoPreviousBalance => 'Previous Term Balance';
+
+  @override
+  String get courseRegistrationInfoTermFee => 'Term Fee';
+
+  @override
+  String get courseRegistrationInfoTotalPayable => 'Total Payable';
+
+  @override
+  String get courseRegistrationInfoTotalPaid => 'Total Paid';
 }

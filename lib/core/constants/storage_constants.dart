@@ -14,6 +14,7 @@ class StorageConstants {
   static const String boxEnrolledCourses = 'enrolledCoursesBox';
   static const String boxOfferedCourses = 'offeredCoursesBox';
   static const String boxTuition = 'tuitionBox';
+  static const String boxCourseRegistration = 'courseRegistrationBox';
 
   // Auth Box Keys
   static const String keyAuthCookies = 'auth_cookies';
@@ -58,4 +59,7 @@ class StorageConstants {
 
   // Dashboard favorites key
   static const String keyFavoriteModules = 'favorite_modules';
+
+  // Course Registration Summary Box Key
+  static const String keyCourseRegistration = 'course_registration_summary';
 }

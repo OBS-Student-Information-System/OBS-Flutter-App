@@ -8,6 +8,7 @@ import '../../../../enrolled_courses/presentation/enrolled_courses_screen.dart';
 import '../../../../gpa_history/presentation/gpa_history_screen.dart';
 import '../../../../offered_courses/presentation/offered_courses_screen.dart';
 import '../../../../personal_info/presentation/personal_info_screen.dart';
+import '../../../../course_registration_summary/presentation/course_registration_summary_screen.dart';
 import '../../../../schedule/presentation/schedule_screen.dart';
 import '../../../../student_file/presentation/student_file_screen.dart';
 import '../../../../transcript/presentation/transcript_screen.dart';
@@ -84,6 +85,18 @@ List<FavoriteModuleDefinition> buildFavoriteModuleDefinitions(
       onTap: () => Navigator.push(
         context,
         MaterialPageRoute(builder: (_) => const TuitionScreen()),
+      ),
+    ),
+    FavoriteModuleDefinition(
+      id: HomeModuleId.courseRegistration,
+      icon: Icons.assignment_turned_in_outlined,
+      label: l10n.courseRegistrationLabel,
+      color: colorScheme.primary,
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => const CourseRegistrationSummaryScreen(),
+        ),
       ),
     ),
     FavoriteModuleDefinition(

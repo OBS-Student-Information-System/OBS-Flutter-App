@@ -3,6 +3,7 @@ enum HomeModuleId {
   transcript,
   examCalendar,
   tuition,
+  courseRegistration,
   offeredCourses,
   enrolledCourses,
   departmentSchedule,

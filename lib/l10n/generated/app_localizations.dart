@@ -1381,6 +1381,132 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Şu anda görüntülenecek bir harç hareketi bulunamadı.'**
   String get tuitionEmptySubtitle;
+
+  /// No description provided for @courseRegistrationTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders Kayıt Özeti'**
+  String get courseRegistrationTitle;
+
+  /// No description provided for @courseRegistrationLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders Kayıt\nÖzeti'**
+  String get courseRegistrationLabel;
+
+  /// No description provided for @courseRegistrationStudentApproval.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenci'**
+  String get courseRegistrationStudentApproval;
+
+  /// No description provided for @courseRegistrationAdvisorApproval.
+  ///
+  /// In tr, this message translates to:
+  /// **'Danışman'**
+  String get courseRegistrationAdvisorApproval;
+
+  /// No description provided for @courseRegistrationInfoTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt ve Harç Bilgileri'**
+  String get courseRegistrationInfoTitle;
+
+  /// No description provided for @courseRegistrationTotalCourses.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam Seçilen'**
+  String get courseRegistrationTotalCourses;
+
+  /// No description provided for @courseRegistrationTotalCredits.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kredi'**
+  String get courseRegistrationTotalCredits;
+
+  /// No description provided for @courseRegistrationTotalEcts.
+  ///
+  /// In tr, this message translates to:
+  /// **'AKTS'**
+  String get courseRegistrationTotalEcts;
+
+  /// No description provided for @courseRegistrationMandatory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zorunlu'**
+  String get courseRegistrationMandatory;
+
+  /// No description provided for @courseRegistrationElective.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçmeli'**
+  String get courseRegistrationElective;
+
+  /// No description provided for @courseRegistrationClassYear.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınıf'**
+  String get courseRegistrationClassYear;
+
+  /// No description provided for @courseRegistrationTu.
+  ///
+  /// In tr, this message translates to:
+  /// **'T+U'**
+  String get courseRegistrationTu;
+
+  /// No description provided for @courseRegistrationCredit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kredi'**
+  String get courseRegistrationCredit;
+
+  /// No description provided for @courseRegistrationEcts.
+  ///
+  /// In tr, this message translates to:
+  /// **'AKTS'**
+  String get courseRegistrationEcts;
+
+  /// No description provided for @courseRegistrationNoCourses.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçili ders bulunamadı.'**
+  String get courseRegistrationNoCourses;
+
+  /// No description provided for @courseRegistrationInfoGpa.
+  ///
+  /// In tr, this message translates to:
+  /// **'Genel Ortalama'**
+  String get courseRegistrationInfoGpa;
+
+  /// No description provided for @courseRegistrationInfoGeneralBalance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Genel Bakiye'**
+  String get courseRegistrationInfoGeneralBalance;
+
+  /// No description provided for @courseRegistrationInfoPreviousBalance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki Dönem Bakiye'**
+  String get courseRegistrationInfoPreviousBalance;
+
+  /// No description provided for @courseRegistrationInfoTermFee.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dönemlik Ücret'**
+  String get courseRegistrationInfoTermFee;
+
+  /// No description provided for @courseRegistrationInfoTotalPayable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödenmesi Gereken Toplam Ücret'**
+  String get courseRegistrationInfoTotalPayable;
+
+  /// No description provided for @courseRegistrationInfoTotalPaid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödenen Toplam Ücret'**
+  String get courseRegistrationInfoTotalPaid;
 }
 
 class _AppLocalizationsDelegate
