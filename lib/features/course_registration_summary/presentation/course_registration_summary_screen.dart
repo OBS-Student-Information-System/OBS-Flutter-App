@@ -336,10 +336,10 @@ class _TotalsHeaderDelegate extends SliverPersistentHeaderDelegate {
   final Color backgroundColor;
 
   @override
-  double get minExtent => 72;
+  double get minExtent => 84;
 
   @override
-  double get maxExtent => 72;
+  double get maxExtent => 84;
 
   @override
   Widget build(
@@ -380,7 +380,7 @@ class _TotalsHeader extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
         color:
             theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.55),
@@ -441,6 +441,8 @@ class _TotalCell extends StatelessWidget {
         const SizedBox(height: 2),
         Text(
           value,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: theme.textTheme.titleSmall?.copyWith(
             fontWeight: FontWeight.w700,
             color: theme.colorScheme.onSurface,
