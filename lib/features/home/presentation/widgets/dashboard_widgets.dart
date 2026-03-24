@@ -421,110 +421,115 @@ class OtherModulesWidget extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          Row(
-            children: [
-              _ModuleBtn(
-                icon: Icons.dataset_linked_outlined,
-                label: 'Açılan Dersler',
-                color: colorScheme.secondary,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const OfferedCoursesScreen(),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: 8,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 4,
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 10,
+              childAspectRatio: 0.8,
+            ),
+            itemBuilder: (context, index) {
+              final items = <_ModuleItem>[
+                _ModuleItem(
+                  icon: Icons.dataset_linked_outlined,
+                  label: 'Açılan Dersler',
+                  color: colorScheme.secondary,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const OfferedCoursesScreen(),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              _ModuleBtn(
-                icon: Icons.playlist_add_check_rounded,
-                label: l10n.enrolledCoursesLabel,
-                color: colorScheme.primary,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const EnrolledCoursesScreen(),
+                _ModuleItem(
+                  icon: Icons.playlist_add_check_rounded,
+                  label: l10n.enrolledCoursesLabel,
+                  color: colorScheme.primary,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const EnrolledCoursesScreen(),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              _ModuleBtn(
-                icon: Icons.table_chart_outlined,
-                label: l10n.departmentScheduleLabel,
-                color: appColors.special,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const DepartmentScheduleScreen(),
+                _ModuleItem(
+                  icon: Icons.table_chart_outlined,
+                  label: l10n.departmentScheduleLabel,
+                  color: appColors.special,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const DepartmentScheduleScreen(),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              _ModuleBtn(
-                icon: Icons.bar_chart_rounded,
-                label: l10n.termAverageLabel,
-                color: colorScheme.tertiary,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const GpaHistoryScreen(),
+                _ModuleItem(
+                  icon: Icons.bar_chart_rounded,
+                  label: l10n.termAverageLabel,
+                  color: colorScheme.tertiary,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const GpaHistoryScreen(),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              _ModuleBtn(
-                icon: Icons.menu_book_outlined,
-                label: l10n.userManualTitle,
-                color: colorScheme.primary,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const UserManualScreen(),
+                _ModuleItem(
+                  icon: Icons.menu_book_outlined,
+                  label: l10n.userManualTitle,
+                  color: colorScheme.primary,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const UserManualScreen(),
+                    ),
                   ),
                 ),
-              ),
-              const Spacer(),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              _ModuleBtn(
-                icon: Icons.badge_outlined,
-                label: 'Danışman',
-                color: colorScheme.tertiary,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const AdvisorInfoScreen(),
+                _ModuleItem(
+                  icon: Icons.badge_outlined,
+                  label: 'Danışman',
+                  color: colorScheme.tertiary,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const AdvisorInfoScreen(),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              _ModuleBtn(
-                icon: Icons.person_outline,
-                label: l10n.personalInfoTitle,
-                color: colorScheme.secondary,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const PersonalInfoScreen(),
+                _ModuleItem(
+                  icon: Icons.person_outline,
+                  label: l10n.personalInfoTitle,
+                  color: colorScheme.secondary,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const PersonalInfoScreen(),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              _ModuleBtn(
-                icon: Icons.folder_shared_outlined,
-                label: l10n.studentFileTitle,
-                color: appColors.special,
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const StudentFileScreen(),
+                _ModuleItem(
+                  icon: Icons.folder_shared_outlined,
+                  label: l10n.studentFileTitle,
+                  color: appColors.special,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const StudentFileScreen(),
+                    ),
                   ),
                 ),
-              ),
-              const Spacer(),
-            ],
+              ];
+              final item = items[index];
+              return _ModuleBtn(
+                icon: item.icon,
+                label: item.label,
+                color: item.color,
+                onTap: item.onTap,
+              );
+            },
           ),
         ],
       ),
@@ -547,34 +552,53 @@ class _ModuleBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: GestureDetector(
-        onTap: onTap,
-        child: Column(
-          children: [
-            Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Icon(icon, size: 22, color: color),
+    final theme = Theme.of(context);
+    return InkWell(
+      borderRadius: BorderRadius.circular(14),
+      onTap: onTap,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Container(
+            width: 56,
+            height: 56,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(16),
             ),
-            const SizedBox(height: 6),
-            Text(
+            child: Icon(icon, size: 24, color: color),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            height: 32,
+            child: Text(
               label,
-              style: TextStyle(
-                fontSize: 10,
+              style: theme.textTheme.labelSmall?.copyWith(
+                fontSize: 11,
                 color: color,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w500,
               ),
               textAlign: TextAlign.center,
               maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
+}
+
+class _ModuleItem {
+  final IconData icon;
+  final String label;
+  final Color color;
+  final VoidCallback onTap;
+
+  const _ModuleItem({
+    required this.icon,
+    required this.label,
+    required this.color,
+    required this.onTap,
+  });
 }
