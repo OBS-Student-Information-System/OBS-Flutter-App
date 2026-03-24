@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/theme_generator.dart';
 import '../../../core/widgets/module_guard.dart';
+import '../../../l10n/generated/app_localizations.dart';
 import '../data/repositories/offered_courses_repository.dart';
 import '../domain/entities/offered_course_entity.dart';
 import 'controller/offered_courses_controller.dart';
@@ -11,7 +12,8 @@ class OfferedCoursesScreen extends ConsumerStatefulWidget {
   const OfferedCoursesScreen({super.key});
 
   @override
-  ConsumerState<OfferedCoursesScreen> createState() => _OfferedCoursesScreenState();
+  ConsumerState<OfferedCoursesScreen> createState() =>
+      _OfferedCoursesScreenState();
 }
 
 class _OfferedCoursesScreenState extends ConsumerState<OfferedCoursesScreen> {
@@ -32,6 +34,7 @@ class _OfferedCoursesScreenState extends ConsumerState<OfferedCoursesScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
     final filterState = ref.watch(offeredCoursesFilterProvider);
     final listAsync = ref.watch(filteredOfferedCoursesProvider);
     final isSyncing = ref.watch(offeredCoursesStreamProvider).isLoading;
@@ -39,7 +42,8 @@ class _OfferedCoursesScreenState extends ConsumerState<OfferedCoursesScreen> {
     if (_searchController.text != filterState.searchQuery) {
       _searchController.value = _searchController.value.copyWith(
         text: filterState.searchQuery,
-        selection: TextSelection.collapsed(offset: filterState.searchQuery.length),
+        selection:
+            TextSelection.collapsed(offset: filterState.searchQuery.length),
       );
     }
 
@@ -58,7 +62,7 @@ class _OfferedCoursesScreenState extends ConsumerState<OfferedCoursesScreen> {
                 pinned: true,
                 backgroundColor: theme.colorScheme.surface,
                 foregroundColor: theme.colorScheme.onSurface,
-                title: const Text('Açılan Dersler'),
+                title: Text(l10n.offeredCoursesTitle),
                 actions: [
                   if (isSyncing)
                     Padding(
@@ -107,7 +111,8 @@ class _OfferedCoursesScreenState extends ConsumerState<OfferedCoursesScreen> {
                 ),
               ),
               ...listAsync.when(
-                loading: () => const [SliverToBoxAdapter(child: _SkeletonList())],
+                loading: () =>
+                    const [SliverToBoxAdapter(child: _SkeletonList())],
                 error: (err, _) => [
                   SliverFillRemaining(
                     hasScrollBody: false,
@@ -175,13 +180,14 @@ class _SearchField extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
     final showClear = controller.text.isNotEmpty;
 
     return TextField(
       controller: controller,
       onChanged: onChanged,
       decoration: InputDecoration(
-        hintText: 'Ders kodu veya adı ara',
+        hintText: l10n.offeredCoursesSearchHint,
         filled: true,
         fillColor: theme.colorScheme.surface,
         prefixIcon: Icon(Icons.search, color: theme.appColors.textSecondary),
@@ -189,10 +195,11 @@ class _SearchField extends ConsumerWidget {
             ? IconButton(
                 icon: const Icon(Icons.close),
                 onPressed: onClear,
-                tooltip: 'Temizle',
+                tooltip: l10n.offeredCoursesClearTooltip,
               )
             : null,
-        contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
+        contentPadding:
+            const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
           borderSide: BorderSide.none,
@@ -214,12 +221,13 @@ class _ClassFilterChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    const items = <(OfferedClassFilter, String)>[
-      (OfferedClassFilter.all, 'Tümü'),
-      (OfferedClassFilter.class1, '1. Sınıf'),
-      (OfferedClassFilter.class2, '2. Sınıf'),
-      (OfferedClassFilter.class3, '3. Sınıf'),
-      (OfferedClassFilter.class4, '4. Sınıf'),
+    final l10n = AppLocalizations.of(context)!;
+    final items = <(OfferedClassFilter, String)>[
+      (OfferedClassFilter.all, l10n.offeredCoursesFilterAll),
+      (OfferedClassFilter.class1, l10n.offeredCoursesFilterClass1),
+      (OfferedClassFilter.class2, l10n.offeredCoursesFilterClass2),
+      (OfferedClassFilter.class3, l10n.offeredCoursesFilterClass3),
+      (OfferedClassFilter.class4, l10n.offeredCoursesFilterClass4),
     ];
 
     return SizedBox(
@@ -263,10 +271,13 @@ class _CourseTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
     final isMandatory = course.isMandatory == true;
-    final badgeBg =
-        isMandatory ? theme.colorScheme.primary : theme.colorScheme.surfaceContainerHighest;
-    final badgeFg = isMandatory ? theme.colorScheme.surface : theme.appColors.textSecondary;
+    final badgeBg = isMandatory
+        ? theme.colorScheme.primary
+        : theme.colorScheme.surfaceContainerHighest;
+    final badgeFg =
+        isMandatory ? theme.colorScheme.surface : theme.appColors.textSecondary;
     final ectsText = (course.ects ?? 0).toStringAsFixed(0);
 
     return Container(
@@ -312,7 +323,7 @@ class _CourseTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    'AKTS: $ectsText',
+                    l10n.offeredCoursesEctsLabel(ectsText),
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: theme.colorScheme.primary,
                       fontWeight: FontWeight.w700,
@@ -320,13 +331,16 @@ class _CourseTile extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
                       color: badgeBg,
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: Text(
-                      isMandatory ? 'Zorunlu' : 'Seçmeli',
+                      isMandatory
+                          ? l10n.offeredCoursesMandatory
+                          : l10n.offeredCoursesElective,
                       style: theme.textTheme.labelSmall?.copyWith(
                         color: badgeFg,
                         fontWeight: FontWeight.w700,
@@ -342,21 +356,29 @@ class _CourseTile extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.4),
+                color: theme.colorScheme.surfaceContainerHighest
+                    .withValues(alpha: 0.4),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  _DetailChip(label: 'Şube: ${course.branch}'),
                   _DetailChip(
-                    label:
-                        'T: ${course.tHours ?? 0} | U: ${course.uHours ?? 0} | L: ${course.lHours ?? 0}',
+                      label: l10n.offeredCoursesBranchLabel(course.branch)),
+                  _DetailChip(
+                    label: l10n.offeredCoursesHoursLabel(
+                      '${course.tHours ?? 0}',
+                      '${course.uHours ?? 0}',
+                      '${course.lHours ?? 0}',
+                    ),
                   ),
                   _DetailChip(
-                    label:
-                        'Kredi: ${(course.credit ?? 0).toStringAsFixed(1).replaceAll('.0', '')}',
+                    label: l10n.offeredCoursesCreditLabel(
+                      (course.credit ?? 0)
+                          .toStringAsFixed(1)
+                          .replaceAll('.0', ''),
+                    ),
                   ),
                 ],
               ),
@@ -405,6 +427,7 @@ class _EmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -418,12 +441,13 @@ class _EmptyState extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              'Ders Bulunamadı',
-              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+              l10n.offeredCoursesEmptyTitle,
+              style: theme.textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 8),
             Text(
-              'Arama veya sınıf filtresini değiştirerek tekrar deneyebilirsin.',
+              l10n.offeredCoursesEmptySubtitle,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.appColors.textSecondary,
@@ -434,7 +458,7 @@ class _EmptyState extends StatelessWidget {
               OutlinedButton.icon(
                 onPressed: onClearSearch,
                 icon: const Icon(Icons.clear),
-                label: const Text('Aramayı Temizle'),
+                label: Text(l10n.offeredCoursesClearSearchButton),
               ),
           ],
         ),
@@ -488,9 +512,12 @@ class _SkeletonListState extends State<_SkeletonList>
                     begin: Alignment(-1 + (_controller.value * 2), -0.2),
                     end: Alignment(1 + (_controller.value * 2), 0.2),
                     colors: [
-                      theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.45),
-                      theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.85),
-                      theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.45),
+                      theme.colorScheme.surfaceContainerHighest
+                          .withValues(alpha: 0.45),
+                      theme.colorScheme.surfaceContainerHighest
+                          .withValues(alpha: 0.85),
+                      theme.colorScheme.surfaceContainerHighest
+                          .withValues(alpha: 0.45),
                     ],
                   ),
                 ),

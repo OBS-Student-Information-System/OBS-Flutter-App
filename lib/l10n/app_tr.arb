@@ -254,5 +254,57 @@
   "enrolledCoursesElectiveLabel": "Seçmeli",
   "enrolledCoursesGradeNotEntered": "Not henüz girilmedi",
   "enrolledCoursesLegendTitle": "Notlandırma ve Durumlar",
-  "enrolledCoursesLegendBody": "Sol kenardaki renkler ders durumunu gösterir: yeşil = başarılı, turuncu = devam ediyor, kırmızı = başarısız. Z/S rozeti dersin zorunlu (Z) veya seçmeli (S) olduğunu gösterir. Not alanı boş veya '-' ise henüz harf notu girilmemiştir."
+  "enrolledCoursesLegendBody": "Sol kenardaki renkler ders durumunu gösterir: yeşil = başarılı, turuncu = devam ediyor, kırmızı = başarısız. Z/S rozeti dersin zorunlu (Z) veya seçmeli (S) olduğunu gösterir. Not alanı boş veya '-' ise henüz harf notu girilmemiştir.",
+
+  "offeredCoursesTitle": "Açılan Dersler",
+  "offeredCoursesSearchHint": "Ders kodu veya adı ara",
+  "offeredCoursesClearTooltip": "Temizle",
+  "offeredCoursesFilterAll": "Tümü",
+  "offeredCoursesFilterClass1": "1. Sınıf",
+  "offeredCoursesFilterClass2": "2. Sınıf",
+  "offeredCoursesFilterClass3": "3. Sınıf",
+  "offeredCoursesFilterClass4": "4. Sınıf",
+  "offeredCoursesEctsLabel": "AKTS: {ects}",
+  "@offeredCoursesEctsLabel": {
+    "placeholders": {
+      "ects": {
+        "type": "String"
+      }
+    }
+  },
+  "offeredCoursesMandatory": "Zorunlu",
+  "offeredCoursesElective": "Seçmeli",
+  "offeredCoursesBranchLabel": "Şube: {branch}",
+  "@offeredCoursesBranchLabel": {
+    "placeholders": {
+      "branch": {
+        "type": "String"
+      }
+    }
+  },
+  "offeredCoursesHoursLabel": "T: {t} | U: {u} | L: {l}",
+  "@offeredCoursesHoursLabel": {
+    "placeholders": {
+      "t": {
+        "type": "String"
+      },
+      "u": {
+        "type": "String"
+      },
+      "l": {
+        "type": "String"
+      }
+    }
+  },
+  "offeredCoursesCreditLabel": "Kredi: {credit}",
+  "@offeredCoursesCreditLabel": {
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
+  "offeredCoursesEmptyTitle": "Ders Bulunamadı",
+  "offeredCoursesEmptySubtitle": "Arama veya sınıf filtresini değiştirerek tekrar deneyebilirsin.",
+  "offeredCoursesClearSearchButton": "Aramayı Temizle"
 }

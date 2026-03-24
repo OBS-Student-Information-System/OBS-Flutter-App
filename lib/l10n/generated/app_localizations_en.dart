@@ -562,4 +562,64 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get enrolledCoursesLegendBody =>
       'The left border color shows the course status: green = passed, orange = in progress, red = failed. The Z/S badge indicates whether the course is mandatory (Z) or elective (S). If the grade field is empty or \'-\', the letter grade has not been entered yet.';
+
+  @override
+  String get offeredCoursesTitle => 'Offered Courses';
+
+  @override
+  String get offeredCoursesSearchHint => 'Search by course code or name';
+
+  @override
+  String get offeredCoursesClearTooltip => 'Clear';
+
+  @override
+  String get offeredCoursesFilterAll => 'All';
+
+  @override
+  String get offeredCoursesFilterClass1 => '1st Year';
+
+  @override
+  String get offeredCoursesFilterClass2 => '2nd Year';
+
+  @override
+  String get offeredCoursesFilterClass3 => '3rd Year';
+
+  @override
+  String get offeredCoursesFilterClass4 => '4th Year';
+
+  @override
+  String offeredCoursesEctsLabel(String ects) {
+    return 'ECTS: $ects';
+  }
+
+  @override
+  String get offeredCoursesMandatory => 'Mandatory';
+
+  @override
+  String get offeredCoursesElective => 'Elective';
+
+  @override
+  String offeredCoursesBranchLabel(String branch) {
+    return 'Branch: $branch';
+  }
+
+  @override
+  String offeredCoursesHoursLabel(String t, String u, String l) {
+    return 'T: $t | U: $u | L: $l';
+  }
+
+  @override
+  String offeredCoursesCreditLabel(String credit) {
+    return 'Credit: $credit';
+  }
+
+  @override
+  String get offeredCoursesEmptyTitle => 'No Courses Found';
+
+  @override
+  String get offeredCoursesEmptySubtitle =>
+      'Try changing the search query or class filter.';
+
+  @override
+  String get offeredCoursesClearSearchButton => 'Clear Search';
 }

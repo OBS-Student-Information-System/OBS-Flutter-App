@@ -561,4 +561,64 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get enrolledCoursesLegendBody =>
       'Sol kenardaki renkler ders durumunu gösterir: yeşil = başarılı, turuncu = devam ediyor, kırmızı = başarısız. Z/S rozeti dersin zorunlu (Z) veya seçmeli (S) olduğunu gösterir. Not alanı boş veya \'-\' ise henüz harf notu girilmemiştir.';
+
+  @override
+  String get offeredCoursesTitle => 'Açılan Dersler';
+
+  @override
+  String get offeredCoursesSearchHint => 'Ders kodu veya adı ara';
+
+  @override
+  String get offeredCoursesClearTooltip => 'Temizle';
+
+  @override
+  String get offeredCoursesFilterAll => 'Tümü';
+
+  @override
+  String get offeredCoursesFilterClass1 => '1. Sınıf';
+
+  @override
+  String get offeredCoursesFilterClass2 => '2. Sınıf';
+
+  @override
+  String get offeredCoursesFilterClass3 => '3. Sınıf';
+
+  @override
+  String get offeredCoursesFilterClass4 => '4. Sınıf';
+
+  @override
+  String offeredCoursesEctsLabel(String ects) {
+    return 'AKTS: $ects';
+  }
+
+  @override
+  String get offeredCoursesMandatory => 'Zorunlu';
+
+  @override
+  String get offeredCoursesElective => 'Seçmeli';
+
+  @override
+  String offeredCoursesBranchLabel(String branch) {
+    return 'Şube: $branch';
+  }
+
+  @override
+  String offeredCoursesHoursLabel(String t, String u, String l) {
+    return 'T: $t | U: $u | L: $l';
+  }
+
+  @override
+  String offeredCoursesCreditLabel(String credit) {
+    return 'Kredi: $credit';
+  }
+
+  @override
+  String get offeredCoursesEmptyTitle => 'Ders Bulunamadı';
+
+  @override
+  String get offeredCoursesEmptySubtitle =>
+      'Arama veya sınıf filtresini değiştirerek tekrar deneyebilirsin.';
+
+  @override
+  String get offeredCoursesClearSearchButton => 'Aramayı Temizle';
 }

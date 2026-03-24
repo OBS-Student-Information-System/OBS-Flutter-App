@@ -191,5 +191,57 @@
   "enrolledCoursesElectiveLabel": "Elective",
   "enrolledCoursesGradeNotEntered": "Grade has not been entered yet",
   "enrolledCoursesLegendTitle": "Grading & Status",
-  "enrolledCoursesLegendBody": "The left border color shows the course status: green = passed, orange = in progress, red = failed. The Z/S badge indicates whether the course is mandatory (Z) or elective (S). If the grade field is empty or '-', the letter grade has not been entered yet."
+  "enrolledCoursesLegendBody": "The left border color shows the course status: green = passed, orange = in progress, red = failed. The Z/S badge indicates whether the course is mandatory (Z) or elective (S). If the grade field is empty or '-', the letter grade has not been entered yet.",
+
+  "offeredCoursesTitle": "Offered Courses",
+  "offeredCoursesSearchHint": "Search by course code or name",
+  "offeredCoursesClearTooltip": "Clear",
+  "offeredCoursesFilterAll": "All",
+  "offeredCoursesFilterClass1": "1st Year",
+  "offeredCoursesFilterClass2": "2nd Year",
+  "offeredCoursesFilterClass3": "3rd Year",
+  "offeredCoursesFilterClass4": "4th Year",
+  "offeredCoursesEctsLabel": "ECTS: {ects}",
+  "@offeredCoursesEctsLabel": {
+    "placeholders": {
+      "ects": {
+        "type": "String"
+      }
+    }
+  },
+  "offeredCoursesMandatory": "Mandatory",
+  "offeredCoursesElective": "Elective",
+  "offeredCoursesBranchLabel": "Branch: {branch}",
+  "@offeredCoursesBranchLabel": {
+    "placeholders": {
+      "branch": {
+        "type": "String"
+      }
+    }
+  },
+  "offeredCoursesHoursLabel": "T: {t} | U: {u} | L: {l}",
+  "@offeredCoursesHoursLabel": {
+    "placeholders": {
+      "t": {
+        "type": "String"
+      },
+      "u": {
+        "type": "String"
+      },
+      "l": {
+        "type": "String"
+      }
+    }
+  },
+  "offeredCoursesCreditLabel": "Credit: {credit}",
+  "@offeredCoursesCreditLabel": {
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
+  "offeredCoursesEmptyTitle": "No Courses Found",
+  "offeredCoursesEmptySubtitle": "Try changing the search query or class filter.",
+  "offeredCoursesClearSearchButton": "Clear Search"
 }

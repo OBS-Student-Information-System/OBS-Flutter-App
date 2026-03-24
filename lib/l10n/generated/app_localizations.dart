@@ -1153,6 +1153,108 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Sol kenardaki renkler ders durumunu gösterir: yeşil = başarılı, turuncu = devam ediyor, kırmızı = başarısız. Z/S rozeti dersin zorunlu (Z) veya seçmeli (S) olduğunu gösterir. Not alanı boş veya \'-\' ise henüz harf notu girilmemiştir.'**
   String get enrolledCoursesLegendBody;
+
+  /// No description provided for @offeredCoursesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açılan Dersler'**
+  String get offeredCoursesTitle;
+
+  /// No description provided for @offeredCoursesSearchHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders kodu veya adı ara'**
+  String get offeredCoursesSearchHint;
+
+  /// No description provided for @offeredCoursesClearTooltip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temizle'**
+  String get offeredCoursesClearTooltip;
+
+  /// No description provided for @offeredCoursesFilterAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümü'**
+  String get offeredCoursesFilterAll;
+
+  /// No description provided for @offeredCoursesFilterClass1.
+  ///
+  /// In tr, this message translates to:
+  /// **'1. Sınıf'**
+  String get offeredCoursesFilterClass1;
+
+  /// No description provided for @offeredCoursesFilterClass2.
+  ///
+  /// In tr, this message translates to:
+  /// **'2. Sınıf'**
+  String get offeredCoursesFilterClass2;
+
+  /// No description provided for @offeredCoursesFilterClass3.
+  ///
+  /// In tr, this message translates to:
+  /// **'3. Sınıf'**
+  String get offeredCoursesFilterClass3;
+
+  /// No description provided for @offeredCoursesFilterClass4.
+  ///
+  /// In tr, this message translates to:
+  /// **'4. Sınıf'**
+  String get offeredCoursesFilterClass4;
+
+  /// No description provided for @offeredCoursesEctsLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'AKTS: {ects}'**
+  String offeredCoursesEctsLabel(String ects);
+
+  /// No description provided for @offeredCoursesMandatory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zorunlu'**
+  String get offeredCoursesMandatory;
+
+  /// No description provided for @offeredCoursesElective.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçmeli'**
+  String get offeredCoursesElective;
+
+  /// No description provided for @offeredCoursesBranchLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şube: {branch}'**
+  String offeredCoursesBranchLabel(String branch);
+
+  /// No description provided for @offeredCoursesHoursLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'T: {t} | U: {u} | L: {l}'**
+  String offeredCoursesHoursLabel(String t, String u, String l);
+
+  /// No description provided for @offeredCoursesCreditLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kredi: {credit}'**
+  String offeredCoursesCreditLabel(String credit);
+
+  /// No description provided for @offeredCoursesEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders Bulunamadı'**
+  String get offeredCoursesEmptyTitle;
+
+  /// No description provided for @offeredCoursesEmptySubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arama veya sınıf filtresini değiştirerek tekrar deneyebilirsin.'**
+  String get offeredCoursesEmptySubtitle;
+
+  /// No description provided for @offeredCoursesClearSearchButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aramayı Temizle'**
+  String get offeredCoursesClearSearchButton;
 }
 
 class _AppLocalizationsDelegate
