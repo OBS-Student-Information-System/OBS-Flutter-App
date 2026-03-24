@@ -245,7 +245,7 @@
   "gpaHistoryCoursesLabel": "Alınan Ders Sayısı",
 
   "enrolledCoursesTitle": "Alınan Dersler",
-  "enrolledCoursesLabel": "Alınan\\nDersler",
+  "enrolledCoursesLabel": "Alınan Dersler",
   "enrolledCoursesEmpty": "Bu dönem için alınan ders bulunamadı",
   "enrolledCoursesTotalCourses": "Ders Sayısı",
   "enrolledCoursesTotalCredits": "Toplam Kredi",

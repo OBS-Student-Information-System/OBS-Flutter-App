@@ -12,6 +12,7 @@ import '../../../student_file/presentation/student_file_screen.dart';
 import '../../../advisor_info/presentation/advisor_info_screen.dart';
 import '../../../gpa_history/presentation/gpa_history_screen.dart';
 import '../../../enrolled_courses/presentation/enrolled_courses_screen.dart';
+import '../../../offered_courses/presentation/offered_courses_screen.dart';
 import '../../../department_schedule/presentation/department_schedule_screen.dart';
 
 // --- Base Card ---
@@ -422,6 +423,18 @@ class OtherModulesWidget extends StatelessWidget {
           const SizedBox(height: 16),
           Row(
             children: [
+              _ModuleBtn(
+                icon: Icons.dataset_linked_outlined,
+                label: 'Açılan Dersler',
+                color: colorScheme.secondary,
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const OfferedCoursesScreen(),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
               _ModuleBtn(
                 icon: Icons.playlist_add_check_rounded,
                 label: l10n.enrolledCoursesLabel,

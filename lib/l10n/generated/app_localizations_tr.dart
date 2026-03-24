@@ -532,7 +532,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get enrolledCoursesTitle => 'Alınan Dersler';
 
   @override
-  String get enrolledCoursesLabel => 'Alınan\\nDersler';
+  String get enrolledCoursesLabel => 'Alınan Dersler';
 
   @override
   String get enrolledCoursesEmpty => 'Bu dönem için alınan ders bulunamadı';

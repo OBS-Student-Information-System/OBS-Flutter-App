@@ -533,7 +533,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enrolledCoursesTitle => 'Enrolled Courses';
 
   @override
-  String get enrolledCoursesLabel => 'Enrolled\\nCourses';
+  String get enrolledCoursesLabel => 'Enrolled Courses';
 
   @override
   String get enrolledCoursesEmpty => 'No enrolled courses found for this term';

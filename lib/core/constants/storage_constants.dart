@@ -12,6 +12,7 @@ class StorageConstants {
   static const String boxGpaHistory = 'gpaHistoryBox';
   static const String boxDepartmentSchedule = 'departmentScheduleBox';
   static const String boxEnrolledCourses = 'enrolledCoursesBox';
+  static const String boxOfferedCourses = 'offeredCoursesBox';
 
   // Auth Box Keys
   static const String keyAuthCookies = 'auth_cookies';
@@ -47,4 +48,7 @@ class StorageConstants {
 
   // Enrolled Courses Box Keys (key prefix + term_id for per-term cache)
   static const String keyEnrolledCoursesPrefix = 'enrolled_courses_';
+
+  // Offered Courses Box Key
+  static const String keyOfferedCourses = 'offered_courses';
 }

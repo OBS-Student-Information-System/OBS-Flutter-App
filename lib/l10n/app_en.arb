@@ -182,7 +182,7 @@
   "gpaHistoryCoursesLabel": "Courses Taken",
 
   "enrolledCoursesTitle": "Enrolled Courses",
-  "enrolledCoursesLabel": "Enrolled\\nCourses",
+  "enrolledCoursesLabel": "Enrolled Courses",
   "enrolledCoursesEmpty": "No enrolled courses found for this term",
   "enrolledCoursesTotalCourses": "Courses",
   "enrolledCoursesTotalCredits": "Total Credits",

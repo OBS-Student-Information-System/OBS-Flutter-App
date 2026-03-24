@@ -1097,7 +1097,7 @@ abstract class AppLocalizations {
   /// No description provided for @enrolledCoursesLabel.
   ///
   /// In tr, this message translates to:
-  /// **'Alınan\\nDersler'**
+  /// **'Alınan Dersler'**
   String get enrolledCoursesLabel;
 
   /// No description provided for @enrolledCoursesEmpty.
