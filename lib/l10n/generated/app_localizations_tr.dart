@@ -259,6 +259,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get termAverageLabel => 'Dönem\nOrtalama';
 
   @override
+  String get advisorLabel => 'Danışman';
+
+  @override
   String get comingSoonMessage => 'Bu özellik yakında eklenecek ✨';
 
   @override
@@ -621,4 +624,56 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get offeredCoursesClearSearchButton => 'Aramayı Temizle';
+
+  @override
+  String get tuitionTitle => 'Harç Bilgileri';
+
+  @override
+  String get tuitionLabel => 'Harç Bilgileri';
+
+  @override
+  String get tuitionNoDebtSubtitle => 'Harç borcunuz bulunmamaktadır.';
+
+  @override
+  String get tuitionDebtSubtitle => 'Son ödeme tarihini kaçırmayınız.';
+
+  @override
+  String get tuitionSummaryPreviousBalance => 'Önceki Bakiye';
+
+  @override
+  String get tuitionSummaryTermFee => 'Dönemlik Ücret';
+
+  @override
+  String get tuitionSummaryTotalPayable => 'Ödenmesi Gereken';
+
+  @override
+  String get tuitionSummaryTotalPaid => 'Ödendi';
+
+  @override
+  String get tuitionTransactionsTitle => 'Harç Hareketleri';
+
+  @override
+  String get tuitionPaidBadge => 'Ödendi';
+
+  @override
+  String get tuitionPendingBadge => 'Bekliyor';
+
+  @override
+  String get tuitionAccrualDateLabel => 'Tahakkuk';
+
+  @override
+  String get tuitionPaymentDateLabel => 'Ödeme';
+
+  @override
+  String get tuitionNoPayment => 'Ödeme Yapılmadı';
+
+  @override
+  String get tuitionRefundLabel => 'İade';
+
+  @override
+  String get tuitionEmptyTitle => 'Harç Kaydınız Bulunmuyor';
+
+  @override
+  String get tuitionEmptySubtitle =>
+      'Şu anda görüntülenecek bir harç hareketi bulunamadı.';
 }

@@ -13,6 +13,7 @@ class StorageConstants {
   static const String boxDepartmentSchedule = 'departmentScheduleBox';
   static const String boxEnrolledCourses = 'enrolledCoursesBox';
   static const String boxOfferedCourses = 'offeredCoursesBox';
+  static const String boxTuition = 'tuitionBox';
 
   // Auth Box Keys
   static const String keyAuthCookies = 'auth_cookies';
@@ -51,4 +52,7 @@ class StorageConstants {
 
   // Offered Courses Box Key
   static const String keyOfferedCourses = 'offered_courses';
+
+  // Tuition Box Key
+  static const String keyTuition = 'tuition_data';
 }

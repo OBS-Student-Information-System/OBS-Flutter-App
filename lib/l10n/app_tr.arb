@@ -145,6 +145,7 @@
   "departmentScheduleLabel": "Bölüm\nProgramı",
   "departmentScheduleTitle": "Bölüm Programı",
   "termAverageLabel": "Dönem\nOrtalama",
+  "advisorLabel": "Danışman",
   "comingSoonMessage": "Bu özellik yakında eklenecek ✨",
 
   "scheduleTitle": "Ders Programı",
@@ -306,5 +307,23 @@
   },
   "offeredCoursesEmptyTitle": "Ders Bulunamadı",
   "offeredCoursesEmptySubtitle": "Arama veya sınıf filtresini değiştirerek tekrar deneyebilirsin.",
-  "offeredCoursesClearSearchButton": "Aramayı Temizle"
+  "offeredCoursesClearSearchButton": "Aramayı Temizle",
+
+  "tuitionTitle": "Harç Bilgileri",
+  "tuitionLabel": "Harç Bilgileri",
+  "tuitionNoDebtSubtitle": "Harç borcunuz bulunmamaktadır.",
+  "tuitionDebtSubtitle": "Son ödeme tarihini kaçırmayınız.",
+  "tuitionSummaryPreviousBalance": "Önceki Bakiye",
+  "tuitionSummaryTermFee": "Dönemlik Ücret",
+  "tuitionSummaryTotalPayable": "Ödenmesi Gereken",
+  "tuitionSummaryTotalPaid": "Ödendi",
+  "tuitionTransactionsTitle": "Harç Hareketleri",
+  "tuitionPaidBadge": "Ödendi",
+  "tuitionPendingBadge": "Bekliyor",
+  "tuitionAccrualDateLabel": "Tahakkuk",
+  "tuitionPaymentDateLabel": "Ödeme",
+  "tuitionNoPayment": "Ödeme Yapılmadı",
+  "tuitionRefundLabel": "İade",
+  "tuitionEmptyTitle": "Harç Kaydınız Bulunmuyor",
+  "tuitionEmptySubtitle": "Şu anda görüntülenecek bir harç hareketi bulunamadı."
 }

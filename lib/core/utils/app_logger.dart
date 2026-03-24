@@ -48,6 +48,7 @@ enum LogTag {
   departmentSchedule,
   enrolledCourses,
   offeredCourses,
+  tuition,
 }
 
 // ---------------------------------------------------------------------------

@@ -258,6 +258,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get termAverageLabel => 'Term\nAverage';
 
   @override
+  String get advisorLabel => 'Advisor';
+
+  @override
   String get comingSoonMessage => 'This feature is coming soon ✨';
 
   @override
@@ -622,4 +625,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offeredCoursesClearSearchButton => 'Clear Search';
+
+  @override
+  String get tuitionTitle => 'Tuition & Fees';
+
+  @override
+  String get tuitionLabel => 'Tuition & Fees';
+
+  @override
+  String get tuitionNoDebtSubtitle => 'You have no tuition debt.';
+
+  @override
+  String get tuitionDebtSubtitle => 'Please do not miss the due date.';
+
+  @override
+  String get tuitionSummaryPreviousBalance => 'Previous Balance';
+
+  @override
+  String get tuitionSummaryTermFee => 'Term Fee';
+
+  @override
+  String get tuitionSummaryTotalPayable => 'Total Payable';
+
+  @override
+  String get tuitionSummaryTotalPaid => 'Total Paid';
+
+  @override
+  String get tuitionTransactionsTitle => 'Tuition Transactions';
+
+  @override
+  String get tuitionPaidBadge => 'Paid';
+
+  @override
+  String get tuitionPendingBadge => 'Pending';
+
+  @override
+  String get tuitionAccrualDateLabel => 'Accrual';
+
+  @override
+  String get tuitionPaymentDateLabel => 'Payment';
+
+  @override
+  String get tuitionNoPayment => 'Not Paid';
+
+  @override
+  String get tuitionRefundLabel => 'Refund';
+
+  @override
+  String get tuitionEmptyTitle => 'No Tuition Records';
+
+  @override
+  String get tuitionEmptySubtitle =>
+      'There are no tuition transactions to display right now.';
 }

@@ -17,6 +17,7 @@ class ApiConstants {
   static const String actionGetDepartmentSchedule = 'get_department_schedule';
   static const String actionGetEnrolledCourses = 'get_enrolled_courses';
   static const String actionGetOfferedCourses = 'get_offered_courses';
+  static const String actionGetTuitionFees = 'get_tuition_fees';
 
   // Response Keys
   static const String status = 'status';

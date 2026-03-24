@@ -14,6 +14,7 @@ import '../../../gpa_history/presentation/gpa_history_screen.dart';
 import '../../../enrolled_courses/presentation/enrolled_courses_screen.dart';
 import '../../../offered_courses/presentation/offered_courses_screen.dart';
 import '../../../department_schedule/presentation/department_schedule_screen.dart';
+import '../../../tuition_fees/presentation/tuition_screen.dart';
 
 // --- Base Card ---
 class DashboardCard extends StatelessWidget {
@@ -402,6 +403,107 @@ class OtherModulesWidget extends StatelessWidget {
     final appColors = theme.appColors;
     final colorScheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
+    final items = <_ModuleItem>[
+      _ModuleItem(
+        icon: Icons.account_balance_wallet_outlined,
+        label: l10n.tuitionLabel,
+        color: colorScheme.primary,
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const TuitionScreen(),
+          ),
+        ),
+      ),
+      _ModuleItem(
+        icon: Icons.dataset_linked_outlined,
+        label: l10n.offeredCoursesTitle,
+        color: colorScheme.secondary,
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const OfferedCoursesScreen(),
+          ),
+        ),
+      ),
+      _ModuleItem(
+        icon: Icons.playlist_add_check_rounded,
+        label: l10n.enrolledCoursesLabel,
+        color: colorScheme.primary,
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const EnrolledCoursesScreen(),
+          ),
+        ),
+      ),
+      _ModuleItem(
+        icon: Icons.table_chart_outlined,
+        label: l10n.departmentScheduleLabel,
+        color: appColors.special,
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const DepartmentScheduleScreen(),
+          ),
+        ),
+      ),
+      _ModuleItem(
+        icon: Icons.bar_chart_rounded,
+        label: l10n.termAverageLabel,
+        color: colorScheme.tertiary,
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const GpaHistoryScreen(),
+          ),
+        ),
+      ),
+      _ModuleItem(
+        icon: Icons.menu_book_outlined,
+        label: l10n.userManualTitle,
+        color: colorScheme.primary,
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const UserManualScreen(),
+          ),
+        ),
+      ),
+      _ModuleItem(
+        icon: Icons.badge_outlined,
+        label: l10n.advisorLabel,
+        color: colorScheme.tertiary,
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const AdvisorInfoScreen(),
+          ),
+        ),
+      ),
+      _ModuleItem(
+        icon: Icons.person_outline,
+        label: l10n.personalInfoTitle,
+        color: colorScheme.secondary,
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const PersonalInfoScreen(),
+          ),
+        ),
+      ),
+      _ModuleItem(
+        icon: Icons.folder_shared_outlined,
+        label: l10n.studentFileTitle,
+        color: appColors.special,
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const StudentFileScreen(),
+          ),
+        ),
+      ),
+    ];
 
     return DashboardCard(
       child: Column(
@@ -424,7 +526,7 @@ class OtherModulesWidget extends StatelessWidget {
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: 8,
+            itemCount: items.length,
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 4,
               mainAxisSpacing: 12,
@@ -432,96 +534,6 @@ class OtherModulesWidget extends StatelessWidget {
               childAspectRatio: 0.8,
             ),
             itemBuilder: (context, index) {
-              final items = <_ModuleItem>[
-                _ModuleItem(
-                  icon: Icons.dataset_linked_outlined,
-                  label: 'Açılan Dersler',
-                  color: colorScheme.secondary,
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const OfferedCoursesScreen(),
-                    ),
-                  ),
-                ),
-                _ModuleItem(
-                  icon: Icons.playlist_add_check_rounded,
-                  label: l10n.enrolledCoursesLabel,
-                  color: colorScheme.primary,
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const EnrolledCoursesScreen(),
-                    ),
-                  ),
-                ),
-                _ModuleItem(
-                  icon: Icons.table_chart_outlined,
-                  label: l10n.departmentScheduleLabel,
-                  color: appColors.special,
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const DepartmentScheduleScreen(),
-                    ),
-                  ),
-                ),
-                _ModuleItem(
-                  icon: Icons.bar_chart_rounded,
-                  label: l10n.termAverageLabel,
-                  color: colorScheme.tertiary,
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const GpaHistoryScreen(),
-                    ),
-                  ),
-                ),
-                _ModuleItem(
-                  icon: Icons.menu_book_outlined,
-                  label: l10n.userManualTitle,
-                  color: colorScheme.primary,
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const UserManualScreen(),
-                    ),
-                  ),
-                ),
-                _ModuleItem(
-                  icon: Icons.badge_outlined,
-                  label: 'Danışman',
-                  color: colorScheme.tertiary,
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const AdvisorInfoScreen(),
-                    ),
-                  ),
-                ),
-                _ModuleItem(
-                  icon: Icons.person_outline,
-                  label: l10n.personalInfoTitle,
-                  color: colorScheme.secondary,
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const PersonalInfoScreen(),
-                    ),
-                  ),
-                ),
-                _ModuleItem(
-                  icon: Icons.folder_shared_outlined,
-                  label: l10n.studentFileTitle,
-                  color: appColors.special,
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const StudentFileScreen(),
-                    ),
-                  ),
-                ),
-              ];
               final item = items[index];
               return _ModuleBtn(
                 icon: item.icon,

@@ -82,6 +82,7 @@
   "departmentScheduleLabel": "Department\nSchedule",
   "departmentScheduleTitle": "Department Schedule",
   "termAverageLabel": "Term\nAverage",
+  "advisorLabel": "Advisor",
   "comingSoonMessage": "This feature is coming soon ✨",
 
   "scheduleTitle": "Class Schedule",
@@ -243,5 +244,23 @@
   },
   "offeredCoursesEmptyTitle": "No Courses Found",
   "offeredCoursesEmptySubtitle": "Try changing the search query or class filter.",
-  "offeredCoursesClearSearchButton": "Clear Search"
+  "offeredCoursesClearSearchButton": "Clear Search",
+
+  "tuitionTitle": "Tuition & Fees",
+  "tuitionLabel": "Tuition & Fees",
+  "tuitionNoDebtSubtitle": "You have no tuition debt.",
+  "tuitionDebtSubtitle": "Please do not miss the due date.",
+  "tuitionSummaryPreviousBalance": "Previous Balance",
+  "tuitionSummaryTermFee": "Term Fee",
+  "tuitionSummaryTotalPayable": "Total Payable",
+  "tuitionSummaryTotalPaid": "Total Paid",
+  "tuitionTransactionsTitle": "Tuition Transactions",
+  "tuitionPaidBadge": "Paid",
+  "tuitionPendingBadge": "Pending",
+  "tuitionAccrualDateLabel": "Accrual",
+  "tuitionPaymentDateLabel": "Payment",
+  "tuitionNoPayment": "Not Paid",
+  "tuitionRefundLabel": "Refund",
+  "tuitionEmptyTitle": "No Tuition Records",
+  "tuitionEmptySubtitle": "There are no tuition transactions to display right now."
 }

@@ -560,6 +560,12 @@ abstract class AppLocalizations {
   /// **'Dönem\nOrtalama'**
   String get termAverageLabel;
 
+  /// No description provided for @advisorLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Danışman'**
+  String get advisorLabel;
+
   /// No description provided for @comingSoonMessage.
   ///
   /// In tr, this message translates to:
@@ -1255,6 +1261,108 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Aramayı Temizle'**
   String get offeredCoursesClearSearchButton;
+
+  /// No description provided for @tuitionTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harç Bilgileri'**
+  String get tuitionTitle;
+
+  /// No description provided for @tuitionLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harç Bilgileri'**
+  String get tuitionLabel;
+
+  /// No description provided for @tuitionNoDebtSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harç borcunuz bulunmamaktadır.'**
+  String get tuitionNoDebtSubtitle;
+
+  /// No description provided for @tuitionDebtSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son ödeme tarihini kaçırmayınız.'**
+  String get tuitionDebtSubtitle;
+
+  /// No description provided for @tuitionSummaryPreviousBalance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki Bakiye'**
+  String get tuitionSummaryPreviousBalance;
+
+  /// No description provided for @tuitionSummaryTermFee.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dönemlik Ücret'**
+  String get tuitionSummaryTermFee;
+
+  /// No description provided for @tuitionSummaryTotalPayable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödenmesi Gereken'**
+  String get tuitionSummaryTotalPayable;
+
+  /// No description provided for @tuitionSummaryTotalPaid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödendi'**
+  String get tuitionSummaryTotalPaid;
+
+  /// No description provided for @tuitionTransactionsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harç Hareketleri'**
+  String get tuitionTransactionsTitle;
+
+  /// No description provided for @tuitionPaidBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödendi'**
+  String get tuitionPaidBadge;
+
+  /// No description provided for @tuitionPendingBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bekliyor'**
+  String get tuitionPendingBadge;
+
+  /// No description provided for @tuitionAccrualDateLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahakkuk'**
+  String get tuitionAccrualDateLabel;
+
+  /// No description provided for @tuitionPaymentDateLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödeme'**
+  String get tuitionPaymentDateLabel;
+
+  /// No description provided for @tuitionNoPayment.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödeme Yapılmadı'**
+  String get tuitionNoPayment;
+
+  /// No description provided for @tuitionRefundLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'İade'**
+  String get tuitionRefundLabel;
+
+  /// No description provided for @tuitionEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harç Kaydınız Bulunmuyor'**
+  String get tuitionEmptyTitle;
+
+  /// No description provided for @tuitionEmptySubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu anda görüntülenecek bir harç hareketi bulunamadı.'**
+  String get tuitionEmptySubtitle;
 }
 
 class _AppLocalizationsDelegate
