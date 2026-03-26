@@ -49,7 +49,6 @@ class InteractiveTranscriptScreen extends ConsumerWidget {
             IconButton(
               icon:
                   Icon(Icons.info_outline, color: theme.colorScheme.onSurface),
-              tooltip: l10n.interactiveTranscriptDisclaimerTitle,
               onPressed: () => _showDisclaimerBottomSheet(
                 context,
                 l10n: l10n,
@@ -384,7 +383,7 @@ class _CourseItem extends StatelessWidget {
         borderColor = theme.colorScheme.error;
         break;
       case 'exempt':
-        borderColor = theme.colorScheme.secondary;
+        borderColor = theme.appColors.neutral;
         break;
       case 'replaced':
         borderColor = theme.appColors.warning;
@@ -396,7 +395,7 @@ class _CourseItem extends StatelessWidget {
     final passedColor = course.status == 'failed'
         ? theme.colorScheme.error
         : course.status == 'exempt'
-            ? theme.colorScheme.secondary
+            ? theme.appColors.neutral
             : course.status == 'replaced'
                 ? theme.appColors.warning
                 : theme.appColors.success;
@@ -587,7 +586,7 @@ void _showDisclaimerBottomSheet(
   final theme = Theme.of(context);
 
   Color failedColor = theme.colorScheme.error;
-  Color exemptColor = theme.colorScheme.secondary;
+  Color exemptColor = theme.appColors.neutral;
   Color replacedColor = theme.appColors.warning;
 
   const double dotSize = 10;

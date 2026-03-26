@@ -256,6 +256,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get transcriptLabel => 'Transkript';
 
   @override
+  String get interactiveTranscriptLabel => 'İnteraktif Transkript';
+
+  @override
   String get examCalendarLabel => 'Sınav\nTakvimi';
 
   @override

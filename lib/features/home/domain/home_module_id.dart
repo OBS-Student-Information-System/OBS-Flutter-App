@@ -1,6 +1,7 @@
 enum HomeModuleId {
   schedule,
   transcript,
+  interactiveTranscript,
   examCalendar,
   tuition,
   courseRegistration,

@@ -10,11 +10,12 @@ import '../../../../offered_courses/presentation/offered_courses_screen.dart';
 import '../../../../personal_info/presentation/personal_info_screen.dart';
 import '../../../../course_registration_summary/presentation/course_registration_summary_screen.dart';
 import '../../../../schedule/presentation/schedule_screen.dart';
+import '../../../../transcript/presentation/transcript_screen.dart';
 import '../../../../student_file/presentation/student_file_screen.dart';
-import '../../../../interactive_transcript/presentation/interactive_transcript_screen.dart';
 import '../../../../tuition_fees/presentation/tuition_screen.dart';
 import '../../../../user_manual/presentation/user_manual_screen.dart';
 import '../../../domain/home_module_id.dart';
+import '../../../../interactive_transcript/presentation/interactive_transcript_screen.dart';
 
 class FavoriteModuleDefinition {
   final HomeModuleId id;
@@ -65,6 +66,16 @@ List<FavoriteModuleDefinition> buildFavoriteModuleDefinitions(
       icon: Icons.description_outlined,
       label: l10n.transcriptLabel,
       color: colorScheme.secondary,
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const TranscriptScreen()),
+      ),
+    ),
+    FavoriteModuleDefinition(
+      id: HomeModuleId.interactiveTranscript,
+      icon: Icons.auto_awesome_outlined,
+      label: l10n.interactiveTranscriptLabel,
+      color: colorScheme.primary,
       onTap: () => Navigator.push(
         context,
         MaterialPageRoute(

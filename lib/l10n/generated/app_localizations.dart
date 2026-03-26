@@ -554,6 +554,12 @@ abstract class AppLocalizations {
   /// **'Transkript'**
   String get transcriptLabel;
 
+  /// No description provided for @interactiveTranscriptLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnteraktif Transkript'**
+  String get interactiveTranscriptLabel;
+
   /// No description provided for @examCalendarLabel.
   ///
   /// In tr, this message translates to:

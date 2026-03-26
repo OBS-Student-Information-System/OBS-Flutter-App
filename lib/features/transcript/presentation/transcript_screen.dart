@@ -101,25 +101,24 @@ class _TranscriptScreenState extends ConsumerState<TranscriptScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     return ModuleGuard(
-      moduleKey: 'transcript',
-      child: Scaffold(
-      backgroundColor: theme.colorScheme.surface,
-      appBar: AppBar(
-        title: Text(l10n.transcriptTitle),
-        backgroundColor: theme.colorScheme.primary,
-        foregroundColor: theme.colorScheme.onPrimary,
-        elevation: 0,
-        actions: [
-          if (!_isLoading)
-            IconButton(
-              icon: const Icon(Icons.refresh),
-              onPressed: _refreshTranscript,
-              tooltip: l10n.refreshTooltip,
-            ),
-        ],
-      ),
-      body: _buildBody(theme, l10n),
-    ));
+        moduleKey: 'transcript',
+        child: Scaffold(
+          backgroundColor: theme.colorScheme.surface,
+          appBar: AppBar(
+            title: Text(l10n.transcriptTitle),
+            backgroundColor: theme.colorScheme.primary,
+            foregroundColor: theme.colorScheme.onPrimary,
+            elevation: 0,
+            actions: [
+              if (!_isLoading)
+                IconButton(
+                  icon: const Icon(Icons.refresh),
+                  onPressed: _refreshTranscript,
+                ),
+            ],
+          ),
+          body: _buildBody(theme, l10n),
+        ));
   }
 
   Widget _buildBody(ThemeData theme, AppLocalizations l10n) {
