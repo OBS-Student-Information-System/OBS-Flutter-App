@@ -11,7 +11,7 @@ import '../../../../personal_info/presentation/personal_info_screen.dart';
 import '../../../../course_registration_summary/presentation/course_registration_summary_screen.dart';
 import '../../../../schedule/presentation/schedule_screen.dart';
 import '../../../../student_file/presentation/student_file_screen.dart';
-import '../../../../transcript/presentation/transcript_screen.dart';
+import '../../../../interactive_transcript/presentation/interactive_transcript_screen.dart';
 import '../../../../tuition_fees/presentation/tuition_screen.dart';
 import '../../../../user_manual/presentation/user_manual_screen.dart';
 import '../../../domain/home_module_id.dart';
@@ -67,7 +67,9 @@ List<FavoriteModuleDefinition> buildFavoriteModuleDefinitions(
       color: colorScheme.secondary,
       onTap: () => Navigator.push(
         context,
-        MaterialPageRoute(builder: (_) => const TranscriptScreen()),
+        MaterialPageRoute(
+          builder: (_) => const InteractiveTranscriptScreen(),
+        ),
       ),
     ),
     FavoriteModuleDefinition(

@@ -749,4 +749,63 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get courseRegistrationInfoTotalPaid => 'Ödenen Toplam Ücret';
+
+  @override
+  String get interactiveTranscriptDisclaimerTitle => 'Bilgilendirme';
+
+  @override
+  String get interactiveTranscriptDisclaimerBody =>
+      'Bu ekrandaki işlemler sistem üzerinde herhangi bir değişiklik yapılmadan, sadece bilgilendirme amaçlı olarak yapılmaktadır. Veriler üzerinde herhangi bir etkisi yoktur. Gerçek not ortalamanızı transkript üzerinden kontrol ediniz. Ortalamanız AKTS ye göre hesaplanmaktadır';
+
+  @override
+  String get interactiveTranscriptLegendTitle => 'Lejant';
+
+  @override
+  String get interactiveTranscriptLegendFailed => 'Kırmızı = Başarısız Dersler';
+
+  @override
+  String get interactiveTranscriptLegendExempt => 'Gri = Muaf olunan dersler';
+
+  @override
+  String get interactiveTranscriptLegendReplaced =>
+      'Turuncu = Değiştirilen Dersler';
+
+  @override
+  String get interactiveTranscriptDepartmentLabel => 'Bölüm';
+
+  @override
+  String get interactiveTranscriptCgpaLabel => 'Genel Ort.';
+
+  @override
+  String get interactiveTranscriptTotalEctsLabel => 'Toplam AKTS';
+
+  @override
+  String get interactiveTranscriptTermGpaLabel => 'Dönem Ort.';
+
+  @override
+  String get interactiveTranscriptTermEctsLabel => 'Dönem AKTS';
+
+  @override
+  String get interactiveTranscriptChipCreditLabel => 'Krd';
+
+  @override
+  String get interactiveTranscriptChipEctsLabel => 'AKTS';
+
+  @override
+  String get interactiveTranscriptChipScoreLabel => 'Puan';
+
+  @override
+  String get interactiveTranscriptEmptyTitle =>
+      'İnteraktif transkript bulunamadı';
+
+  @override
+  String get interactiveTranscriptEmptySubtitle =>
+      'Şu an görüntülenecek bir kayıt yok veya yüklenemedi.';
+
+  @override
+  String get interactiveTranscriptSyncingTooltip => 'Güncelleniyor...';
+
+  @override
+  String get interactiveTranscriptLoadFailed =>
+      'İnteraktif transkript yüklenemedi';
 }

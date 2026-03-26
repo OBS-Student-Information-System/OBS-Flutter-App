@@ -3,6 +3,7 @@ class StorageConstants {
   static const String boxAuth = 'authBox';
   static const String boxGrade = 'gradeBox';
   static const String boxTranscript = 'transcriptBox';
+  static const String boxInteractiveTranscript = 'interactiveTranscriptBox';
   static const String boxSchedule = 'schedule_cache';
   static const String boxSettings = 'settingsBox';
   static const String boxCalendar = 'calendarBox';
@@ -29,6 +30,7 @@ class StorageConstants {
 
   // Transcript Box Keys
   static const String keyTranscript = 'transcript';
+  static const String keyInteractiveTranscript = 'interactive_transcript';
 
   // User Manual Box Keys
   static const String keyUserManual = 'user_manual';

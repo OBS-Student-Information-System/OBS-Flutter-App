@@ -57,6 +57,7 @@ void main() async {
     Hive.openBox<GradeHiveModel>(StorageConstants.boxGrade),
     Hive.openBox(StorageConstants.boxSchedule),
     Hive.openBox<TranscriptHiveModel>(StorageConstants.boxTranscript),
+    Hive.openBox(StorageConstants.boxInteractiveTranscript),
     Hive.openBox(StorageConstants.boxSettings),
     Hive.openBox<CalendarHiveModel>(StorageConstants.boxCalendar),
     Hive.openBox<UserManualHiveModel>(StorageConstants.boxUserManual),

@@ -1507,6 +1507,114 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Ödenen Toplam Ücret'**
   String get courseRegistrationInfoTotalPaid;
+
+  /// No description provided for @interactiveTranscriptDisclaimerTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgilendirme'**
+  String get interactiveTranscriptDisclaimerTitle;
+
+  /// No description provided for @interactiveTranscriptDisclaimerBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ekrandaki işlemler sistem üzerinde herhangi bir değişiklik yapılmadan, sadece bilgilendirme amaçlı olarak yapılmaktadır. Veriler üzerinde herhangi bir etkisi yoktur. Gerçek not ortalamanızı transkript üzerinden kontrol ediniz. Ortalamanız AKTS ye göre hesaplanmaktadır'**
+  String get interactiveTranscriptDisclaimerBody;
+
+  /// No description provided for @interactiveTranscriptLegendTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Lejant'**
+  String get interactiveTranscriptLegendTitle;
+
+  /// No description provided for @interactiveTranscriptLegendFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kırmızı = Başarısız Dersler'**
+  String get interactiveTranscriptLegendFailed;
+
+  /// No description provided for @interactiveTranscriptLegendExempt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gri = Muaf olunan dersler'**
+  String get interactiveTranscriptLegendExempt;
+
+  /// No description provided for @interactiveTranscriptLegendReplaced.
+  ///
+  /// In tr, this message translates to:
+  /// **'Turuncu = Değiştirilen Dersler'**
+  String get interactiveTranscriptLegendReplaced;
+
+  /// No description provided for @interactiveTranscriptDepartmentLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bölüm'**
+  String get interactiveTranscriptDepartmentLabel;
+
+  /// No description provided for @interactiveTranscriptCgpaLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Genel Ort.'**
+  String get interactiveTranscriptCgpaLabel;
+
+  /// No description provided for @interactiveTranscriptTotalEctsLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam AKTS'**
+  String get interactiveTranscriptTotalEctsLabel;
+
+  /// No description provided for @interactiveTranscriptTermGpaLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dönem Ort.'**
+  String get interactiveTranscriptTermGpaLabel;
+
+  /// No description provided for @interactiveTranscriptTermEctsLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dönem AKTS'**
+  String get interactiveTranscriptTermEctsLabel;
+
+  /// No description provided for @interactiveTranscriptChipCreditLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Krd'**
+  String get interactiveTranscriptChipCreditLabel;
+
+  /// No description provided for @interactiveTranscriptChipEctsLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'AKTS'**
+  String get interactiveTranscriptChipEctsLabel;
+
+  /// No description provided for @interactiveTranscriptChipScoreLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Puan'**
+  String get interactiveTranscriptChipScoreLabel;
+
+  /// No description provided for @interactiveTranscriptEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnteraktif transkript bulunamadı'**
+  String get interactiveTranscriptEmptyTitle;
+
+  /// No description provided for @interactiveTranscriptEmptySubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an görüntülenecek bir kayıt yok veya yüklenemedi.'**
+  String get interactiveTranscriptEmptySubtitle;
+
+  /// No description provided for @interactiveTranscriptSyncingTooltip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güncelleniyor...'**
+  String get interactiveTranscriptSyncingTooltip;
+
+  /// No description provided for @interactiveTranscriptLoadFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'İnteraktif transkript yüklenemedi'**
+  String get interactiveTranscriptLoadFailed;
 }
 
 class _AppLocalizationsDelegate

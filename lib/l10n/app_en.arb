@@ -287,5 +287,28 @@
   "courseRegistrationInfoPreviousBalance": "Previous Term Balance",
   "courseRegistrationInfoTermFee": "Term Fee",
   "courseRegistrationInfoTotalPayable": "Total Payable",
-  "courseRegistrationInfoTotalPaid": "Total Paid"
+  "courseRegistrationInfoTotalPaid": "Total Paid",
+
+  "interactiveTranscriptDisclaimerTitle": "Disclaimer",
+  "interactiveTranscriptDisclaimerBody": "These actions on this screen do not make any changes on the system. They are for information only. They have no effect on your data. Please verify your actual grade point average via the transcript. Your average is calculated based on AKTS.",
+  "interactiveTranscriptLegendTitle": "Legend",
+  "interactiveTranscriptLegendFailed": "Red = Failed Courses",
+  "interactiveTranscriptLegendExempt": "Gray = Exempt (Waived) Courses",
+  "interactiveTranscriptLegendReplaced": "Orange = Replaced Courses",
+
+  "interactiveTranscriptDepartmentLabel": "Department",
+  "interactiveTranscriptCgpaLabel": "Cumulative GPA",
+  "interactiveTranscriptTotalEctsLabel": "Total ECTS",
+  "interactiveTranscriptTermGpaLabel": "Term GPA",
+  "interactiveTranscriptTermEctsLabel": "Term ECTS",
+
+  "interactiveTranscriptChipCreditLabel": "Krd",
+  "interactiveTranscriptChipEctsLabel": "AKTS",
+  "interactiveTranscriptChipScoreLabel": "Score",
+
+  "interactiveTranscriptEmptyTitle": "Interactive transcript not found",
+  "interactiveTranscriptEmptySubtitle": "There is no record to display right now, or it could not be loaded.",
+
+  "interactiveTranscriptSyncingTooltip": "Syncing...",
+  "interactiveTranscriptLoadFailed": "Failed to load interactive transcript"
 }

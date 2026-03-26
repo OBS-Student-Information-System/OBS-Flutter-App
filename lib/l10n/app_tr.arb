@@ -350,5 +350,28 @@
   "courseRegistrationInfoPreviousBalance": "Önceki Dönem Bakiye",
   "courseRegistrationInfoTermFee": "Dönemlik Ücret",
   "courseRegistrationInfoTotalPayable": "Ödenmesi Gereken Toplam Ücret",
-  "courseRegistrationInfoTotalPaid": "Ödenen Toplam Ücret"
+  "courseRegistrationInfoTotalPaid": "Ödenen Toplam Ücret",
+
+  "interactiveTranscriptDisclaimerTitle": "Bilgilendirme",
+  "interactiveTranscriptDisclaimerBody": "Bu ekrandaki işlemler sistem üzerinde herhangi bir değişiklik yapılmadan, sadece bilgilendirme amaçlı olarak yapılmaktadır. Veriler üzerinde herhangi bir etkisi yoktur. Gerçek not ortalamanızı transkript üzerinden kontrol ediniz. Ortalamanız AKTS ye göre hesaplanmaktadır",
+  "interactiveTranscriptLegendTitle": "Lejant",
+  "interactiveTranscriptLegendFailed": "Kırmızı = Başarısız Dersler",
+  "interactiveTranscriptLegendExempt": "Gri = Muaf olunan dersler",
+  "interactiveTranscriptLegendReplaced": "Turuncu = Değiştirilen Dersler",
+
+  "interactiveTranscriptDepartmentLabel": "Bölüm",
+  "interactiveTranscriptCgpaLabel": "Genel Ort.",
+  "interactiveTranscriptTotalEctsLabel": "Toplam AKTS",
+  "interactiveTranscriptTermGpaLabel": "Dönem Ort.",
+  "interactiveTranscriptTermEctsLabel": "Dönem AKTS",
+
+  "interactiveTranscriptChipCreditLabel": "Krd",
+  "interactiveTranscriptChipEctsLabel": "AKTS",
+  "interactiveTranscriptChipScoreLabel": "Puan",
+
+  "interactiveTranscriptEmptyTitle": "İnteraktif transkript bulunamadı",
+  "interactiveTranscriptEmptySubtitle": "Şu an görüntülenecek bir kayıt yok veya yüklenemedi.",
+
+  "interactiveTranscriptSyncingTooltip": "Güncelleniyor...",
+  "interactiveTranscriptLoadFailed": "İnteraktif transkript yüklenemedi"
 }

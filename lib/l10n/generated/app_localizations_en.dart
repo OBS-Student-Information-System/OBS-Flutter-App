@@ -750,4 +750,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get courseRegistrationInfoTotalPaid => 'Total Paid';
+
+  @override
+  String get interactiveTranscriptDisclaimerTitle => 'Disclaimer';
+
+  @override
+  String get interactiveTranscriptDisclaimerBody =>
+      'These actions on this screen do not make any changes on the system. They are for information only. They have no effect on your data. Please verify your actual grade point average via the transcript. Your average is calculated based on AKTS.';
+
+  @override
+  String get interactiveTranscriptLegendTitle => 'Legend';
+
+  @override
+  String get interactiveTranscriptLegendFailed => 'Red = Failed Courses';
+
+  @override
+  String get interactiveTranscriptLegendExempt =>
+      'Gray = Exempt (Waived) Courses';
+
+  @override
+  String get interactiveTranscriptLegendReplaced => 'Orange = Replaced Courses';
+
+  @override
+  String get interactiveTranscriptDepartmentLabel => 'Department';
+
+  @override
+  String get interactiveTranscriptCgpaLabel => 'Cumulative GPA';
+
+  @override
+  String get interactiveTranscriptTotalEctsLabel => 'Total ECTS';
+
+  @override
+  String get interactiveTranscriptTermGpaLabel => 'Term GPA';
+
+  @override
+  String get interactiveTranscriptTermEctsLabel => 'Term ECTS';
+
+  @override
+  String get interactiveTranscriptChipCreditLabel => 'Krd';
+
+  @override
+  String get interactiveTranscriptChipEctsLabel => 'AKTS';
+
+  @override
+  String get interactiveTranscriptChipScoreLabel => 'Score';
+
+  @override
+  String get interactiveTranscriptEmptyTitle =>
+      'Interactive transcript not found';
+
+  @override
+  String get interactiveTranscriptEmptySubtitle =>
+      'There is no record to display right now, or it could not be loaded.';
+
+  @override
+  String get interactiveTranscriptSyncingTooltip => 'Syncing...';
+
+  @override
+  String get interactiveTranscriptLoadFailed =>
+      'Failed to load interactive transcript';
 }
