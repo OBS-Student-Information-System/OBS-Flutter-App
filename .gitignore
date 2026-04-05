@@ -4,6 +4,15 @@
 *.pyc
 *.swp
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.Spotlight-V100/
+.Trashes/
 .atom/
 .build/
 .buildlog/
@@ -21,7 +30,7 @@ migrate_working_dir/
 # The .vscode folder contains launch configuration and tasks you configure in
 # VS Code which you may wish to be included in version control, so this line
 # is commented out by default.
-#.vscode/
+.vscode/
 
 # Flutter/Dart/Pub related
 **/doc/api/
@@ -31,7 +40,12 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 /build/
+**/build/
 /coverage/
+/windows/flutter/ephemeral/
+/windows/runner/Debug/
+/windows/runner/Release/
+/windows/runner/x64/
 
 # Symbolication related
 app.*.symbols
