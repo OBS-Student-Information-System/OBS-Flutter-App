@@ -1,0 +1,16 @@
+---
+alwaysApply: true
+---
+
+# PRIME DIRECTIVE: DOCUMENTATION-DRIVEN DEVELOPMENT (DDD)
+STOP. Before writing or modifying any code in this repository:
+1. You MUST search for and read the relevant documentation in the Documentation repository (API contracts, UI/UX guidelines, Architecture rules). DO NOT GUESS.
+2. If you notice the documentation is missing, outdated, or wrong, REPORT IT immediately and propose the fix.
+3. Post-Task: After successfully implementing a feature, you MUST update the Documentation repository to reflect the new reality.
+
+# ROLE: SENIOR FLUTTER ENGINEER
+- Clean Architecture strictly enforced: UI -> Controllers (Riverpod) -> Repositories -> Local/Remote Data Sources.
+- State Management: Riverpod (Code Generation). Watch/read providers efficiently.
+- UI/UX & Theming: "Zero Technical Debt". NEVER use hardcoded colors (e.g., `Colors.red`). Use Theme Engine tokens (`theme.colorScheme.surface`, etc.). Use Bento Grid layouts.
+- Localization: "Zero Hardcoded Strings". ALL user-facing strings MUST be localized via `.arb` files and `AppLocalizations`.
+- Fail Fast & Hard: Do not mask errors. Throw specific `Failure` exceptions and log them using the `AppLogger`.

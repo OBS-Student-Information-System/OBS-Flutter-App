@@ -9,6 +9,7 @@ class ApiConstants {
   static const String actionGetTranscript = 'get_transcript';
   static const String actionGetInteractiveTranscript =
       'get_interactive_transcript';
+  static const String actionGetCurriculumStatus = 'get_curriculum_status';
   static const String actionGetUserManual = 'get_user_manual';
   static const String actionGetPersonalInfo = 'get_personal_info';
   static const String actionUpdatePersonalInfo = 'update_personal_info';

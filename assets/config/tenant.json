@@ -86,7 +86,11 @@
             "personal_info_frame": "ogr_ozluk.aspx",
             "student_file_caller": "caller.aspx?curPage=111",
             "student_file_frame": "ogr_genel_bilgiler.aspx",
-            "user_manual": "caller.aspx?curPage=98"
+            "user_manual": "caller.aspx?curPage=98",
+            "interactive_transcript_caller": "caller.aspx?curPage=204",
+            "interactive_transcript_frame": "v_transkript.aspx",
+            "curriculum_status_caller": "caller.aspx?curPage=205",
+            "curriculum_status_frame": "ogrenci_mufredat_ders.aspx"
         },
         "timeout_seconds": 10,
         "error_strings": {

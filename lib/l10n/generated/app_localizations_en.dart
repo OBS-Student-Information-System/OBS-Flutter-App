@@ -812,4 +812,88 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get interactiveTranscriptLoadFailed =>
       'Failed to load interactive transcript';
+
+  @override
+  String get curriculumStatusLabel => 'Curriculum\nStatus';
+
+  @override
+  String get curriculumStatusTitle => 'Curriculum Status';
+
+  @override
+  String get curriculumLegendTitle => 'Curriculum Legend';
+
+  @override
+  String get curriculumLoadFailed => 'Failed to load curriculum status';
+
+  @override
+  String get curriculumEmptyTitle => 'Curriculum record not found';
+
+  @override
+  String get curriculumEmptySubtitle =>
+      'There is no curriculum data to display right now, or it could not be loaded.';
+
+  @override
+  String get curriculumProgressLabel => 'Graduation Progress';
+
+  @override
+  String curriculumProgressPercent(int percent) {
+    return '$percent% completed';
+  }
+
+  @override
+  String get curriculumHeroPassedEcts => 'Completed ECTS';
+
+  @override
+  String get curriculumHeroRemainingEcts => 'Remaining ECTS';
+
+  @override
+  String get curriculumHeroGpa => 'Cumulative GPA';
+
+  @override
+  String get curriculumCourseRequired => 'Required';
+
+  @override
+  String get curriculumCourseElective => 'Elective';
+
+  @override
+  String get curriculumCourseCredit => 'Credit';
+
+  @override
+  String get curriculumCourseEcts => 'ECTS';
+
+  @override
+  String get curriculumTakenTerm => 'Taken Term';
+
+  @override
+  String get curriculumCourseNotTakenHint =>
+      'This course appears as not taken yet.';
+
+  @override
+  String get curriculumStatusPassed => 'Passed';
+
+  @override
+  String get curriculumStatusFailed => 'Failed';
+
+  @override
+  String get curriculumStatusActive => 'Active / Excluded';
+
+  @override
+  String get curriculumStatusExempt => 'Exempt';
+
+  @override
+  String get curriculumStatusNotTaken => 'Not Taken';
+
+  @override
+  String get curriculumTermCompleted => 'Completed';
+
+  @override
+  String get curriculumTermInProgress => 'In Progress';
+
+  @override
+  String curriculumTermMissingEcts(String ects) {
+    return '$ects ECTS missing';
+  }
+
+  @override
+  String get curriculumTermCourseCount => 'courses';
 }

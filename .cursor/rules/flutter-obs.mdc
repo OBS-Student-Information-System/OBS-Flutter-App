@@ -1,0 +1,20 @@
+---
+alwaysApply: true
+---
+
+# PROJECT CONTEXT
+You are working on a White-Label (Multi-Tenant) Student Information System (OBS) mobile app using Flutter.
+
+# ARCHITECTURE & STATE MANAGEMENT
+- Strict Clean Architecture: Separate layers into Data, Domain, and Presentation.
+- State Management: Use Riverpod (Code Generation via `@riverpod`).
+- SWR Pattern: Use a cache-first approach. Always yield local Hive cache first, fetch network, update cache, and yield fresh data.
+- Storage: Use Hive for local storage and caching. Never use SharedPreferences for complex objects.
+
+# UI/UX RULES
+- Theme Tokens: NEVER hardcode colors or dimensions. Use `theme.colorScheme` (e.g., `primary`, `surface`, `error`) and semantic design tokens.
+- Progressive Disclosure: Use Bento Grid layouts and Accordions (`ExpansionTile`) to hide complex data. No massive horizontal tables.
+- Loading States: NO screen-locking spinner overlays. Use Skeleton (Shimmer) loading blocks.
+
+# ZERO TECHNICAL DEBT (CRITICAL)
+- Localization: ZERO hardcoded user-facing strings in UI files. ALWAYS add texts to `app_tr.arb` and `app_en.arb`, then run `flutter gen-l10n`.

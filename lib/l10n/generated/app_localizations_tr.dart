@@ -811,4 +811,88 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get interactiveTranscriptLoadFailed =>
       'İnteraktif transkript yüklenemedi';
+
+  @override
+  String get curriculumStatusLabel => 'Müfredat\nDurumu';
+
+  @override
+  String get curriculumStatusTitle => 'Müfredat Durumu';
+
+  @override
+  String get curriculumLegendTitle => 'Müfredat Lejantı';
+
+  @override
+  String get curriculumLoadFailed => 'Müfredat durumu yüklenemedi';
+
+  @override
+  String get curriculumEmptyTitle => 'Müfredat kaydı bulunamadı';
+
+  @override
+  String get curriculumEmptySubtitle =>
+      'Şu an görüntülenecek müfredat verisi yok veya yüklenemedi.';
+
+  @override
+  String get curriculumProgressLabel => 'Mezuniyet İlerlemesi';
+
+  @override
+  String curriculumProgressPercent(int percent) {
+    return '%$percent tamamlandı';
+  }
+
+  @override
+  String get curriculumHeroPassedEcts => 'Başarılı AKTS';
+
+  @override
+  String get curriculumHeroRemainingEcts => 'Kalan AKTS';
+
+  @override
+  String get curriculumHeroGpa => 'Genel Ort.';
+
+  @override
+  String get curriculumCourseRequired => 'Zorunlu';
+
+  @override
+  String get curriculumCourseElective => 'Seçmeli';
+
+  @override
+  String get curriculumCourseCredit => 'Kredi';
+
+  @override
+  String get curriculumCourseEcts => 'AKTS';
+
+  @override
+  String get curriculumTakenTerm => 'Alınan Dönem';
+
+  @override
+  String get curriculumCourseNotTakenHint =>
+      'Bu ders henüz alınmamış görünüyor.';
+
+  @override
+  String get curriculumStatusPassed => 'Geçildi';
+
+  @override
+  String get curriculumStatusFailed => 'Başarısız';
+
+  @override
+  String get curriculumStatusActive => 'Aktif / Ortalama Dışı';
+
+  @override
+  String get curriculumStatusExempt => 'Muaf';
+
+  @override
+  String get curriculumStatusNotTaken => 'Alınmadı';
+
+  @override
+  String get curriculumTermCompleted => 'Tamamlandı';
+
+  @override
+  String get curriculumTermInProgress => 'Aktif';
+
+  @override
+  String curriculumTermMissingEcts(String ects) {
+    return '$ects AKTS eksik';
+  }
+
+  @override
+  String get curriculumTermCourseCount => 'ders';
 }

@@ -1621,6 +1621,162 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'İnteraktif transkript yüklenemedi'**
   String get interactiveTranscriptLoadFailed;
+
+  /// No description provided for @curriculumStatusLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Müfredat\nDurumu'**
+  String get curriculumStatusLabel;
+
+  /// No description provided for @curriculumStatusTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Müfredat Durumu'**
+  String get curriculumStatusTitle;
+
+  /// No description provided for @curriculumLegendTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Müfredat Lejantı'**
+  String get curriculumLegendTitle;
+
+  /// No description provided for @curriculumLoadFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Müfredat durumu yüklenemedi'**
+  String get curriculumLoadFailed;
+
+  /// No description provided for @curriculumEmptyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Müfredat kaydı bulunamadı'**
+  String get curriculumEmptyTitle;
+
+  /// No description provided for @curriculumEmptySubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an görüntülenecek müfredat verisi yok veya yüklenemedi.'**
+  String get curriculumEmptySubtitle;
+
+  /// No description provided for @curriculumProgressLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mezuniyet İlerlemesi'**
+  String get curriculumProgressLabel;
+
+  /// No description provided for @curriculumProgressPercent.
+  ///
+  /// In tr, this message translates to:
+  /// **'%{percent} tamamlandı'**
+  String curriculumProgressPercent(int percent);
+
+  /// No description provided for @curriculumHeroPassedEcts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başarılı AKTS'**
+  String get curriculumHeroPassedEcts;
+
+  /// No description provided for @curriculumHeroRemainingEcts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan AKTS'**
+  String get curriculumHeroRemainingEcts;
+
+  /// No description provided for @curriculumHeroGpa.
+  ///
+  /// In tr, this message translates to:
+  /// **'Genel Ort.'**
+  String get curriculumHeroGpa;
+
+  /// No description provided for @curriculumCourseRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zorunlu'**
+  String get curriculumCourseRequired;
+
+  /// No description provided for @curriculumCourseElective.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçmeli'**
+  String get curriculumCourseElective;
+
+  /// No description provided for @curriculumCourseCredit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kredi'**
+  String get curriculumCourseCredit;
+
+  /// No description provided for @curriculumCourseEcts.
+  ///
+  /// In tr, this message translates to:
+  /// **'AKTS'**
+  String get curriculumCourseEcts;
+
+  /// No description provided for @curriculumTakenTerm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alınan Dönem'**
+  String get curriculumTakenTerm;
+
+  /// No description provided for @curriculumCourseNotTakenHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ders henüz alınmamış görünüyor.'**
+  String get curriculumCourseNotTakenHint;
+
+  /// No description provided for @curriculumStatusPassed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçildi'**
+  String get curriculumStatusPassed;
+
+  /// No description provided for @curriculumStatusFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başarısız'**
+  String get curriculumStatusFailed;
+
+  /// No description provided for @curriculumStatusActive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aktif / Ortalama Dışı'**
+  String get curriculumStatusActive;
+
+  /// No description provided for @curriculumStatusExempt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Muaf'**
+  String get curriculumStatusExempt;
+
+  /// No description provided for @curriculumStatusNotTaken.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alınmadı'**
+  String get curriculumStatusNotTaken;
+
+  /// No description provided for @curriculumTermCompleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamlandı'**
+  String get curriculumTermCompleted;
+
+  /// No description provided for @curriculumTermInProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aktif'**
+  String get curriculumTermInProgress;
+
+  /// No description provided for @curriculumTermMissingEcts.
+  ///
+  /// In tr, this message translates to:
+  /// **'{ects} AKTS eksik'**
+  String curriculumTermMissingEcts(String ects);
+
+  /// No description provided for @curriculumTermCourseCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'ders'**
+  String get curriculumTermCourseCount;
 }
 
 class _AppLocalizationsDelegate

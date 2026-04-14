@@ -374,5 +374,46 @@
   "interactiveTranscriptEmptySubtitle": "Şu an görüntülenecek bir kayıt yok veya yüklenemedi.",
 
   "interactiveTranscriptSyncingTooltip": "Güncelleniyor...",
-  "interactiveTranscriptLoadFailed": "İnteraktif transkript yüklenemedi"
+  "interactiveTranscriptLoadFailed": "İnteraktif transkript yüklenemedi",
+
+  "curriculumStatusLabel": "Müfredat\nDurumu",
+  "curriculumStatusTitle": "Müfredat Durumu",
+  "curriculumLegendTitle": "Müfredat Lejantı",
+  "curriculumLoadFailed": "Müfredat durumu yüklenemedi",
+  "curriculumEmptyTitle": "Müfredat kaydı bulunamadı",
+  "curriculumEmptySubtitle": "Şu an görüntülenecek müfredat verisi yok veya yüklenemedi.",
+  "curriculumProgressLabel": "Mezuniyet İlerlemesi",
+  "curriculumProgressPercent": "%{percent} tamamlandı",
+  "@curriculumProgressPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "curriculumHeroPassedEcts": "Başarılı AKTS",
+  "curriculumHeroRemainingEcts": "Kalan AKTS",
+  "curriculumHeroGpa": "Genel Ort.",
+  "curriculumCourseRequired": "Zorunlu",
+  "curriculumCourseElective": "Seçmeli",
+  "curriculumCourseCredit": "Kredi",
+  "curriculumCourseEcts": "AKTS",
+  "curriculumTakenTerm": "Alınan Dönem",
+  "curriculumCourseNotTakenHint": "Bu ders henüz alınmamış görünüyor.",
+  "curriculumStatusPassed": "Geçildi",
+  "curriculumStatusFailed": "Başarısız",
+  "curriculumStatusActive": "Aktif / Ortalama Dışı",
+  "curriculumStatusExempt": "Muaf",
+  "curriculumStatusNotTaken": "Alınmadı",
+  "curriculumTermCompleted": "Tamamlandı",
+  "curriculumTermInProgress": "Aktif",
+  "curriculumTermMissingEcts": "{ects} AKTS eksik",
+  "@curriculumTermMissingEcts": {
+    "placeholders": {
+      "ects": {
+        "type": "String"
+      }
+    }
+  },
+  "curriculumTermCourseCount": "ders"
 }

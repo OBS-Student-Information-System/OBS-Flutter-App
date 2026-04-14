@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../../core/theme/theme_generator.dart';
 import '../../../../../l10n/generated/app_localizations.dart';
 import '../../../../advisor_info/presentation/advisor_info_screen.dart';
+import '../../../../curriculum_status/presentation/curriculum_status_screen.dart';
 import '../../../../department_schedule/presentation/department_schedule_screen.dart';
 import '../../../../enrolled_courses/presentation/enrolled_courses_screen.dart';
 import '../../../../gpa_history/presentation/gpa_history_screen.dart';
@@ -81,6 +82,16 @@ List<FavoriteModuleDefinition> buildFavoriteModuleDefinitions(
         MaterialPageRoute(
           builder: (_) => const InteractiveTranscriptScreen(),
         ),
+      ),
+    ),
+    FavoriteModuleDefinition(
+      id: HomeModuleId.curriculumStatus,
+      icon: Icons.route_outlined,
+      label: l10n.curriculumStatusLabel,
+      color: colorScheme.primary,
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const CurriculumStatusScreen()),
       ),
     ),
     FavoriteModuleDefinition(

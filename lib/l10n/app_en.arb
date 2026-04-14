@@ -311,5 +311,46 @@
   "interactiveTranscriptEmptySubtitle": "There is no record to display right now, or it could not be loaded.",
 
   "interactiveTranscriptSyncingTooltip": "Syncing...",
-  "interactiveTranscriptLoadFailed": "Failed to load interactive transcript"
+  "interactiveTranscriptLoadFailed": "Failed to load interactive transcript",
+
+  "curriculumStatusLabel": "Curriculum\nStatus",
+  "curriculumStatusTitle": "Curriculum Status",
+  "curriculumLegendTitle": "Curriculum Legend",
+  "curriculumLoadFailed": "Failed to load curriculum status",
+  "curriculumEmptyTitle": "Curriculum record not found",
+  "curriculumEmptySubtitle": "There is no curriculum data to display right now, or it could not be loaded.",
+  "curriculumProgressLabel": "Graduation Progress",
+  "curriculumProgressPercent": "{percent}% completed",
+  "@curriculumProgressPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "curriculumHeroPassedEcts": "Completed ECTS",
+  "curriculumHeroRemainingEcts": "Remaining ECTS",
+  "curriculumHeroGpa": "Cumulative GPA",
+  "curriculumCourseRequired": "Required",
+  "curriculumCourseElective": "Elective",
+  "curriculumCourseCredit": "Credit",
+  "curriculumCourseEcts": "ECTS",
+  "curriculumTakenTerm": "Taken Term",
+  "curriculumCourseNotTakenHint": "This course appears as not taken yet.",
+  "curriculumStatusPassed": "Passed",
+  "curriculumStatusFailed": "Failed",
+  "curriculumStatusActive": "Active / Excluded",
+  "curriculumStatusExempt": "Exempt",
+  "curriculumStatusNotTaken": "Not Taken",
+  "curriculumTermCompleted": "Completed",
+  "curriculumTermInProgress": "In Progress",
+  "curriculumTermMissingEcts": "{ects} ECTS missing",
+  "@curriculumTermMissingEcts": {
+    "placeholders": {
+      "ects": {
+        "type": "String"
+      }
+    }
+  },
+  "curriculumTermCourseCount": "courses"
 }
