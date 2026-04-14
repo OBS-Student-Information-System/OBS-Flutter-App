@@ -53,7 +53,7 @@ class FavoriteCellWidget extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           SizedBox(
-            height: 32,
+            height: 36,
             child: Text(
               label,
               style: theme.textTheme.labelSmall?.copyWith(

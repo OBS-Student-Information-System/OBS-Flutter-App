@@ -33,7 +33,7 @@ class FavoriteGridWidget extends ConsumerWidget {
         crossAxisCount: 4,
         mainAxisSpacing: 12,
         crossAxisSpacing: 10,
-        childAspectRatio: 0.8,
+        mainAxisExtent: 108,
       ),
       itemBuilder: (context, index) {
         if (index == selectedModules.length) {

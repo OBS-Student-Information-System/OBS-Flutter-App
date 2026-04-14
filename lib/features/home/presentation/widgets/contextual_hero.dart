@@ -83,7 +83,7 @@ class _LessonHero extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 20),
         padding: const EdgeInsets.all(20),
-        height: 180, // Fixed height to prevent unbounded Spacer error
+        constraints: const BoxConstraints(minHeight: 180),
         decoration: BoxDecoration(
           gradient: bgGradient,
           borderRadius: BorderRadius.circular(24),
@@ -138,7 +138,7 @@ class _LessonHero extends StatelessWidget {
                         color: Colors.white70, size: 20),
                   ],
                 ),
-                const Spacer(),
+                const SizedBox(height: 12),
                 Text(
                   lesson.name,
                   style: theme.textTheme.headlineSmall?.copyWith(
@@ -149,10 +149,15 @@ class _LessonHero extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 4),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                const SizedBox(height: 6),
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  runSpacing: 8,
+                  spacing: 12,
                   children: [
                     Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         const Icon(Icons.location_on,
                             color: Colors.white70, size: 16),
@@ -161,6 +166,7 @@ class _LessonHero extends StatelessWidget {
                           lesson.location,
                           style: theme.textTheme.bodyMedium
                               ?.copyWith(color: Colors.white70),
+                          overflow: TextOverflow.ellipsis,
                         ),
                         const SizedBox(width: 16),
                         const Icon(Icons.access_time,
@@ -173,7 +179,6 @@ class _LessonHero extends StatelessWidget {
                         ),
                       ],
                     ),
-                    // CTA
                     Text(
                       l10n.viewScheduleCta,
                       style: theme.textTheme.labelMedium?.copyWith(
@@ -205,7 +210,7 @@ class _FoodHero extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
       padding: const EdgeInsets.all(20),
-      height: 180, // Fixed height
+      constraints: const BoxConstraints(minHeight: 180),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [appColors.warning, appColors.warning.withValues(alpha: 0.8)],
@@ -223,6 +228,7 @@ class _FoodHero extends StatelessWidget {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
           Row(
             children: [
@@ -237,7 +243,7 @@ class _FoodHero extends StatelessWidget {
               ),
             ],
           ),
-          const Spacer(),
+          const SizedBox(height: 12),
           Text(
             menu.mainDish,
             style: theme.textTheme.headlineSmall?.copyWith(
@@ -288,13 +294,14 @@ class _FreeHero extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 20),
         padding: const EdgeInsets.all(20),
-        height: 180, // Fixed height
+        constraints: const BoxConstraints(minHeight: 180),
         decoration: BoxDecoration(
           color: colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(24),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
             Row(
               children: [
@@ -309,7 +316,7 @@ class _FreeHero extends StatelessWidget {
                 ),
               ],
             ),
-            const Spacer(),
+            const SizedBox(height: 12),
             Text(
               l10n.classesOverTitle,
               style: theme.textTheme.headlineSmall?.copyWith(

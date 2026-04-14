@@ -393,7 +393,7 @@ class OtherModulesWidget extends ConsumerWidget {
               crossAxisCount: 4,
               mainAxisSpacing: 12,
               crossAxisSpacing: 10,
-              childAspectRatio: 0.8,
+              mainAxisExtent: 108,
             ),
             itemBuilder: (context, index) {
               final item = displayModules[index];
@@ -444,7 +444,7 @@ class _ModuleBtn extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           SizedBox(
-            height: 32,
+            height: 36,
             child: Text(
               label,
               style: theme.textTheme.labelSmall?.copyWith(
