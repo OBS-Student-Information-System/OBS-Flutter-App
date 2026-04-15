@@ -63,6 +63,7 @@ class StorageConstants {
 
   // Dashboard favorites key
   static const String keyFavoriteModules = 'favorite_modules';
+  static const String keyThemeSettings = 'theme_settings';
 
   // Course Registration Summary Box Key
   static const String keyCourseRegistration = 'course_registration_summary';

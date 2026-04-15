@@ -6,7 +6,7 @@ part of 'theme_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$appThemeHash() => r'4e8266c8de1798e4f30940c03c868454f789c350';
+String _$appThemeHash() => r'5c2dd0032edd753edc4c459165daf4342abbbfb3';
 
 /// Copied from Dart SDK
 class _SystemHash {

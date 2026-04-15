@@ -6,32 +6,85 @@ import 'theme_config.dart';
 /// Converts tenant config into a complete Flutter ThemeData
 class ThemeGenerator {
   final ThemeConfig config;
+  final bool highContrastEnabled;
+  final bool useDyslexicFont;
 
-  const ThemeGenerator(this.config);
+  const ThemeGenerator(
+    this.config, {
+    this.highContrastEnabled = false,
+    this.useDyslexicFont = false,
+  });
 
   /// Generate complete Flutter theme from config
   ThemeData generate({Brightness brightness = Brightness.light}) {
+    final isDark = brightness == Brightness.dark;
+    final isHighContrastDark = isDark && highContrastEnabled;
     final colorScheme = _generateColorScheme(brightness);
-
-    return ThemeData(
+    final backgroundColor = _resolveBackgroundColor(isHighContrastDark, isDark);
+    final borderColor = _resolveBorderColor(isHighContrastDark, isDark);
+    final baseTheme = ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
       brightness: brightness,
-      scaffoldBackgroundColor: colorScheme.surface,
+      fontFamily: useDyslexicFont ? 'OpenDyslexic' : null,
+    );
+    return baseTheme.copyWith(
+      scaffoldBackgroundColor: backgroundColor,
+      canvasColor: colorScheme.surface,
+      cardColor: colorScheme.surface,
+      dividerTheme: DividerThemeData(
+        color: borderColor,
+        thickness: isHighContrastDark ? 2 : 1,
+      ),
+      dropdownMenuTheme: DropdownMenuThemeData(
+        menuStyle: MenuStyle(
+          backgroundColor: WidgetStatePropertyAll<Color>(colorScheme.surface),
+          side: WidgetStatePropertyAll<BorderSide>(
+            BorderSide(
+              color: borderColor,
+              width: isHighContrastDark ? 2 : 1,
+            ),
+          ),
+        ),
+        textStyle: TextStyle(color: colorScheme.onSurface),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: colorScheme.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(config.shapes.medium),
+          side: BorderSide(
+            color: borderColor,
+            width: isHighContrastDark ? 2 : 1,
+          ),
+        ),
+        textStyle: TextStyle(color: colorScheme.onSurface),
+      ),
+      menuTheme: MenuThemeData(
+        style: MenuStyle(
+          backgroundColor: WidgetStatePropertyAll<Color>(colorScheme.surface),
+          side: WidgetStatePropertyAll<BorderSide>(
+            BorderSide(
+              color: borderColor,
+              width: isHighContrastDark ? 2 : 1,
+            ),
+          ),
+          shape: WidgetStatePropertyAll<OutlinedBorder>(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(config.shapes.medium),
+            ),
+          ),
+        ),
+      ),
 
       // Card theme
       cardTheme: CardThemeData(
         elevation: 0,
-        color: brightness == Brightness.dark
-            ? const Color(0xFF1F2937)
-            : Colors.white,
+        color: colorScheme.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(config.shapes.medium),
           side: BorderSide(
-            color: brightness == Brightness.dark
-                ? const Color(0xFF374151)
-                : const Color(0xFFE5E7EB),
-            width: 1,
+            color: borderColor,
+            width: isHighContrastDark ? 2 : 1,
           ),
         ),
       ),
@@ -39,41 +92,33 @@ class ThemeGenerator {
       // Input decoration theme
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: brightness == Brightness.dark
-            ? const Color(0xFF111827)
-            : const Color(0xFFF9FAFB),
+        fillColor: colorScheme.surface,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(config.shapes.medium),
           borderSide: BorderSide(
-            color: brightness == Brightness.dark
-                ? const Color(0xFF374151)
-                : const Color(0xFFE5E7EB),
+            color: borderColor,
+            width: isHighContrastDark ? 2 : 1,
           ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(config.shapes.medium),
           borderSide: BorderSide(
-            color: brightness == Brightness.dark
-                ? const Color(0xFF374151)
-                : const Color(0xFFE5E7EB),
+            color: borderColor,
+            width: isHighContrastDark ? 2 : 1,
           ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(config.shapes.medium),
           borderSide: BorderSide(
-            color: colorScheme.secondary,
+            color: isHighContrastDark ? const Color(0xFFFFFFFF) : colorScheme.primary,
             width: 2,
           ),
         ),
         labelStyle: TextStyle(
-          color: brightness == Brightness.dark
-              ? const Color(0xFF9CA3AF)
-              : const Color(0xFF6B7280),
+          color: isDark ? const Color(0xFF9E9E9E) : const Color(0xFF6B7280),
         ),
         hintStyle: TextStyle(
-          color: brightness == Brightness.dark
-              ? const Color(0xFF6B7280)
-              : const Color(0xFF9CA3AF),
+          color: isDark ? const Color(0xFF9E9E9E) : const Color(0xFF9CA3AF),
         ),
       ),
 
@@ -92,12 +137,8 @@ class ThemeGenerator {
 
       // App bar theme
       appBarTheme: AppBarTheme(
-        backgroundColor: brightness == Brightness.dark
-            ? const Color(0xFF111827)
-            : colorScheme.primary,
-        foregroundColor: brightness == Brightness.dark
-            ? const Color(0xFFF3F4F6)
-            : colorScheme.onPrimary,
+        backgroundColor: isDark ? colorScheme.surface : colorScheme.primary,
+        foregroundColor: isDark ? colorScheme.onSurface : colorScheme.onPrimary,
         elevation: 0,
       ),
 
@@ -105,11 +146,40 @@ class ThemeGenerator {
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: colorScheme.surface,
         selectedItemColor: colorScheme.primary,
-        unselectedItemColor: brightness == Brightness.dark
-            ? const Color(0xFF9CA3AF)
-            : const Color(0xFF6B7280),
+        unselectedItemColor:
+            isDark ? const Color(0xFF9E9E9E) : const Color(0xFF6B7280),
         type: BottomNavigationBarType.fixed,
         elevation: 8,
+      ),
+
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          side: BorderSide(
+            color: borderColor,
+            width: isHighContrastDark ? 2 : 1,
+          ),
+          foregroundColor: colorScheme.onSurface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(config.shapes.medium),
+          ),
+        ),
+      ),
+
+      expansionTileTheme: ExpansionTileThemeData(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(config.shapes.medium),
+          side: BorderSide(
+            color: borderColor,
+            width: isHighContrastDark ? 2 : 1,
+          ),
+        ),
+        collapsedShape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(config.shapes.medium),
+          side: BorderSide(
+            color: borderColor,
+            width: isHighContrastDark ? 2 : 1,
+          ),
+        ),
       ),
 
       // Register custom color extension
@@ -130,7 +200,7 @@ class ThemeGenerator {
     final neutral = getColor(
       config.palette.neutral,
       brightness == Brightness.dark
-          ? const Color(0xFF9CA3AF)
+          ? const Color(0xFF9E9E9E)
           : const Color(0xFF6B7280),
     );
 
@@ -145,40 +215,55 @@ class ThemeGenerator {
       success: const Color(0xFF10B981), // Fixed success color
       warning: const Color(0xFFF59E0B), // Fixed warning color
       textDisabled: const Color(0xFFD1D5DB),
-      textSecondary: neutral,
+      textSecondary: brightness == Brightness.dark
+          ? const Color(0xFF9E9E9E)
+          : neutral,
     );
   }
 
   /// Generate color scheme with slot-based fallback system
   ColorScheme _generateColorScheme(Brightness brightness) {
+    final isDark = brightness == Brightness.dark;
+    final isHighContrastDark = isDark && highContrastEnabled;
+
     // 1. Parse primary color (REQUIRED)
-    final primary = ColorUtils.hexToColor(config.palette.primary);
+    final rawPrimary = ColorUtils.hexToColor(config.palette.primary);
+    final primary = isDark ? _adjustPrimaryForDark(rawPrimary) : rawPrimary;
     final onPrimary = ColorUtils.getContrastColor(primary);
 
     // 2. Secondary: Use config or fallback to 30% lighter primary
-    final secondary = config.palette.secondary != null
+    final secondarySeed = config.palette.secondary != null
         ? ColorUtils.hexToColor(config.palette.secondary!)
         : ColorUtils.lighten(primary, 0.3);
+    final secondary =
+        isDark ? _adjustPrimaryForDark(secondarySeed) : secondarySeed;
     final onSecondary = ColorUtils.getContrastColor(secondary);
 
     // 3. Accent: Use config or fallback to complementary color
-    final accent = config.palette.accent != null
+    final accentSeed = config.palette.accent != null
         ? ColorUtils.hexToColor(config.palette.accent!)
         : ColorUtils.getComplementary(primary);
+    final accent = isDark ? _adjustPrimaryForDark(accentSeed) : accentSeed;
     // Tertiary is used for accent in Material 3
     final onTertiary = ColorUtils.getContrastColor(accent);
 
     // 4. Neutral/Surface colors
-    final surface = brightness == Brightness.dark
-        ? const Color(0xFF1F2937)
+    final surface = isHighContrastDark
+        ? const Color(0xFF000000)
+        : isDark
+            ? const Color(0xFF1E1E1E)
         : const Color(0xFFFFFFFF);
-    final onSurface = brightness == Brightness.dark
-        ? const Color(0xFFF3F4F6)
+    final onSurface = isHighContrastDark
+        ? const Color(0xFFFFFFFF)
+        : isDark
+            ? const Color(0xFFE0E0E0)
         : const Color(0xFF111827);
 
     // 5. Container colors
-    final surfaceContainerHighest = brightness == Brightness.dark
-        ? const Color(0xFF374151)
+    final surfaceContainerHighest = isHighContrastDark
+        ? const Color(0xFF000000)
+        : isDark
+            ? const Color(0xFF2A2A2A)
         : const Color(0xFFF0F2F5);
 
     // 6. Semantic states (fixed)
@@ -186,11 +271,15 @@ class ThemeGenerator {
     const onError = Color(0xFFFFFFFF);
 
     // 7. Outline
-    final outline = brightness == Brightness.dark
-        ? const Color(0xFF4B5563)
+    final outline = isHighContrastDark
+        ? const Color(0xFFFFFFFF)
+        : isDark
+            ? const Color(0xFF3A3A3A)
         : const Color(0xFFE5E7EB);
-    final outlineVariant = brightness == Brightness.dark
-        ? const Color(0xFF374151)
+    final outlineVariant = isHighContrastDark
+        ? const Color(0xFFFFFFFF)
+        : isDark
+            ? const Color(0xFF2A2A2A)
         : const Color(0xFFF3F4F6);
 
     return ColorScheme(
@@ -217,6 +306,40 @@ class ThemeGenerator {
       outline: outline,
       outlineVariant: outlineVariant,
     );
+  }
+
+  Color _resolveBackgroundColor(bool isHighContrastDark, bool isDark) {
+    if (isHighContrastDark) {
+      return const Color(0xFF000000);
+    }
+    if (isDark) {
+      return const Color(0xFF121212);
+    }
+    return const Color(0xFFF3F4F6);
+  }
+
+  Color _resolveBorderColor(bool isHighContrastDark, bool isDark) {
+    if (isHighContrastDark) {
+      return const Color(0xFFFFFFFF);
+    }
+    if (isDark) {
+      return const Color(0xFF2F2F2F);
+    }
+    return const Color(0xFFE5E7EB);
+  }
+
+  Color _adjustPrimaryForDark(Color primary) {
+    final hsl = HSLColor.fromColor(primary);
+    final desaturated = (hsl.saturation * 0.70).clamp(0.18, 0.72);
+    final liftedLightness = (hsl.lightness + 0.10).clamp(0.40, 0.72);
+    final finalLightness = highContrastEnabled
+        ? (liftedLightness + 0.05).clamp(0.45, 0.80)
+        : liftedLightness;
+
+    return hsl
+        .withSaturation(desaturated.toDouble())
+        .withLightness(finalLightness.toDouble())
+        .toColor();
   }
 }
 

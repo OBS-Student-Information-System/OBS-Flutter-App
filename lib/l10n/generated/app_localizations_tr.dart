@@ -179,6 +179,63 @@ class AppLocalizationsTr extends AppLocalizations {
   String get studentFallbackName => 'Öğrenci';
 
   @override
+  String get settingsTitle => 'Ayarlar';
+
+  @override
+  String get settingsAppearanceTitle => 'Görünüm';
+
+  @override
+  String get settingsThemeSystem => 'Sistem';
+
+  @override
+  String get settingsThemeLight => 'Açık';
+
+  @override
+  String get settingsThemeDark => 'Koyu';
+
+  @override
+  String get settingsHighContrastTitle => 'Yüksek Kontrast Modu';
+
+  @override
+  String get settingsHighContrastSubtitle =>
+      'Karanlık modda en iyi okunabilirlik için saf siyah yüzeyler ve saf beyaz metin kullanır.';
+
+  @override
+  String get settingsReadabilityTitle => 'Okunabilirlik';
+
+  @override
+  String settingsTextScaleLabel(String scale) {
+    return 'Metin Boyutu: ${scale}x';
+  }
+
+  @override
+  String get settingsTextPreview =>
+      'Önizleme metni anında güncellenir; boyutu rahat okuyana kadar ayarlayabilirsiniz.';
+
+  @override
+  String get settingsDyslexicFontTitle => 'Disleksi Dostu Yazı Tipi';
+
+  @override
+  String get settingsDyslexicFontSubtitle =>
+      'Uygulama genelinde OpenDyslexic yazı tipine geçer.';
+
+  @override
+  String get settingsLocalizationTitle => 'Dil ve Bölge';
+
+  @override
+  String get settingsAppLanguageTitle => 'Uygulama Dili';
+
+  @override
+  String get settingsAppLanguageSubtitle =>
+      'Uygulamada kullanılacak dili seçin.';
+
+  @override
+  String get settingsLanguageTurkish => 'Türkçe';
+
+  @override
+  String get settingsLanguageEnglish => 'İngilizce';
+
+  @override
   String get currentLessonTag => 'ŞU ANKİ DERS';
 
   @override

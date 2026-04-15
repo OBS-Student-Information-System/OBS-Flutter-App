@@ -179,6 +179,63 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studentFallbackName => 'Student';
 
   @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsAppearanceTitle => 'Appearance';
+
+  @override
+  String get settingsThemeSystem => 'System';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsHighContrastTitle => 'High Contrast Mode';
+
+  @override
+  String get settingsHighContrastSubtitle =>
+      'Uses pure black surfaces and pure white text in dark mode for maximum readability.';
+
+  @override
+  String get settingsReadabilityTitle => 'Readability';
+
+  @override
+  String settingsTextScaleLabel(String scale) {
+    return 'Text Size: ${scale}x';
+  }
+
+  @override
+  String get settingsTextPreview =>
+      'Preview text updates instantly so you can tune readability.';
+
+  @override
+  String get settingsDyslexicFontTitle => 'Dyslexic Friendly Font';
+
+  @override
+  String get settingsDyslexicFontSubtitle =>
+      'Switches the app font family to OpenDyslexic.';
+
+  @override
+  String get settingsLocalizationTitle => 'Localization';
+
+  @override
+  String get settingsAppLanguageTitle => 'Application Language';
+
+  @override
+  String get settingsAppLanguageSubtitle =>
+      'Choose the language used across the app.';
+
+  @override
+  String get settingsLanguageTurkish => 'Turkish';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
+
+  @override
   String get currentLessonTag => 'CURRENT CLASS';
 
   @override

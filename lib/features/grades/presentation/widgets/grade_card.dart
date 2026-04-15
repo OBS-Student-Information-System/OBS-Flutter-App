@@ -27,110 +27,133 @@ class _GradeCardState extends State<GradeCard> {
 
     // Status color for left border strip
     final statusColor = _getStatusColor(colorScheme, theme.appColors);
+    final l10n = AppLocalizations.of(context)!;
+    final statusLabel = _statusSemanticLabel(l10n, widget.grade.status);
+    final summary = _buildGradeSummary();
+    final semanticsLabel =
+        '${widget.grade.courseName}. ${l10n.courseCodeLabel}: ${widget.grade.courseCode}. '
+        '$summary. ${l10n.letterGradeLabel}: ${widget.grade.letterGrade ?? '--'}. '
+        '$statusLabel.';
 
-    return Container(
-      decoration: BoxDecoration(
-        color: colorScheme.surface,
-        borderRadius: BorderRadius.circular(12),
-        border: Border(
-          left: BorderSide(color: statusColor, width: 4),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 4,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: const BorderRadius.only(
-          topRight: Radius.circular(12),
-          bottomRight: Radius.circular(12),
-        ),
-        child: ExpansionTile(
-          shape: const Border(),
-          collapsedShape: const Border(),
-          tilePadding: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 8,
-          ),
-          childrenPadding: const EdgeInsets.only(
-            left: 16,
-            right: 16,
-            bottom: 16,
-          ),
-          onExpansionChanged: (expanded) {
-            setState(() => _isExpanded = expanded);
-            if (expanded && widget.onTap != null) {
-              widget.onTap!();
-            }
-          },
-          leading: widget.grade.isNew
-              ? Container(
-                  width: 8,
-                  height: 8,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: theme.appColors.special,
-                  ),
-                )
-              : null,
-          title: Text(
-            widget.grade.courseName,
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-              color: colorScheme.onSurface,
-            ),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-          subtitle: Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: Text(
-              _buildGradeSummary(),
-              style: TextStyle(
-                fontSize: 13,
-                fontFamily: 'monospace',
-                color: colorScheme.onSurface.withValues(alpha: 0.6),
+    return MergeSemantics(
+      child: Semantics(
+        container: true,
+        button: true,
+        label: semanticsLabel,
+        onTapHint: _isExpanded
+            ? 'Not detaylarını kapatmak için çift dokunun'
+            : 'Not detaylarını açmak için çift dokunun',
+        child: ExcludeSemantics(
+          child: Container(
+            decoration: BoxDecoration(
+              color: colorScheme.surface,
+              borderRadius: BorderRadius.circular(12),
+              border: Border(
+                left: BorderSide(color: statusColor, width: 4),
               ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 4,
+                  offset: const Offset(0, 2),
+                ),
+              ],
             ),
-          ),
-          trailing: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (widget.grade.letterGrade != null)
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 6,
+            child: ClipRRect(
+              borderRadius: const BorderRadius.only(
+                topRight: Radius.circular(12),
+                bottomRight: Radius.circular(12),
+              ),
+              child: ExpansionTile(
+                shape: const Border(),
+                collapsedShape: const Border(),
+                tilePadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                childrenPadding: const EdgeInsets.only(
+                  left: 16,
+                  right: 16,
+                  bottom: 16,
+                ),
+                onExpansionChanged: (expanded) {
+                  setState(() => _isExpanded = expanded);
+                  if (expanded && widget.onTap != null) {
+                    widget.onTap!();
+                  }
+                },
+                leading: widget.grade.isNew
+                    ? ExcludeSemantics(
+                        child: Container(
+                          width: 8,
+                          height: 8,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: theme.appColors.special,
+                          ),
+                        ),
+                      )
+                    : null,
+                title: Text(
+                  widget.grade.courseName,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: colorScheme.onSurface,
                   ),
-                  decoration: BoxDecoration(
-                    color: colorScheme.primary.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                subtitle: Padding(
+                  padding: const EdgeInsets.only(top: 4),
                   child: Text(
-                    widget.grade.letterGrade!,
+                    _buildGradeSummary(),
                     style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                      color: colorScheme.primary,
+                      fontSize: 13,
+                      fontFamily: 'monospace',
+                      color: colorScheme.onSurface.withValues(alpha: 0.6),
                     ),
                   ),
                 ),
-              const SizedBox(width: 8),
-              Icon(
-                _isExpanded
-                    ? Icons.keyboard_arrow_up
-                    : Icons.keyboard_arrow_down,
-                color: colorScheme.primary,
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (widget.grade.letterGrade != null)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: colorScheme.primary.withValues(alpha: 0.1),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          widget.grade.letterGrade!,
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            color: colorScheme.primary,
+                          ),
+                        ),
+                      ),
+                    const SizedBox(width: 8),
+                    ExcludeSemantics(
+                      child: Icon(
+                        _isExpanded
+                            ? Icons.keyboard_arrow_up
+                            : Icons.keyboard_arrow_down,
+                        color: colorScheme.primary,
+                      ),
+                    ),
+                  ],
+                ),
+                children: [
+                  _buildExpandedContent(colorScheme),
+                ],
               ),
-            ],
+            ),
           ),
-          children: [
-            _buildExpandedContent(colorScheme),
-          ],
         ),
       ),
     );
@@ -237,27 +260,34 @@ class _GradeCardState extends State<GradeCard> {
     ColorScheme colorScheme, {
     bool isBold = false,
   }) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 13,
-              color: colorScheme.onSurface.withValues(alpha: 0.7),
+    return MergeSemantics(
+      child: Semantics(
+        label: '$label: $value',
+        child: ExcludeSemantics(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: colorScheme.onSurface.withValues(alpha: 0.7),
+                  ),
+                ),
+                Text(
+                  value,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: isBold ? FontWeight.bold : FontWeight.w500,
+                    color: colorScheme.onSurface,
+                  ),
+                ),
+              ],
             ),
           ),
-          Text(
-            value,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: isBold ? FontWeight.bold : FontWeight.w500,
-              color: colorScheme.onSurface,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -285,6 +315,17 @@ class _GradeCardState extends State<GradeCard> {
     } else {
       final dateStr = '${timestamp.day}/${timestamp.month}/${timestamp.year}';
       return l10n.updatedAtDate(dateStr);
+    }
+  }
+
+  String _statusSemanticLabel(AppLocalizations l10n, GradeStatus status) {
+    switch (status) {
+      case GradeStatus.passed:
+        return l10n.curriculumStatusPassed;
+      case GradeStatus.failed:
+        return l10n.curriculumStatusFailed;
+      case GradeStatus.pending:
+        return l10n.curriculumStatusActive;
     }
   }
 }

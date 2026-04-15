@@ -32,19 +32,28 @@ class CurriculumHeroCard extends StatelessWidget {
         : 0.0;
     final progressPercent = (progress * 100).round();
 
-    return Container(
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: theme.colorScheme.outline.withValues(alpha: 0.8),
-          width: 1,
-        ),
-      ),
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+    return MergeSemantics(
+      child: Semantics(
+        container: true,
+        label:
+            '${l10n.curriculumStatusTitle}. ${l10n.curriculumProgressPercent(progressPercent)}. '
+            '${l10n.curriculumHeroPassedEcts}: ${entity.overall.passedEcts}. '
+            '${l10n.curriculumHeroRemainingEcts}: ${remainingEcts.toStringAsFixed(0)}. '
+            '${l10n.curriculumHeroGpa}: ${entity.overall.gpa}.',
+        child: ExcludeSemantics(
+          child: Container(
+            decoration: BoxDecoration(
+              color: theme.colorScheme.surface,
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(
+                color: theme.colorScheme.outline.withValues(alpha: 0.8),
+                width: 1,
+              ),
+            ),
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
           Text(
             entity.studentName.isEmpty
                 ? l10n.curriculumStatusTitle
@@ -97,30 +106,33 @@ class CurriculumHeroCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              _MetricChip(
-                label: l10n.curriculumHeroPassedEcts,
-                value: entity.overall.passedEcts,
-                color: theme.appColors.success,
-              ),
-              _MetricChip(
-                label: l10n.curriculumHeroRemainingEcts,
-                value: remainingEcts.toStringAsFixed(0),
-                color: remainingEcts > 0
-                    ? theme.appColors.warning
-                    : theme.appColors.success,
-              ),
-              _MetricChip(
-                label: l10n.curriculumHeroGpa,
-                value: entity.overall.gpa,
-                color: theme.colorScheme.primary,
-              ),
-            ],
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    _MetricChip(
+                      label: l10n.curriculumHeroPassedEcts,
+                      value: entity.overall.passedEcts,
+                      color: theme.appColors.success,
+                    ),
+                    _MetricChip(
+                      label: l10n.curriculumHeroRemainingEcts,
+                      value: remainingEcts.toStringAsFixed(0),
+                      color: remainingEcts > 0
+                          ? theme.appColors.warning
+                          : theme.appColors.success,
+                    ),
+                    _MetricChip(
+                      label: l10n.curriculumHeroGpa,
+                      value: entity.overall.gpa,
+                      color: theme.colorScheme.primary,
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
-        ],
+        ),
       ),
     );
   }

@@ -410,6 +410,108 @@ abstract class AppLocalizations {
   /// **'Öğrenci'**
   String get studentFallbackName;
 
+  /// No description provided for @settingsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsAppearanceTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görünüm'**
+  String get settingsAppearanceTitle;
+
+  /// No description provided for @settingsThemeSystem.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sistem'**
+  String get settingsThemeSystem;
+
+  /// No description provided for @settingsThemeLight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık'**
+  String get settingsThemeLight;
+
+  /// No description provided for @settingsThemeDark.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koyu'**
+  String get settingsThemeDark;
+
+  /// No description provided for @settingsHighContrastTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yüksek Kontrast Modu'**
+  String get settingsHighContrastTitle;
+
+  /// No description provided for @settingsHighContrastSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Karanlık modda en iyi okunabilirlik için saf siyah yüzeyler ve saf beyaz metin kullanır.'**
+  String get settingsHighContrastSubtitle;
+
+  /// No description provided for @settingsReadabilityTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Okunabilirlik'**
+  String get settingsReadabilityTitle;
+
+  /// No description provided for @settingsTextScaleLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Metin Boyutu: {scale}x'**
+  String settingsTextScaleLabel(String scale);
+
+  /// No description provided for @settingsTextPreview.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önizleme metni anında güncellenir; boyutu rahat okuyana kadar ayarlayabilirsiniz.'**
+  String get settingsTextPreview;
+
+  /// No description provided for @settingsDyslexicFontTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Disleksi Dostu Yazı Tipi'**
+  String get settingsDyslexicFontTitle;
+
+  /// No description provided for @settingsDyslexicFontSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulama genelinde OpenDyslexic yazı tipine geçer.'**
+  String get settingsDyslexicFontSubtitle;
+
+  /// No description provided for @settingsLocalizationTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dil ve Bölge'**
+  String get settingsLocalizationTitle;
+
+  /// No description provided for @settingsAppLanguageTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulama Dili'**
+  String get settingsAppLanguageTitle;
+
+  /// No description provided for @settingsAppLanguageSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulamada kullanılacak dili seçin.'**
+  String get settingsAppLanguageSubtitle;
+
+  /// No description provided for @settingsLanguageTurkish.
+  ///
+  /// In tr, this message translates to:
+  /// **'Türkçe'**
+  String get settingsLanguageTurkish;
+
+  /// No description provided for @settingsLanguageEnglish.
+  ///
+  /// In tr, this message translates to:
+  /// **'İngilizce'**
+  String get settingsLanguageEnglish;
+
   /// No description provided for @currentLessonTag.
   ///
   /// In tr, this message translates to:

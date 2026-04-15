@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../l10n/generated/app_localizations.dart';
-import '../../schedule/data/schedule_repository.dart';
+import '../../schedule/domain/schedule_model.dart';
 import '../../schedule/presentation/schedule_screen.dart';
 import '../data/repositories/advisor_info_repository.dart';
 import '../domain/entities/advisor_info_entity.dart';
@@ -330,18 +330,22 @@ class _AdvisorScheduleSheet extends StatelessWidget {
                             ),
                             Expanded(
                               child: TabBarView(
-                                children: days.map((dayKey) {
-                                  final lessons = schedule[dayKey] ?? [];
+                                children: days.map<Widget>((dayKey) {
+                                  final lessons =
+                                      schedule[dayKey] ?? <ScheduleLesson>[];
                                   final now = DateTime.now();
                                   final todayIndex = now.weekday - 1;
                                   final isToday =
                                       (todayIndex >= 0 && todayIndex <= 4) &&
                                           (int.tryParse(dayKey) ==
                                               now.weekday);
+                                  final dayIndex = days.indexOf(dayKey);
+                                  final dayLabel = dayNames[dayIndex];
 
                                   return ScheduleDayList(
                                     lessons: lessons,
                                     isToday: isToday,
+                                    dayLabel: dayLabel,
                                   );
                                 }).toList(),
                               ),

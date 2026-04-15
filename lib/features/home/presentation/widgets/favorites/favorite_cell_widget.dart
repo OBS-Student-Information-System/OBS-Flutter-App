@@ -52,8 +52,8 @@ class FavoriteCellWidget extends StatelessWidget {
             child: Icon(icon, size: 24, color: iconColor),
           ),
           const SizedBox(height: 8),
-          SizedBox(
-            height: 36,
+          Flexible(
+            fit: FlexFit.loose,
             child: Text(
               label,
               style: theme.textTheme.labelSmall?.copyWith(

@@ -1,3 +1,5 @@
+import 'dart:ui' show lerpDouble;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -25,37 +27,47 @@ class FavoriteGridWidget extends ConsumerWidget {
         .whereType<FavoriteModuleDefinition>()
         .toList();
 
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: selectedModules.length + 1,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 4,
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 10,
-        mainAxisExtent: 108,
-      ),
-      itemBuilder: (context, index) {
-        if (index == selectedModules.length) {
-          return FavoriteCellWidget.add(
-            label: l10n.favoritesAddButton,
-            onTap: () => showEditFavoritesSheet(
-              context,
-              ref,
-              allModules: allModules,
-              selectedModules: favorites,
-            ),
-          );
-        }
+    return Builder(builder: (context) {
+      final textScale = MediaQuery.textScalerOf(context).scale(1.0);
+      final dynamicFavHeight = 110.0 + ((textScale - 1.0) * 45.0);
+      final t = ((textScale - 1.0) / 0.5).clamp(0.0, 1.0);
+      final ratio = lerpDouble(1.05, 0.85, t)!;
 
-        final item = selectedModules[index];
-        return FavoriteCellWidget.module(
-          icon: item.icon,
-          label: item.label,
-          color: item.color,
-          onTap: item.onTap,
-        );
-      },
-    );
+      return SizedBox(
+        height: dynamicFavHeight,
+        child: GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: selectedModules.length + 1,
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 4,
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 10,
+            childAspectRatio: ratio,
+          ),
+          itemBuilder: (context, index) {
+            if (index == selectedModules.length) {
+              return FavoriteCellWidget.add(
+                label: l10n.favoritesAddButton,
+                onTap: () => showEditFavoritesSheet(
+                  context,
+                  ref,
+                  allModules: allModules,
+                  selectedModules: favorites,
+                ),
+              );
+            }
+
+            final item = selectedModules[index];
+            return FavoriteCellWidget.module(
+              icon: item.icon,
+              label: item.label,
+              color: item.color,
+              onTap: item.onTap,
+            );
+          },
+        ),
+      );
+    });
   }
 }

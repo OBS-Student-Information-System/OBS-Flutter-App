@@ -21,22 +21,33 @@ class CourseStatusCard extends StatelessWidget {
     final hasTakenData = course.takenCourseText.trim().isNotEmpty;
     final statusLabel = _statusLabel(l10n, course.status);
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border(
-          left: BorderSide(
-            color: semantic.color,
-            width: 4,
-          ),
-        ),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+    final semanticLabel =
+        '${course.curriculumCourseName}. ${l10n.courseCodeLabel}: ${course.curriculumCourseCode}. '
+        '${l10n.curriculumCourseCredit}: ${course.credit.isEmpty ? '--' : course.credit}. '
+        '${l10n.curriculumCourseEcts}: ${course.ects.isEmpty ? '--' : course.ects}. '
+        '${l10n.curriculumStatusTitle}: $statusLabel.';
+
+    return MergeSemantics(
+      child: Semantics(
+        container: true,
+        label: semanticLabel,
+        child: ExcludeSemantics(
+          child: Container(
+            margin: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.surface,
+              borderRadius: BorderRadius.circular(14),
+              border: Border(
+                left: BorderSide(
+                  color: semantic.color,
+                  width: 4,
+                ),
+              ),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -141,7 +152,10 @@ class CourseStatusCard extends StatelessWidget {
               ),
             ],
           ),
-        ],
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

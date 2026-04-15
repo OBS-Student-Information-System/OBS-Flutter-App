@@ -10,7 +10,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'core/theme/theme_provider.dart';
 import 'core/config/tenant_config_provider.dart';
 import 'core/providers/locale_provider.dart';
-import 'core/providers/theme_mode_provider.dart';
+import 'core/providers/theme_settings_provider.dart';
 import 'features/calendar/data/models/calendar_hive_model.dart';
 import 'features/grades/data/models/grade_hive_model.dart';
 import 'features/transcript/data/models/transcript_hive_model.dart';
@@ -84,7 +84,7 @@ class MyApp extends ConsumerWidget {
     final tenantConfigAsync = ref.watch(tenantConfigProvider);
 
     // Watch settings
-    final themeMode = ref.watch(appThemeModeProvider);
+    final themeSettings = ref.watch(themeSettingsControllerProvider);
     final locale = ref.watch(appLocaleProvider);
 
     // Handle config loading/error
@@ -107,12 +107,10 @@ class MyApp extends ConsumerWidget {
         // Load themes based on brightness
         // We use .valueOrNull to avoid blocking if theme generation is async/slow,
         // though it should be fast. Defaulting to standard themes if not ready.
-        final lightTheme =
-            ref.watch(appThemeProvider(Brightness.light)).valueOrNull ??
-                ThemeData.light();
-        final darkTheme =
-            ref.watch(appThemeProvider(Brightness.dark)).valueOrNull ??
-                ThemeData.dark();
+        final lightThemeAsync = ref.watch(appThemeProvider(Brightness.light));
+        final darkThemeAsync = ref.watch(appThemeProvider(Brightness.dark));
+        final lightTheme = lightThemeAsync.valueOrNull ?? ThemeData.light();
+        final darkTheme = darkThemeAsync.valueOrNull ?? ThemeData.dark();
 
         return MaterialApp(
           title: config.institution.nameShort,
@@ -121,7 +119,7 @@ class MyApp extends ConsumerWidget {
           // Theme Configuration
           theme: lightTheme,
           darkTheme: darkTheme,
-          themeMode: themeMode,
+          themeMode: themeSettings.themeMode,
 
           // Localization
           locale: locale,
@@ -132,6 +130,19 @@ class MyApp extends ConsumerWidget {
             GlobalCupertinoLocalizations.delegate,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) {
+            final builderThemeSettings =
+                ref.watch(themeSettingsControllerProvider);
+            final mediaQuery = MediaQuery.of(context);
+            final scaledMediaQuery = mediaQuery.copyWith(
+              textScaler:
+                  TextScaler.linear(builderThemeSettings.textScaleFactor),
+            );
+            return MediaQuery(
+              data: scaledMediaQuery,
+              child: child!,
+            );
+          },
 
           // Routing
           home: const _AuthWrapper(),

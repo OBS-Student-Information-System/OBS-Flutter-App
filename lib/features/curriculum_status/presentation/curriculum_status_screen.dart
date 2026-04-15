@@ -30,24 +30,35 @@ class CurriculumStatusScreen extends ConsumerWidget {
           elevation: 0,
           actions: [
             if (isSyncing)
-              Padding(
-                padding: const EdgeInsets.only(right: 12),
-                child: Center(
-                  child: SizedBox(
-                    width: 16,
-                    height: 16,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: theme.colorScheme.primary,
+              Semantics(
+                liveRegion: true,
+                label: 'Müfredat bilgileri güncelleniyor',
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 12),
+                  child: Center(
+                    child: SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: theme.colorScheme.primary,
+                      ),
                     ),
                   ),
                 ),
               ),
-            IconButton(
-              icon:
-                  Icon(Icons.info_outline, color: theme.colorScheme.onSurface),
-              onPressed: () => _showLegendBottomSheet(context),
-              tooltip: l10n.curriculumLegendTitle,
+            Semantics(
+              button: true,
+              label: l10n.curriculumLegendTitle,
+              onTapHint: 'Lejantı açmak için çift dokunun',
+              child: IconButton(
+                icon: ExcludeSemantics(
+                  child: Icon(Icons.info_outline,
+                      color: theme.colorScheme.onSurface),
+                ),
+                onPressed: () => _showLegendBottomSheet(context),
+                tooltip: l10n.curriculumLegendTitle,
+              ),
             ),
           ],
         ),
@@ -55,7 +66,10 @@ class CurriculumStatusScreen extends ConsumerWidget {
           onRefresh: () async =>
               ref.refresh(curriculumStatusStreamProvider.future),
           child: statusAsync.when(
-            loading: () => const _CurriculumSkeletonView(),
+            loading: () => Semantics(
+                liveRegion: true,
+                label: 'Müfredat durumu yükleniyor',
+                child: const _CurriculumSkeletonView()),
             error: (err, _) => _CurriculumErrorView(
               message: l10n.curriculumLoadFailed,
               onRetry: () => ref.refresh(curriculumStatusStreamProvider),

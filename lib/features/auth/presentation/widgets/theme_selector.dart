@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/providers/theme_mode_provider.dart';
+import '../../../../core/providers/theme_settings_provider.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 
 class ThemeSelector extends ConsumerWidget {
@@ -8,7 +8,7 @@ class ThemeSelector extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final themeMode = ref.watch(appThemeModeProvider);
+    final themeMode = ref.watch(themeSettingsControllerProvider).themeMode;
 
     // If system, we might want to show that differently, but for now simple toggle
     // or we can cycle: System -> Light -> Dark
@@ -45,15 +45,15 @@ class ThemeSelector extends ConsumerWidget {
           // Cycle: System -> Light -> Dark -> System
           if (themeMode == ThemeMode.system) {
             ref
-                .read(appThemeModeProvider.notifier)
+                .read(themeSettingsControllerProvider.notifier)
                 .setThemeMode(ThemeMode.light);
           } else if (themeMode == ThemeMode.light) {
             ref
-                .read(appThemeModeProvider.notifier)
+                .read(themeSettingsControllerProvider.notifier)
                 .setThemeMode(ThemeMode.dark);
           } else {
             ref
-                .read(appThemeModeProvider.notifier)
+                .read(themeSettingsControllerProvider.notifier)
                 .setThemeMode(ThemeMode.system);
           }
         },

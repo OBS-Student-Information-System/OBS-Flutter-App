@@ -36,34 +36,39 @@ class HomeScreen extends ConsumerWidget {
                 return SliverPadding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   sliver: SliverToBoxAdapter(
-                    child: SizedBox(
-                      height:
-                          280, // Fixed height eliminates IntrinsicHeight double layout pass
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          // Left Column: Food Menu (Tall)
-                          Expanded(
-                            child: FoodMenuWidget(menu: metrics.dailyMenu),
-                          ),
-                          const SizedBox(width: 16),
-                          // Right Column: Notlar + Countdown (Stacked)
-                          Expanded(
-                            child: Column(
-                              children: [
-                                Expanded(
-                                  child: GradeGlanceWidget(gpa: metrics.gpa),
-                                ),
-                                const SizedBox(height: 16),
-                                const Expanded(
-                                  child: CountdownWidget(),
-                                ),
-                              ],
+                    child: Builder(builder: (context) {
+                      final textScale = MediaQuery.textScalerOf(context).scale(1.0);
+                      final dynamicHeight =
+                          280.0 + ((textScale - 1.0) * 120.0);
+
+                      return SizedBox(
+                        height: dynamicHeight,
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            // Left Column: Food Menu (Tall)
+                            Expanded(
+                              child: FoodMenuWidget(menu: metrics.dailyMenu),
                             ),
-                          ),
-                        ],
-                      ),
-                    ),
+                            const SizedBox(width: 16),
+                            // Right Column: Notlar + Countdown (Stacked)
+                            Expanded(
+                              child: Column(
+                                children: [
+                                  Expanded(
+                                    child: GradeGlanceWidget(gpa: metrics.gpa),
+                                  ),
+                                  const SizedBox(height: 16),
+                                  const Expanded(
+                                    child: CountdownWidget(),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    }),
                   ),
                 );
               },

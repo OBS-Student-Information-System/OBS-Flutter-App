@@ -17,34 +17,41 @@ class _DataField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4.0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            flex: 2,
-            child: Text(
-              label,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-                fontWeight: FontWeight.w500,
-              ),
+    return MergeSemantics(
+      child: Semantics(
+        label: '$label: $value',
+        child: ExcludeSemantics(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4.0),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  flex: 2,
+                  child: Text(
+                    label,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+                Expanded(
+                  flex: 3,
+                  child: Text(
+                    value,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: isEmpty
+                          ? theme.colorScheme.outline
+                          : theme.colorScheme.onSurface,
+                      fontStyle: isEmpty ? FontStyle.italic : FontStyle.normal,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
-          Expanded(
-            flex: 3,
-            child: Text(
-              value,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: isEmpty
-                    ? theme.colorScheme.outline
-                    : theme.colorScheme.onSurface,
-                fontStyle: isEmpty ? FontStyle.italic : FontStyle.normal,
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -69,48 +76,63 @@ class _InfoCardBase extends StatelessWidget {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
 
-    return Card(
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(
-            color: theme.colorScheme.outlineVariant.withOpacity(0.5)),
-      ),
-      color: theme.colorScheme.surface,
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Header Row
-            Row(
+    return MergeSemantics(
+      child: Semantics(
+        container: true,
+        label: onEdit != null ? '$title, düzenlenebilir' : '$title, salt okunur',
+        child: Card(
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: BorderSide(
+                color: theme.colorScheme.outlineVariant.withOpacity(0.5)),
+          ),
+          color: theme.colorScheme.surface,
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Icon(icon, size: 20, color: theme.colorScheme.primary),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    title,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 0.5,
+                // Header Row
+                Row(
+                  children: [
+                    ExcludeSemantics(
+                      child: Icon(icon, size: 20, color: theme.colorScheme.primary),
                     ),
-                  ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 0.5,
+                        ),
+                      ),
+                    ),
+                    if (onEdit != null)
+                      Semantics(
+                        button: true,
+                        label: '$title düzenle',
+                        onTapHint: 'Bu alanı düzenlemek için çift dokunun',
+                        child: IconButton(
+                          icon: const ExcludeSemantics(
+                            child: Icon(Icons.edit_outlined, size: 20),
+                          ),
+                          color: theme.colorScheme.primary,
+                          tooltip: l10n.editButtonTooltip,
+                          onPressed: onEdit,
+                          constraints: const BoxConstraints(),
+                          padding: EdgeInsets.zero,
+                        ),
+                      ),
+                  ],
                 ),
-                if (onEdit != null)
-                  IconButton(
-                    icon: const Icon(Icons.edit_outlined, size: 20),
-                    color: theme.colorScheme.primary,
-                    tooltip: l10n.editButtonTooltip,
-                    onPressed: onEdit,
-                    constraints: const BoxConstraints(),
-                    padding: EdgeInsets.zero,
-                  ),
+                const Divider(height: 24),
+                // Content
+                child,
               ],
             ),
-            const Divider(height: 24),
-            // Content
-            child,
-          ],
+          ),
         ),
       ),
     );

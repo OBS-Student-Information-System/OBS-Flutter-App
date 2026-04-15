@@ -29,13 +29,21 @@ class PersonalInfoScreen extends ConsumerWidget {
       body: SafeArea(
         child: personalInfoAsync.when(
           data: (data) => _buildContent(context, data, l10n),
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => Center(
+            child: Semantics(
+              liveRegion: true,
+              label: 'Profil bilgileri yükleniyor',
+              child: const CircularProgressIndicator(),
+            ),
+          ),
           error: (error, stack) => Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.error_outline,
-                    size: 48, color: theme.colorScheme.error),
+                ExcludeSemantics(
+                  child: Icon(Icons.error_outline,
+                      size: 48, color: theme.colorScheme.error),
+                ),
                 const SizedBox(height: 16),
                 Text(
                   l10n.errorWithDetail(error.toString()),
@@ -45,13 +53,19 @@ class PersonalInfoScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
-                ElevatedButton.icon(
-                  onPressed: () => ref.refresh(personalInfoProvider),
-                  icon: const Icon(Icons.refresh),
-                  label: Text(l10n.retryButton),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: theme.colorScheme.primary,
-                    foregroundColor: theme.colorScheme.onPrimary,
+                Semantics(
+                  button: true,
+                  label: l10n.retryButton,
+                  onTapHint:
+                      'Profil bilgilerini tekrar yüklemek için çift dokunun',
+                  child: ElevatedButton.icon(
+                    onPressed: () => ref.refresh(personalInfoProvider),
+                    icon: const ExcludeSemantics(child: Icon(Icons.refresh)),
+                    label: Text(l10n.retryButton),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: theme.colorScheme.primary,
+                      foregroundColor: theme.colorScheme.onPrimary,
+                    ),
                   ),
                 ),
               ],

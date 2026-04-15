@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../core/theme/theme_generator.dart';
 import '../../../../core/utils/app_logger.dart';
+import '../../../settings/presentation/settings_screen.dart';
 import '../../application/dashboard_provider.dart';
 import '../../../auth/presentation/controllers/auth_controller.dart';
 
@@ -95,6 +96,24 @@ class ProfileHeader extends ConsumerWidget {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
+                          ListTile(
+                            leading: Icon(
+                              Icons.settings_outlined,
+                              color: colorScheme.onSurface,
+                            ),
+                            title: Text(
+                              l10n.settingsTitle,
+                              style: TextStyle(color: colorScheme.onSurface),
+                            ),
+                            onTap: () {
+                              Navigator.pop(context);
+                              Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => const SettingsScreen(),
+                                ),
+                              );
+                            },
+                          ),
                           ListTile(
                             leading:
                                 Icon(Icons.logout, color: colorScheme.error),

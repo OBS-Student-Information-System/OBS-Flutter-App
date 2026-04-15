@@ -65,3 +65,10 @@ flutter:
     - assets/images/
     - assets/config/
     - assets/mtu/
+
+  fonts:
+    - family: OpenDyslexic
+      fonts:
+        - asset: assets/fonts/OpenDyslexic-Regular.otf
+        - asset: assets/fonts/OpenDyslexic-Bold.otf
+          weight: 700

@@ -53,14 +53,26 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen>
         title: Text(l10n.scheduleTitle),
         bottom: TabBar(
           controller: _tabController,
-          tabs: _dayNames(l10n).map((day) => Tab(text: day)).toList(),
+          tabs: _dayNames(l10n)
+              .map((day) => Semantics(
+                    label: '$day sekmesi',
+                    button: true,
+                    child: Tab(text: day),
+                  ))
+              .toList(),
           indicatorColor: Colors.white,
           labelColor: Colors.white,
           unselectedLabelColor: Colors.white70,
         ),
       ),
       body: scheduleAsync.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () => Center(
+          child: Semantics(
+            liveRegion: true,
+            label: 'Ders programı yükleniyor',
+            child: const CircularProgressIndicator(),
+          ),
+        ),
         error: (err, stack) =>
             Center(child: Text(l10n.errorWithDetail(err.toString()))),
         data: (schedule) {
@@ -74,9 +86,13 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen>
               final isToday = (todayIndex >= 0 && todayIndex <= 4) &&
                   (int.tryParse(dayKey) == now.weekday);
 
+              final dayIndex = _days.indexOf(dayKey);
+              final dayLabel = _dayNames(l10n)[dayIndex];
+
               return ScheduleDayList(
                 lessons: lessons,
                 isToday: isToday,
+                dayLabel: dayLabel,
               );
             }).toList(),
           );
@@ -89,11 +105,13 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen>
 class ScheduleDayList extends StatelessWidget {
   final List<ScheduleLesson> lessons;
   final bool isToday;
+  final String dayLabel;
 
   const ScheduleDayList({
     super.key,
     required this.lessons,
     this.isToday = false,
+    required this.dayLabel,
   });
 
   @override
@@ -113,6 +131,7 @@ class ScheduleDayList extends StatelessWidget {
         return _LessonCard(
           lesson: lesson,
           isToday: isToday,
+          dayLabel: dayLabel,
         );
       },
     );
@@ -123,9 +142,11 @@ class ScheduleDayList extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.weekend,
-              size: 64,
-              color: theme.appColors.textDisabled.withValues(alpha: 0.3)),
+          ExcludeSemantics(
+            child: Icon(Icons.weekend,
+                size: 64,
+                color: theme.appColors.textDisabled.withValues(alpha: 0.3)),
+          ),
           const SizedBox(height: 16),
           Text(
             l10n.noClassToday,
@@ -141,10 +162,12 @@ class ScheduleDayList extends StatelessWidget {
 class _LessonCard extends StatelessWidget {
   final ScheduleLesson lesson;
   final bool isToday;
+  final String dayLabel;
 
   const _LessonCard({
     required this.lesson,
     this.isToday = false,
+    required this.dayLabel,
   });
 
   @override
@@ -175,115 +198,135 @@ class _LessonCard extends StatelessWidget {
         ? theme.appColors.textDisabled.withValues(alpha: 0.5)
         : theme.appColors.textDisabled;
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: cardColor,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          if (!isPast)
-            BoxShadow(
-              color: theme.shadowColor.withValues(alpha: 0.05),
-              blurRadius: isCurrent ? 12 : 8,
-              offset: const Offset(0, 2),
-            ),
-        ],
-        border: isCurrent
-            ? Border.all(
-                color:
-                    theme.colorScheme.tertiary, // clr_accent (orange/warning)
-                width: 2,
-              )
-            : Border(
-                left: BorderSide(color: accentColor, width: 4),
-              ),
-      ),
-      child: Stack(
-        children: [
-          Row(
-            children: [
-              // Time
-              SizedBox(
-                width: 50,
-                child: Text(
-                  lesson.time.split('-')[0],
-                  style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16,
-                      color: primaryTextColor),
-                ),
-              ),
-              const SizedBox(width: 12),
+    final semanticLabel =
+        '$dayLabel, ${lesson.time}, ${lesson.name}, ${lesson.location}, ${lesson.lecturer}'
+        '${isCurrent ? ', ${l10n.nowBadge}' : ''}';
 
-              // Details
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      lesson.name,
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                          color: primaryTextColor),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+    return MergeSemantics(
+      child: Semantics(
+        container: true,
+        label: semanticLabel,
+        child: ExcludeSemantics(
+          child: Container(
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: cardColor,
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: [
+                if (!isPast)
+                  BoxShadow(
+                    color: theme.shadowColor.withValues(alpha: 0.05),
+                    blurRadius: isCurrent ? 12 : 8,
+                    offset: const Offset(0, 2),
+                  ),
+              ],
+              border: isCurrent
+                  ? Border.all(
+                      color:
+                          theme.colorScheme.tertiary, // clr_accent (orange/warning)
+                      width: 2,
+                    )
+                  : Border(
+                      left: BorderSide(color: accentColor, width: 4),
                     ),
-                    const SizedBox(height: 4),
-                    Row(
-                      children: [
-                        Icon(Icons.location_on,
-                            size: 14,
-                            color: isPast
-                                ? theme.colorScheme.secondary
-                                    .withValues(alpha: 0.5)
-                                : theme.colorScheme.secondary),
-                        const SizedBox(width: 4),
-                        Expanded(
-                          child: Text(
-                            lesson.location,
-                            style: TextStyle(
-                                fontSize: 13, color: secondaryTextColor),
-                            overflow: TextOverflow.ellipsis,
+            ),
+            child: Stack(
+              children: [
+                Row(
+                  children: [
+                    // Time
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(minWidth: 55),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          lesson.time.split('-')[0],
+                          maxLines: 1,
+                          softWrap: false,
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                            color: primaryTextColor,
                           ),
                         ),
-                      ],
+                      ),
                     ),
-                    Text(
-                      lesson.lecturer,
-                      style: TextStyle(
-                          fontSize: 11,
-                          color: disabledTextColor,
-                          fontStyle: FontStyle.italic),
+                    const SizedBox(width: 12),
+
+                    // Details
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            lesson.name,
+                            style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 15,
+                                color: primaryTextColor),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: 4),
+                          Row(
+                            children: [
+                              Icon(Icons.location_on,
+                                  size: 14,
+                                  color: isPast
+                                      ? theme.colorScheme.secondary
+                                          .withValues(alpha: 0.5)
+                                      : theme.colorScheme.secondary),
+                              const SizedBox(width: 4),
+                              Expanded(
+                                child: Text(
+                                  lesson.location,
+                                  style: TextStyle(
+                                      fontSize: 13, color: secondaryTextColor),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                          Text(
+                            lesson.lecturer,
+                            style: TextStyle(
+                                fontSize: 11,
+                                color: disabledTextColor,
+                                fontStyle: FontStyle.italic),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
-              ),
-            ],
-          ),
-          // "NOW" Badge for current lesson
-          if (isCurrent)
-            Positioned(
-              top: -4,
-              right: -4,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.tertiary, // clr_accent
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Text(
-                  l10n.nowBadge,
-                  style: TextStyle(
-                    color: theme.colorScheme.onTertiary,
-                    fontSize: 10,
-                    fontWeight: FontWeight.bold,
+                // "NOW" Badge for current lesson
+                if (isCurrent)
+                  Positioned(
+                    top: -4,
+                    right: -4,
+                    child: Container(
+                      padding:
+                          const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.tertiary, // clr_accent
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Text(
+                        l10n.nowBadge,
+                        style: TextStyle(
+                          color: theme.colorScheme.onTertiary,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-              ),
+              ],
             ),
-        ],
+          ),
+        ),
       ),
     );
   }

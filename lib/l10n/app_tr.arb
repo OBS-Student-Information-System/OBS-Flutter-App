@@ -104,6 +104,30 @@
   "helloFallback": "Merhaba",
   "logoutButton": "Çıkış Yap",
   "studentFallbackName": "Öğrenci",
+  "settingsTitle": "Ayarlar",
+  "settingsAppearanceTitle": "Görünüm",
+  "settingsThemeSystem": "Sistem",
+  "settingsThemeLight": "Açık",
+  "settingsThemeDark": "Koyu",
+  "settingsHighContrastTitle": "Yüksek Kontrast Modu",
+  "settingsHighContrastSubtitle": "Karanlık modda en iyi okunabilirlik için saf siyah yüzeyler ve saf beyaz metin kullanır.",
+  "settingsReadabilityTitle": "Okunabilirlik",
+  "settingsTextScaleLabel": "Metin Boyutu: {scale}x",
+  "@settingsTextScaleLabel": {
+    "placeholders": {
+      "scale": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTextPreview": "Önizleme metni anında güncellenir; boyutu rahat okuyana kadar ayarlayabilirsiniz.",
+  "settingsDyslexicFontTitle": "Disleksi Dostu Yazı Tipi",
+  "settingsDyslexicFontSubtitle": "Uygulama genelinde OpenDyslexic yazı tipine geçer.",
+  "settingsLocalizationTitle": "Dil ve Bölge",
+  "settingsAppLanguageTitle": "Uygulama Dili",
+  "settingsAppLanguageSubtitle": "Uygulamada kullanılacak dili seçin.",
+  "settingsLanguageTurkish": "Türkçe",
+  "settingsLanguageEnglish": "İngilizce",
 
   "currentLessonTag": "ŞU ANKİ DERS",
   "nextLessonTag": "SIRADAKİ DERS",

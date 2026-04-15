@@ -106,6 +106,7 @@ class _LessonHero extends StatelessWidget {
             ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -148,7 +149,6 @@ class _LessonHero extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(height: 4),
                 const SizedBox(height: 6),
                 Wrap(
                   alignment: WrapAlignment.spaceBetween,

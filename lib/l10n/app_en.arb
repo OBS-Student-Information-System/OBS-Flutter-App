@@ -55,6 +55,30 @@
   "helloFallback": "Hello",
   "logoutButton": "Log Out",
   "studentFallbackName": "Student",
+  "settingsTitle": "Settings",
+  "settingsAppearanceTitle": "Appearance",
+  "settingsThemeSystem": "System",
+  "settingsThemeLight": "Light",
+  "settingsThemeDark": "Dark",
+  "settingsHighContrastTitle": "High Contrast Mode",
+  "settingsHighContrastSubtitle": "Uses pure black surfaces and pure white text in dark mode for maximum readability.",
+  "settingsReadabilityTitle": "Readability",
+  "settingsTextScaleLabel": "Text Size: {scale}x",
+  "@settingsTextScaleLabel": {
+    "placeholders": {
+      "scale": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTextPreview": "Preview text updates instantly so you can tune readability.",
+  "settingsDyslexicFontTitle": "Dyslexic Friendly Font",
+  "settingsDyslexicFontSubtitle": "Switches the app font family to OpenDyslexic.",
+  "settingsLocalizationTitle": "Localization",
+  "settingsAppLanguageTitle": "Application Language",
+  "settingsAppLanguageSubtitle": "Choose the language used across the app.",
+  "settingsLanguageTurkish": "Turkish",
+  "settingsLanguageEnglish": "English",
 
   "currentLessonTag": "CURRENT CLASS",
   "nextLessonTag": "NEXT CLASS",

@@ -75,64 +75,90 @@ class GradesScreen extends ConsumerWidget {
                   });
                 }
 
-                return Container(
-                  padding: const EdgeInsets.all(16),
-                  color: Colors.white,
-                  child: Row(
-                    children: [
-                      Text(
-                        l10n.termLabel,
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: colorScheme.onSurface,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          decoration: BoxDecoration(
-                            color: colorScheme.surface,
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(
-                              color: colorScheme.primary.withValues(alpha: 0.2),
+                final selectedTermName = terms
+                    .firstWhere(
+                      (term) => term['term_id'] == currentTerm,
+                      orElse: () => terms.first,
+                    )['term_name']!;
+
+                return MergeSemantics(
+                  child: Semantics(
+                    container: true,
+                    label: '${l10n.termLabel} $selectedTermName',
+                    child: Container(
+                      padding: const EdgeInsets.all(16),
+                      color: colorScheme.surface,
+                      child: Row(
+                        children: [
+                          Text(
+                            l10n.termLabel,
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: colorScheme.onSurface,
                             ),
                           ),
-                          child: DropdownButtonHideUnderline(
-                            child: DropdownButton<String>(
-                              value: currentTerm,
-                              isExpanded: true,
-                              icon: Icon(Icons.arrow_drop_down,
-                                  color: colorScheme.primary),
-                              items: terms.map((term) {
-                                return DropdownMenuItem(
-                                  value: term['term_id'],
-                                  child: Text(
-                                    term['term_name']!,
-                                    style: TextStyle(
-                                      fontSize: 14,
-                                      color: colorScheme.onSurface,
-                                    ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Semantics(
+                              button: true,
+                              label: '${l10n.termLabel} $selectedTermName',
+                              onTapHint: 'Dönem seçmek için çift dokunun',
+                              child: Container(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 12),
+                                decoration: BoxDecoration(
+                                  color: colorScheme.surface,
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: Border.all(
+                                    color:
+                                        colorScheme.primary.withValues(alpha: 0.2),
                                   ),
-                                );
-                              }).toList(),
-                              onChanged: (value) {
-                                if (value != null) {
-                                  ref
-                                      .read(selectedTermProvider.notifier)
-                                      .setTerm(value);
-                                }
-                              },
+                                ),
+                                child: DropdownButtonHideUnderline(
+                                  child: DropdownButton<String>(
+                                    value: currentTerm,
+                                    isExpanded: true,
+                                    dropdownColor: colorScheme.surface,
+                                    icon: ExcludeSemantics(
+                                      child: Icon(Icons.arrow_drop_down,
+                                          color: colorScheme.primary),
+                                    ),
+                                    items: terms.map((term) {
+                                      return DropdownMenuItem(
+                                        value: term['term_id'],
+                                        child: Text(
+                                          term['term_name']!,
+                                          style: TextStyle(
+                                            fontSize: 14,
+                                            color: colorScheme.onSurface,
+                                          ),
+                                        ),
+                                      );
+                                    }).toList(),
+                                    onChanged: (value) {
+                                      if (value != null) {
+                                        ref
+                                            .read(selectedTermProvider.notifier)
+                                            .setTerm(value);
+                                      }
+                                    },
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
-                        ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 );
               },
-              loading: () => const LinearProgressIndicator(minHeight: 2),
+              loading: () => Semantics(
+                liveRegion: true,
+                label: 'Dönemler yükleniyor',
+                child: const LinearProgressIndicator(minHeight: 2),
+              ),
               error: (_, __) => const SizedBox.shrink(),
             ),
 
@@ -173,23 +199,36 @@ class GradesScreen extends ConsumerWidget {
                 },
 
                 // Loading State (Initial Fetch)
-                loading: () => const Center(child: CircularProgressIndicator()),
+                loading: () => Center(
+                  child: Semantics(
+                    liveRegion: true,
+                    label: 'Notlar yükleniyor',
+                    child: const CircularProgressIndicator(),
+                  ),
+                ),
 
                 // Error State
                 error: (error, stack) => Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.error_outline,
-                          size: 48, color: Colors.red),
+                      const ExcludeSemantics(
+                        child: Icon(Icons.error_outline,
+                            size: 48, color: Colors.red),
+                      ),
                       const SizedBox(height: 16),
                       Text(l10n.errorWithDetail(error.toString())),
                       const SizedBox(height: 16),
-                      ElevatedButton(
-                        onPressed: () => ref
-                            .read(gradesControllerProvider.notifier)
-                            .refreshGrades(),
-                        child: Text(l10n.retryButton),
+                      Semantics(
+                        button: true,
+                        label: l10n.retryButton,
+                        onTapHint: 'Notları tekrar yüklemek için çift dokunun',
+                        child: ElevatedButton(
+                          onPressed: () => ref
+                              .read(gradesControllerProvider.notifier)
+                              .refreshGrades(),
+                          child: Text(l10n.retryButton),
+                        ),
                       ),
                     ],
                   ),

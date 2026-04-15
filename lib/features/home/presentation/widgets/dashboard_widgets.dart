@@ -1,3 +1,5 @@
+import 'dart:ui' show lerpDouble;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -63,62 +65,78 @@ class FoodMenuWidget extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
 
-    return DashboardCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.restaurant_menu, size: 20, color: colorScheme.primary),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  l10n.foodMenuTitle,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: appColors.textSecondary,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          if (menu != null) ...[
-            _mealRow(context, menu!.soup),
-            _mealRow(context, menu!.mainDish),
-            _mealRow(context, menu!.sideDish),
-            _mealRow(context, menu!.dessert),
-            const Spacer(),
-            if (menu!.calorie > 0)
-              Align(
-                alignment: Alignment.bottomRight,
-                child: Text(
-                  "${menu!.calorie} kCal",
-                  style: theme.textTheme.bodySmall
-                      ?.copyWith(color: appColors.textSecondary),
-                ),
-              ),
-          ] else ...[
-            const Spacer(),
-            Center(
-              child: Column(
-                children: [
-                  Icon(Icons.coffee, size: 32, color: appColors.textSecondary),
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n.noFoodService,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: appColors.textSecondary,
+    final foodSemanticLabel = menu != null
+        ? '${l10n.foodMenuTitle}. ${_toTitleCase(menu!.soup)}, ${_toTitleCase(menu!.mainDish)}, ${_toTitleCase(menu!.sideDish)}, ${_toTitleCase(menu!.dessert)}. ${menu!.calorie} kCal.'
+        : '${l10n.foodMenuTitle}. ${l10n.noFoodService}.';
+
+    return MergeSemantics(
+      child: Semantics(
+        container: true,
+        label: foodSemanticLabel,
+        child: ExcludeSemantics(
+          child: DashboardCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    ExcludeSemantics(
+                      child: Icon(Icons.restaurant_menu,
+                          size: 20, color: colorScheme.primary),
                     ),
-                    textAlign: TextAlign.center,
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l10n.foodMenuTitle,
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: appColors.textSecondary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                if (menu != null) ...[
+                  _mealRow(context, menu!.soup),
+                  _mealRow(context, menu!.mainDish),
+                  _mealRow(context, menu!.sideDish),
+                  _mealRow(context, menu!.dessert),
+                  const SizedBox(height: 12),
+                  if (menu!.calorie > 0)
+                    Align(
+                      alignment: Alignment.bottomRight,
+                      child: Text(
+                        "${menu!.calorie} kCal",
+                        style: theme.textTheme.bodySmall
+                            ?.copyWith(color: appColors.textSecondary),
+                      ),
+                    ),
+                ] else ...[
+                  Center(
+                    child: Column(
+                      children: [
+                        ExcludeSemantics(
+                          child: Icon(Icons.coffee,
+                              size: 32, color: appColors.textSecondary),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          l10n.noFoodService,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: appColors.textSecondary,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
+                    ),
                   ),
                 ],
-              ),
+              ],
             ),
-            const Spacer(),
-          ],
-        ],
+          ),
+        ),
       ),
     );
   }
@@ -175,52 +193,70 @@ class CountdownWidget extends StatelessWidget {
     // Configured tertiary as accent in ThemeGenerator
     final accentColor = colorScheme.tertiary;
 
-    return DashboardCard(
-      onTap: () {
-        Navigator.push(
-            context, MaterialPageRoute(builder: (_) => const CalendarScreen()));
-      },
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.timer_outlined, size: 20, color: accentColor),
-              const SizedBox(width: 8),
-              Text(
-                l10n.academicCalendarWidget,
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: appColors.textSecondary,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-          const Spacer(),
-          RichText(
-            text: TextSpan(
+    return MergeSemantics(
+      child: Semantics(
+        container: true,
+        button: true,
+        onTapHint: 'Detayları görmek için çift dokunun',
+        label:
+            '${l10n.academicCalendarWidget}. ${l10n.toFinalsLabel}. ${l10n.daysRemaining("XX")}. ${l10n.remainingLabel}.',
+        child: ExcludeSemantics(
+          child: DashboardCard(
+            onTap: () {
+              Navigator.push(context,
+                  MaterialPageRoute(builder: (_) => const CalendarScreen()));
+            },
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TextSpan(
-                  text: "${l10n.toFinalsLabel}\n",
-                  style: theme.textTheme.bodyMedium
-                      ?.copyWith(color: colorScheme.onSurface),
+                Row(
+                  children: [
+                    ExcludeSemantics(
+                      child: Icon(Icons.timer_outlined,
+                          size: 20, color: accentColor),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l10n.academicCalendarWidget,
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: appColors.textSecondary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
                 ),
-                TextSpan(
-                  text: l10n.daysRemaining("XX"), // Mock Data
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    color: accentColor,
-                    fontWeight: FontWeight.bold,
+                const SizedBox(height: 12),
+                RichText(
+                  text: TextSpan(
+                    children: [
+                      TextSpan(
+                        text: "${l10n.toFinalsLabel}\n",
+                        style: theme.textTheme.bodyMedium
+                            ?.copyWith(color: colorScheme.onSurface),
+                      ),
+                      TextSpan(
+                        text: l10n.daysRemaining("XX"), // Mock Data
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          color: accentColor,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      TextSpan(
+                        text: "\n${l10n.remainingLabel}",
+                        style: theme.textTheme.bodyMedium
+                            ?.copyWith(color: colorScheme.onSurface),
+                      ),
+                    ],
                   ),
-                ),
-                TextSpan(
-                  text: "\n${l10n.remainingLabel}",
-                  style: theme.textTheme.bodyMedium
-                      ?.copyWith(color: colorScheme.onSurface),
                 ),
               ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -238,78 +274,109 @@ class GradeGlanceWidget extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
 
-    return DashboardCard(
-      onTap: () => Navigator.push(
-          context, MaterialPageRoute(builder: (_) => const GradesScreen())),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.school_outlined, size: 20, color: colorScheme.primary),
-              const SizedBox(width: 8),
-              Text(
-                l10n.gradesWidgetTitle,
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: appColors.textSecondary,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-          if (gpa != null && gpa!.isNotEmpty) ...[
-            Row(
+    final gpaSemanticLabel = (gpa != null && gpa!.isNotEmpty)
+        ? 'Genel Not Ortalaması, ${_spokenGpa(gpa!)}'
+        : 'Genel Not Ortalaması, ${l10n.noAgnoInfo}';
+
+    return MergeSemantics(
+      child: Semantics(
+        container: true,
+        button: true,
+        onTapHint: 'Detayları görmek için çift dokunun',
+        label: '${l10n.gradesWidgetTitle}. $gpaSemanticLabel.',
+        child: ExcludeSemantics(
+          child: DashboardCard(
+            onTap: () => Navigator.push(
+                context, MaterialPageRoute(builder: (_) => const GradesScreen())),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.star_rounded, size: 18, color: appColors.special),
-                const SizedBox(width: 4),
-                Text(
-                  l10n.agnoLabel,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: appColors.textSecondary,
+                // 1) Header
+                Row(
+                  children: [
+                    ExcludeSemantics(
+                      child: Icon(Icons.school_outlined,
+                          size: 20, color: colorScheme.primary),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      l10n.gradesWidgetTitle,
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: appColors.textSecondary,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+
+                // 2) Middle content (bulletproof)
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        (gpa != null && gpa!.isNotEmpty) ? gpa! : l10n.noAgnoInfo,
+                        style: (gpa != null && gpa!.isNotEmpty)
+                            ? theme.textTheme.displayMedium?.copyWith(
+                                color: appColors.special,
+                                fontWeight: FontWeight.bold,
+                                height: 1.0,
+                              )
+                            : theme.textTheme.bodyMedium?.copyWith(
+                                color: appColors.textSecondary,
+                                height: 1.0,
+                              ),
+                        textScaler: MediaQuery.textScalerOf(context).clamp(
+                          minScaleFactor: 1.0,
+                          maxScaleFactor: 1.1,
+                        ),
+                        maxLines: 1,
+                      ),
+                    ),
+                  ),
+                ),
+
+                // 3) CTA
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: colorScheme.primary.withValues(alpha: 0.08),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          l10n.allGradesCta,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: colorScheme.primary,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(width: 2),
+                        ExcludeSemantics(
+                          child: Icon(Icons.chevron_right,
+                              size: 14, color: colorScheme.primary),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ],
             ),
-            Text(
-              gpa!,
-              style: theme.textTheme.headlineMedium?.copyWith(
-                color: appColors.special,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ] else ...[
-            Text(
-              l10n.noAgnoInfo,
-              style: theme.textTheme.bodyMedium
-                  ?.copyWith(color: appColors.textSecondary),
-            ),
-          ],
-          // CTA
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: colorScheme.primary.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  l10n.allGradesCta,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: colorScheme.primary,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(width: 2),
-                Icon(Icons.chevron_right, size: 14, color: colorScheme.primary),
-              ],
-            ),
           ),
-        ],
+        ),
       ),
     );
+  }
+
+  String _spokenGpa(String value) {
+    return value.replaceAll('.', ' virgül ');
   }
 }
 
@@ -323,26 +390,35 @@ class FavoritesWidget extends StatelessWidget {
     final appColors = theme.appColors;
     final l10n = AppLocalizations.of(context)!;
 
-    return DashboardCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+    return MergeSemantics(
+      child: Semantics(
+        container: true,
+        label: '${l10n.favoritesTitle} bölümü.',
+        child: DashboardCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.star_rounded, size: 20, color: appColors.special),
-              const SizedBox(width: 8),
-              Text(
-                l10n.favoritesTitle,
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: appColors.textSecondary,
-                  fontWeight: FontWeight.bold,
-                ),
+              Row(
+                children: [
+                  ExcludeSemantics(
+                    child: Icon(Icons.star_rounded,
+                        size: 20, color: appColors.special),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    l10n.favoritesTitle,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: appColors.textSecondary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
               ),
+              const SizedBox(height: 16),
+              const FavoriteGridWidget(),
             ],
           ),
-          const SizedBox(height: 16),
-          const FavoriteGridWidget(),
-        ],
+        ),
       ),
     );
   }
@@ -367,45 +443,60 @@ class OtherModulesWidget extends ConsumerWidget {
       return const SizedBox.shrink();
     }
 
-    return DashboardCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+    return MergeSemantics(
+      child: Semantics(
+        container: true,
+        label: '${l10n.otherModulesTitle} bölümü.',
+        child: DashboardCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.apps_rounded, size: 20, color: colorScheme.primary),
-              const SizedBox(width: 8),
-              Text(
-                l10n.otherModulesTitle,
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: appColors.textSecondary,
-                  fontWeight: FontWeight.bold,
-                ),
+              Row(
+                children: [
+                  ExcludeSemantics(
+                    child: Icon(Icons.apps_rounded,
+                        size: 20, color: colorScheme.primary),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    l10n.otherModulesTitle,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: appColors.textSecondary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
               ),
+              const SizedBox(height: 16),
+              Builder(builder: (context) {
+                final scale = MediaQuery.textScalerOf(context).scale(1.0);
+                final t = ((scale - 1.0) / 0.5).clamp(0.0, 1.0);
+                final ratio = lerpDouble(1.05, 0.85, t)!;
+
+                return GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: displayModules.length,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 4,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 10,
+                    childAspectRatio: ratio,
+                  ),
+                  itemBuilder: (context, index) {
+                    final item = displayModules[index];
+                    return _ModuleBtn(
+                      icon: item.icon,
+                      label: item.label,
+                      color: item.color,
+                      onTap: item.onTap,
+                    );
+                  },
+                );
+              }),
             ],
           ),
-          const SizedBox(height: 16),
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: displayModules.length,
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 4,
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 10,
-              mainAxisExtent: 108,
-            ),
-            itemBuilder: (context, index) {
-              final item = displayModules[index];
-              return _ModuleBtn(
-                icon: item.icon,
-                label: item.label,
-                color: item.color,
-                onTap: item.onTap,
-              );
-            },
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -427,37 +518,46 @@ class _ModuleBtn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return InkWell(
-      borderRadius: BorderRadius.circular(14),
-      onTap: onTap,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          Container(
-            width: 56,
-            height: 56,
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Icon(icon, size: 24, color: color),
-          ),
-          const SizedBox(height: 8),
-          SizedBox(
-            height: 36,
-            child: Text(
-              label,
-              style: theme.textTheme.labelSmall?.copyWith(
-                fontSize: 11,
-                color: color,
-                fontWeight: FontWeight.w500,
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        label: label,
+        onTapHint: 'Detayları görmek için çift dokunun',
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: onTap,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Container(
+                width: 56,
+                height: 56,
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: ExcludeSemantics(
+                  child: Icon(icon, size: 24, color: color),
+                ),
               ),
-              textAlign: TextAlign.center,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
+              const SizedBox(height: 8),
+              Flexible(
+                fit: FlexFit.loose,
+                child: Text(
+                  label,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    fontSize: 11,
+                    color: color,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
