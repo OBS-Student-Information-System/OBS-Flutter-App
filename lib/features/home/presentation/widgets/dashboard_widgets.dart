@@ -1,5 +1,3 @@
-import 'dart:ui' show lerpDouble;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../l10n/generated/app_localizations.dart';
@@ -206,54 +204,61 @@ class CountdownWidget extends StatelessWidget {
               Navigator.push(context,
                   MaterialPageRoute(builder: (_) => const CalendarScreen()));
             },
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    ExcludeSemantics(
-                      child: Icon(Icons.timer_outlined,
-                          size: 20, color: accentColor),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        l10n.academicCalendarWidget,
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          color: appColors.textSecondary,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                RichText(
-                  text: TextSpan(
+            child: SingleChildScrollView(
+              physics: const NeverScrollableScrollPhysics(),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
                     children: [
-                      TextSpan(
-                        text: "${l10n.toFinalsLabel}\n",
-                        style: theme.textTheme.bodyMedium
-                            ?.copyWith(color: colorScheme.onSurface),
+                      ExcludeSemantics(
+                        child: Icon(Icons.timer_outlined,
+                            size: 20, color: accentColor),
                       ),
-                      TextSpan(
-                        text: l10n.daysRemaining("XX"), // Mock Data
-                        style: theme.textTheme.titleLarge?.copyWith(
-                          color: accentColor,
-                          fontWeight: FontWeight.bold,
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          l10n.academicCalendarWidget,
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: appColors.textSecondary,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                      ),
-                      TextSpan(
-                        text: "\n${l10n.remainingLabel}",
-                        style: theme.textTheme.bodyMedium
-                            ?.copyWith(color: colorScheme.onSurface),
                       ),
                     ],
                   ),
-                ),
-              ],
+                  const SizedBox(height: 12),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: RichText(
+                      text: TextSpan(
+                        children: [
+                          TextSpan(
+                            text: "${l10n.toFinalsLabel}\n",
+                            style: theme.textTheme.bodyMedium
+                                ?.copyWith(color: colorScheme.onSurface),
+                          ),
+                          TextSpan(
+                            text: l10n.daysRemaining("XX"), // Mock Data
+                            style: theme.textTheme.titleLarge?.copyWith(
+                              color: accentColor,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          TextSpan(
+                            text: "\n${l10n.remainingLabel}",
+                            style: theme.textTheme.bodyMedium
+                                ?.copyWith(color: colorScheme.onSurface),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -469,9 +474,8 @@ class OtherModulesWidget extends ConsumerWidget {
               ),
               const SizedBox(height: 16),
               Builder(builder: (context) {
-                final scale = MediaQuery.textScalerOf(context).scale(1.0);
-                final t = ((scale - 1.0) / 0.5).clamp(0.0, 1.0);
-                final ratio = lerpDouble(1.05, 0.85, t)!;
+                final textScale = MediaQuery.textScalerOf(context).scale(1.0);
+                final dynamicExtent = 110.0 + ((textScale - 1.0) * 60.0);
 
                 return GridView.builder(
                   shrinkWrap: true,
@@ -480,8 +484,8 @@ class OtherModulesWidget extends ConsumerWidget {
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 4,
                     mainAxisSpacing: 12,
-                    crossAxisSpacing: 10,
-                    childAspectRatio: ratio,
+                    crossAxisSpacing: 12,
+                    mainAxisExtent: dynamicExtent,
                   ),
                   itemBuilder: (context, index) {
                     final item = displayModules[index];
@@ -527,7 +531,7 @@ class _ModuleBtn extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
           onTap: onTap,
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
               Container(
                 width: 56,
