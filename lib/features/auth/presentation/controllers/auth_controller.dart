@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../../core/utils/app_logger.dart';
 import '../../data/repositories/auth_repository.dart';
@@ -53,6 +54,7 @@ class AuthController extends _$AuthController {
 
   Future<void> logout() async {
     try {
+      debugPrint('[SCOUT][LOGOUT][TRIGGER] AuthController.logout invoked');
       final repository = await ref.read(authRepositoryProvider.future);
       await repository.logout();
     } catch (e, st) {

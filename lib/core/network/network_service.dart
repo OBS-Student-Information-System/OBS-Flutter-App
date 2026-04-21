@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../config/tenant_config_provider.dart';
 import '../utils/app_logger.dart';
@@ -30,16 +31,43 @@ class NetworkService {
     // Interceptor: Structured logging via AppLogger
     _dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) {
+        final scoutHeaders = <String, dynamic>{
+          'Authorization': options.headers['Authorization'],
+          'Cookie': options.headers['Cookie'],
+          'cookies': options.headers['cookies'],
+          'session': options.headers['session'],
+          'X-Session': options.headers['X-Session'],
+        };
+        debugPrint(
+          '[SCOUT][DIO][REQUEST] ${options.method} ${options.uri} '
+          'headers=${options.headers} '
+          'sessionHeaders=$scoutHeaders',
+        );
         AppLogger.d(
             LogTag.network, 'Request: ${options.method} ${options.path}');
         return handler.next(options);
       },
       onResponse: (response, handler) {
+        if ((response.statusCode ?? 0) >= 400) {
+          debugPrint(
+            '[SCOUT][DIO][HTTP_ERROR_RESPONSE] '
+            'status=${response.statusCode} '
+            'url=${response.requestOptions.uri} '
+            'body=${response.data}',
+          );
+        }
         AppLogger.d(LogTag.network,
             'Response: ${response.statusCode} from ${response.requestOptions.path}');
         return handler.next(response);
       },
       onError: (DioException e, handler) {
+        debugPrint(
+          '[SCOUT][DIO][ERROR] '
+          'status=${e.response?.statusCode} '
+          'url=${e.requestOptions.uri} '
+          'body=${e.response?.data} '
+          'message=${e.message}',
+        );
         AppLogger.e(LogTag.network, 'DIO Error: ${e.message}',
             error: e, stackTrace: e.stackTrace);
         return handler.next(e);

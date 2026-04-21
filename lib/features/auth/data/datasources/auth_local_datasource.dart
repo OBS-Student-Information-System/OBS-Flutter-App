@@ -1,4 +1,5 @@
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:flutter/foundation.dart';
 import '../../../../core/constants/storage_constants.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/utils/app_logger.dart';
@@ -69,6 +70,14 @@ class AuthLocalDataSource {
       final hiveModel = UserHiveModel(
           username: username, name: name, profilePhoto: profilePhoto);
 
+      debugPrint(
+        '[SCOUT][AUTH_INIT][USER] '
+        'usernamePresent=${username.isNotEmpty} '
+        'usernameLength=${username.length} '
+        'namePresent=${name != null && name.isNotEmpty} '
+        'photoPresent=${profilePhoto != null && profilePhoto.isNotEmpty}',
+      );
+
       return hiveModel.toEntity();
     } catch (e, st) {
       AppLogger.e(LogTag.cache, 'Failed to read user',
@@ -94,8 +103,20 @@ class AuthLocalDataSource {
     try {
       if (!_authBox.isOpen) return null;
       final cookies = _authBox.get(StorageConstants.keyAuthCookies);
+      debugPrint(
+        '[SCOUT][AUTH_INIT][TOKEN_READ_RAW] '
+        'type=${cookies.runtimeType} '
+        'raw=$cookies',
+      );
       if (cookies is Map) {
-        return Map<String, dynamic>.from(cookies);
+        final mapCookies = Map<String, dynamic>.from(cookies);
+        debugPrint(
+          '[SCOUT][AUTH_INIT][TOKEN] '
+          'present=${mapCookies.isNotEmpty} '
+          'entryCount=${mapCookies.length} '
+          'keys=${mapCookies.keys.toList()}',
+        );
+        return mapCookies;
       }
       return null;
     } catch (e, st) {
@@ -154,6 +175,16 @@ class AuthLocalDataSource {
   Future<void> deleteToken() async {
     try {
       if (!_authBox.isOpen) return;
+      const keysToDelete = <String>[
+        StorageConstants.keyAuthCookies,
+        StorageConstants.keyUsername,
+        StorageConstants.keyStudentName,
+      ];
+      for (final key in keysToDelete) {
+        debugPrint(
+          '[SCOUT][LOGOUT][STORAGE_DELETE] key=$key exists=${_authBox.containsKey(key)}',
+        );
+      }
       await _authBox.delete(StorageConstants.keyAuthCookies);
       await _authBox.delete(StorageConstants.keyUsername);
       await _authBox.delete(StorageConstants.keyStudentName);

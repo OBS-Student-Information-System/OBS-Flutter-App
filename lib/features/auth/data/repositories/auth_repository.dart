@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../../core/network/network_service.dart';
 import '../../../../core/constants/api_constants.dart';
@@ -33,6 +34,12 @@ class AuthRepository implements IAuthRepository {
   AuthRepository(this._dio, this._localDataSource) {
     // Check initial session
     final user = _localDataSource.getUser();
+    debugPrint(
+      '[SCOUT][AUTH_INIT][REPOSITORY_BOOT] '
+      'userPresent=${user != null} '
+      'username=${user?.username} '
+      'name=${user?.name}',
+    );
     _authStateController.add(user);
   }
 
@@ -169,7 +176,14 @@ class AuthRepository implements IAuthRepository {
 
   @override
   Future<Map<String, dynamic>?> getSessionCookies() async {
-    return _localDataSource.getToken();
+    final token = _localDataSource.getToken();
+    debugPrint(
+      '[SCOUT][AUTH_INIT][SESSION_PROVIDER_READ] '
+      'tokenPresent=${token != null && token.isNotEmpty} '
+      'tokenLength=${token?.length ?? 0} '
+      'tokenKeys=${token?.keys.toList() ?? const []}',
+    );
+    return token;
   }
 
   @override
