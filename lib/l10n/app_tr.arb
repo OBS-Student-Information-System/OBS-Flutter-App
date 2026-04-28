@@ -439,5 +439,13 @@
       }
     }
   },
-  "curriculumTermCourseCount": "ders"
+  "curriculumTermCourseCount": "ders",
+
+  "settingsDataSectionTitle": "Veri",
+  "settingsClearLocalData": "Yerel Verileri Temizle",
+  "settingsClearLocalDataSubtitle": "Önbellek ve oturum verileri silinir, tekrar giriş yapmanız gerekir.",
+  "settingsClearLocalDataConfirmTitle": "Emin misiniz?",
+  "settingsClearLocalDataConfirmMessage": "Tüm yerel veriler silinecek. Bu işlem geri alınamaz.",
+  "settingsClearLocalDataConfirmButton": "Temizle",
+  "settingsClearLocalDataCancelButton": "İptal"
 }

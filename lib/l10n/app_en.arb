@@ -376,5 +376,13 @@
       }
     }
   },
-  "curriculumTermCourseCount": "courses"
+  "curriculumTermCourseCount": "courses",
+
+  "settingsDataSectionTitle": "Data",
+  "settingsClearLocalData": "Clear Local Data",
+  "settingsClearLocalDataSubtitle": "Clears cache and session data. You will need to log in again.",
+  "settingsClearLocalDataConfirmTitle": "Are you sure?",
+  "settingsClearLocalDataConfirmMessage": "All local data will be deleted. This cannot be undone.",
+  "settingsClearLocalDataConfirmButton": "Clear",
+  "settingsClearLocalDataCancelButton": "Cancel"
 }

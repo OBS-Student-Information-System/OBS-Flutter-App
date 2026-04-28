@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers/locale_provider.dart';
 import '../../../core/providers/theme_settings_provider.dart';
+import '../../../core/utils/storage_cleaner.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../auth/presentation/controllers/auth_controller.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -167,6 +169,33 @@ class SettingsScreen extends ConsumerWidget {
                   ],
                 ),
               ),
+              const SizedBox(height: 16),
+              _buildCard(
+                context,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.settingsDataSectionTitle,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.delete_outline),
+                      iconColor: theme.colorScheme.error,
+                      title: Text(
+                        l10n.settingsClearLocalData,
+                        style: TextStyle(color: theme.colorScheme.error),
+                      ),
+                      subtitle: Text(l10n.settingsClearLocalDataSubtitle),
+                      onTap: () => _showClearDataDialog(context, ref, l10n),
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
@@ -185,6 +214,63 @@ class SettingsScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(16),
         child: child,
       ),
+    );
+  }
+
+  void _showClearDataDialog(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+  ) {
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) {
+        var isLoading = false;
+        return StatefulBuilder(
+          builder: (builderContext, setState) {
+            final colorScheme = Theme.of(builderContext).colorScheme;
+            return AlertDialog(
+              title: Text(l10n.settingsClearLocalDataConfirmTitle),
+              content: Text(l10n.settingsClearLocalDataConfirmMessage),
+              actions: [
+                TextButton(
+                  onPressed:
+                      isLoading ? null : () => Navigator.pop(dialogContext),
+                  child: Text(l10n.settingsClearLocalDataCancelButton),
+                ),
+                TextButton(
+                  style: TextButton.styleFrom(
+                    foregroundColor: colorScheme.error,
+                  ),
+                  onPressed: isLoading
+                      ? null
+                      : () async {
+                          setState(() => isLoading = true);
+                          await clearLocalData();
+                          if (dialogContext.mounted) {
+                            Navigator.pop(dialogContext);
+                          }
+                          ref
+                              .read(authControllerProvider.notifier)
+                              .logout();
+                        },
+                  child: isLoading
+                      ? SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: colorScheme.error,
+                          ),
+                        )
+                      : Text(l10n.settingsClearLocalDataConfirmButton),
+                ),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 

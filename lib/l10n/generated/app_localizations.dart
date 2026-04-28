@@ -1879,6 +1879,48 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'ders'**
   String get curriculumTermCourseCount;
+
+  /// No description provided for @settingsDataSectionTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Veri'**
+  String get settingsDataSectionTitle;
+
+  /// No description provided for @settingsClearLocalData.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yerel Verileri Temizle'**
+  String get settingsClearLocalData;
+
+  /// No description provided for @settingsClearLocalDataSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önbellek ve oturum verileri silinir, tekrar giriş yapmanız gerekir.'**
+  String get settingsClearLocalDataSubtitle;
+
+  /// No description provided for @settingsClearLocalDataConfirmTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Emin misiniz?'**
+  String get settingsClearLocalDataConfirmTitle;
+
+  /// No description provided for @settingsClearLocalDataConfirmMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm yerel veriler silinecek. Bu işlem geri alınamaz.'**
+  String get settingsClearLocalDataConfirmMessage;
+
+  /// No description provided for @settingsClearLocalDataConfirmButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temizle'**
+  String get settingsClearLocalDataConfirmButton;
+
+  /// No description provided for @settingsClearLocalDataCancelButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'İptal'**
+  String get settingsClearLocalDataCancelButton;
 }
 
 class _AppLocalizationsDelegate

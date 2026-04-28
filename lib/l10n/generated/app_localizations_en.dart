@@ -953,4 +953,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get curriculumTermCourseCount => 'courses';
+
+  @override
+  String get settingsDataSectionTitle => 'Data';
+
+  @override
+  String get settingsClearLocalData => 'Clear Local Data';
+
+  @override
+  String get settingsClearLocalDataSubtitle =>
+      'Clears cache and session data. You will need to log in again.';
+
+  @override
+  String get settingsClearLocalDataConfirmTitle => 'Are you sure?';
+
+  @override
+  String get settingsClearLocalDataConfirmMessage =>
+      'All local data will be deleted. This cannot be undone.';
+
+  @override
+  String get settingsClearLocalDataConfirmButton => 'Clear';
+
+  @override
+  String get settingsClearLocalDataCancelButton => 'Cancel';
 }

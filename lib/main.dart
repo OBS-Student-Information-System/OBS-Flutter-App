@@ -24,6 +24,7 @@ import 'features/auth/presentation/login_screen.dart';
 import 'features/home/presentation/home_screen.dart';
 
 import 'core/constants/storage_constants.dart';
+import 'core/utils/hive_path_resolver.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -40,8 +41,12 @@ void main() async {
     return true;
   };
 
-  // Initialize Hive
-  await Hive.initFlutter();
+  // Initialize Hive with a platform-appropriate path.
+  // Desktop → <appSupportDir>/data/   Mobile → app sandbox   Web → IndexedDB
+  // SYNC NOTE: The adapter registrations and box list below are mirrored in
+  // lib/core/utils/storage_cleaner.dart — keep both files in sync.
+  final hivePath = await resolveHivePath();
+  await Hive.initFlutter(hivePath.isEmpty ? null : hivePath);
 
   // Register Adapters
   Hive.registerAdapter(UserHiveModelAdapter());

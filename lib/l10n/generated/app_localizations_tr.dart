@@ -952,4 +952,27 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get curriculumTermCourseCount => 'ders';
+
+  @override
+  String get settingsDataSectionTitle => 'Veri';
+
+  @override
+  String get settingsClearLocalData => 'Yerel Verileri Temizle';
+
+  @override
+  String get settingsClearLocalDataSubtitle =>
+      'Önbellek ve oturum verileri silinir, tekrar giriş yapmanız gerekir.';
+
+  @override
+  String get settingsClearLocalDataConfirmTitle => 'Emin misiniz?';
+
+  @override
+  String get settingsClearLocalDataConfirmMessage =>
+      'Tüm yerel veriler silinecek. Bu işlem geri alınamaz.';
+
+  @override
+  String get settingsClearLocalDataConfirmButton => 'Temizle';
+
+  @override
+  String get settingsClearLocalDataCancelButton => 'İptal';
 }
