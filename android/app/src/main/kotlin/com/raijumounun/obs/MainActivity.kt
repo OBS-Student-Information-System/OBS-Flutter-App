@@ -1,4 +1,4 @@
-package com.example.obs_mtu_app
+package com.raijumounun.obs
 
 import io.flutter.embedding.android.FlutterActivity
 
