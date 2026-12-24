@@ -7,7 +7,7 @@
 
 **Öğrenci Bilgi Sistemi için modern, hızlı ve ileride çevrimdışı da çalışacak (Offline-First) mobil arayüz.**
 
-> **YASAL UYARI:** Bu uygulama, şahsi bir proje olarak geliştirilmiştir. Üniversite yönetimi tarafınca desteklenmemektedir veya onlarla doğrudan bir bağlantısı yoktur. Uygulama, OBS sisteminden verileri çekip daha okunaklı gösteren bir aracıdan ibarettir.
+> **YASAL UYARI:** Bu uygulama, Malatya Turgut Özal Üniversitesi Dijital Dönüşüm Ofisi'nde, İŞKUR Gençlik Programı kapsamında başladı. Baştan itibaren farklı üniversitelere uyarlanabilecek şekilde tasarlandı. Üniversite uygulamayı kullanıma almadı; şu an kişisel bir proje. Üniversitenin resmi uygulaması değildir ve üniversite tarafından desteklenmez. Uygulama, OBS sisteminden verileri çekip daha okunaklı gösteren bir aracıdan ibarettir.
 
 ---
 
