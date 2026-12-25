@@ -7,7 +7,7 @@
 
 **Öğrenci Bilgi Sistemi için modern, hızlı ve ileride çevrimdışı da çalışacak (Offline-First) mobil arayüz.**
 
-> **YASAL UYARI:** Bu uygulama, şahsi bir proje olarak geliştirilmiştir. Üniversite yönetimi tarafınca desteklenmemektedir veya onlarla doğrudan bir bağlantısı yoktur. Uygulama, OBS sisteminden verileri çekip daha okunaklı gösteren bir aracıdan ibarettir.
+> **YASAL UYARI:** Bu uygulamanın geliştirilmesine Malatya Turgut Özal Üniversitesi Dijital Dönüşüm Ofisinde, İŞKUR Gençlik Programı kapsamında başlandı. Baştan itibaren farklı üniversitelere uyarlanabilecek şekilde tasarlandı. Üniversite uygulamayı kullanıma almadı; şu an kişisel bir proje. Üniversitenin resmi uygulaması değildir ve üniversite tarafından desteklenmez. Uygulama, OBS sisteminden verileri çekip daha okunaklı gösteren bir aracıdan ibarettir.
 
 ---
 
@@ -25,9 +25,9 @@ Telefondan OBS'ye girmek eziyet. Sürekli zoom yap, sayfanın yüklenmesini bekl
 ## Özellikler
 
 ### Giriş Sistemi
-*   **Beni Hatırla:** Öğrenci numaranı ve şifreni ***telefonuna*** kaydeder.
+*   **Beni Hatırla:** Öğrenci numaranı ve şifreni ***telefonuna*** kaydeder. Bu her girişte otomatik olur; kapatma seçeneği yok, çıkış yapınca da silinmez. Silmek için Ayarlar'dan yerel verileri temizle. Şifre telefonda şifrelenmeden saklanır.
 *   **Pratik Giriş:** Bilgilerin kayıtlıysa, uygulamayı açtığında sadece Captcha kodunu girmen yeterli.
-*   **Güvenlik:** Şifren sunucuda veya başka bir yerde tutulmuyor, direkt telefonundan üniversite sistemine gidiyor.
+*   **Güvenlik:** Şifren doğrudan üniversiteye gitmez. Önce Vercel'deki aracı sunucuya, oradan OBS'ye gider. Yol boyunca bağlantı HTTPS ile şifrelidir, ama aracı sunucu giriş yapabilmek için şifreni açık haliyle görür. Sunucu şifreni kaydetmez.
 
 ### Akademik
 *   **Notlar:** Vize, final notların ve harf karşılıkları.
@@ -54,10 +54,10 @@ Telefondan OBS'ye girmek eziyet. Sürekli zoom yap, sayfanın yüklenmesini bekl
 
 Sistem şöyle çalışıyor:
 
-1.  **Sunucu Yok:** Benim verileri depoladığım bir veritabanım yok.
+1.  **Veritabanı Yok:** Benim verileri depoladığım bir veritabanım yok.
 2.  **Aracı Sistem:** Uygulama, Vercel üzerinde çalışan ufak bir Python koduna (Scraper) istek atıyor. Bu kod, senin yerine OBS'ye girip oradaki HTML tabloyu alıp, uygulamanın anlayacağı düzgün veriye çevirip sana geri yolluyor.
-3.  **Kayıt Yok:** Bu işlem bitince aradaki o Python kodu her şeyi unutuyor. Yani senin şifren, notun, hiçbir şeyin bir yerde kayıtlı kalmıyor.
-4.  **Sadece Telefonunda:** Veriler sadece senin telefonunun hafızasında saklanıyor.
+3.  **Kayıt Yok:** Aradaki Python kodu şifreni ve notlarını bir yere kaydetmiyor. Ama giriş denemelerinde öğrenci numaran ve OBS'nin oturum anahtarı içerebilen yönlendirme adresi sunucunun günlük kayıtlarına (log) yazılıyor.
+4.  **Telefonunda:** Notların ve diğer verilerin senin telefonunun hafızasında, şifrelenmeden saklanıyor. Telefonun yedeklemesi açıksa bu veriler (şifren dahil) buluta yedeklenebilir. Uygulama ayrıca oturum çerezlerini telefonun günlük kayıtlarına yazıyor.
 
 Kodlar açık kaynak, inceleyebilir veya yapay zekaya inceletebilirsin. Kendin build almak istersen aşağıda nasıl yapabileceğini anlattım.
 
